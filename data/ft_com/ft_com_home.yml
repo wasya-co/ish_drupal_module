@@ -1,0 +1,31 @@
+
+- tag: subscription-types
+- kind: slide
+  info: subscription_standard_digital
+  fields:
+    field_tags:
+      - subscription-types
+    field_class_name: subscription_standard_digital
+    field_subtitle:
+      <span class='cost'>$45</span>
+      <span class='unit'>per month</span>
+      <p>Essential digital access...</p>
+    field_body: <ul><li>...</li></ul>
+    field_link_text: Select
+    field_link_url: ...
+  title: Standard Digital
+- kind: slide
+  info: subscription_premium_digital
+
+- kind: slide
+  info: subscription_ft_digital
+
+- kind: view
+  info: subscription-types
+  class_name: subscription-types
+  header:
+    kind: 'fullhtml'
+    value: <h1>Explore more offers</h1>
+  footer:
+    kind: 'fullhtml'
+    value: <p>Check whether...</p>

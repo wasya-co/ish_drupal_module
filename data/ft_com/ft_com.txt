@@ -1,0 +1,140 @@
+
+-=---
+
+For this exercise, let's replicate the "subscribe" page of the Financial Times. It's relatively well-designed, relatively old-fashioned, with just enough elements to keep the exercise interesting.
+
+\<> [ref-1]
+
+We will package our answer as a definition of a drupal page.
+
+We will skip the header for now. Headers tend to be relatively complicated. Besides, I don't like that the scrolled full-width FT header doesn't have their logo or branding at all:
+
+\<> [ref-2]
+
+The first section on the page is this one:
+
+\<> [ref-3]
+\<> [ref-4]
+
+Besides styling, it has the following elements (using our standardized terminology). And even though we could add custom fields to our content types, in this case it would be unnecessary.
+
+* title
+* field_tagline
+* field_subtitle (html)
+* body
+* field_link_text, field_link_url
+
+So let's encode it:
+
+- info: subscribe-1
+  kind: section
+  class_name: a20261122-subscribe-1
+  title: Scott Bessent refuses to rule out Jensen Huang's return to Nvidia
+  inline_style:
+    .a20261122-subscribe-1 {}
+  fields:
+    field_body:
+      <ul>
+        <li>Global news & analysis</li>
+        <li>...</li>
+
+Now, let's make sure it looks good on mobile:
+
+  inline_style:
+    .a20261122-subscribe-1 {}
+
+Let's move to the next section:
+
+\<> [ref-5]
+
+These look like slides, three of them, and a view to wrap around them.
+
+- tag: subscription-types
+- kind: slide
+  info: subscription_standard_digital
+  fields:
+    field_tags:
+      - subscription-types
+    field_class_name: subscription_standard_digital
+    field_subtitle:
+      <span class='cost'>$45</span>
+      <span class='unit'>per month</span>
+      <p>Essential digital access...</p>
+    field_body: <ul><li>...</li></ul>
+    field_link_text: Select
+    field_link_url: ...
+  title: Standard Digital
+- kind: slide
+  info: subscription_premium_digital
+  ...
+- kind: slide
+  info: subscription_ft_digital
+  ...
+- kind: view
+  info: subscription-types
+  class_name: subscription-types
+  header:
+    kind: 'fullhtml'
+    value: <h1>Explore more offers</h1>
+  footer:
+    kind: 'fullhtml'
+    value: <p>Check whether...</p>
+
+
+We'll implement the wording "Complete coverage" in pure css.
+
+We'll have to finish setting up the view manually, since creating the appropriate filter is difficult to automate.
+
+Let's move to the next section:
+
+\<> [ref-6]
+
+That would just be custom html. We will use css variables to make sure the style remains uniform across the site.
+
+The next section is the footers:
+
+\<> [ref-7]
+
+I'd say there are three footers. The first is a row of 5 menus and one more custom link. The second is the two lines of disclaimers. The third is the parent company.
+
+- kind: menu
+  info: menu-support
+  menu_items:
+    - link_url: '/help'
+      link_text: 'Help Centre'
+    - ...
+- kind: menu
+  info: menu-legal-privacy
+  ...
+- ...
+- kind: basic_
+- kind: basic_block
+  info: footer_2
+  body: <p>Markets data delayed...</p>
+- kind: basic_block
+  info: footer_3
+  body: <p>A Nikkei Company</p>
+
+- layout:
+    footer_1:
+      - menu:menu-support
+      - menu:menu-legal-privacy
+      - ...
+
+Even though I could wrap the first footer's menus into a row, I will just write custom css to make them display in a flexbox:
+
+  .footer-1 {
+    display: flex;
+  }
+
+And that's it! Here is the complete importable yml:
+
+\<> ...
+
+And the manual steps after import are:
+- validate or correct the view filter
+- validate the block layout
+- add custom styling if any
+
+That's it, I hope you enjoyed the ride! The above steps demonstrated how to create a custom page full of custom sections using our drupal theme formalism.
+

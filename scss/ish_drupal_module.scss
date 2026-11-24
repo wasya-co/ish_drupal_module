@@ -57,15 +57,14 @@ article.node--type-advanced-page {
   border: 2px solid yellow;
 }
 
+
 .bg-fixed {
   background-attachment: fixed;
-
-  .w-1 {
-    background-attachment: fixed;
-  }
-
-}
-
+  .w-1 { background-attachment: fixed; }
+} @media (max-width: 767px) { .bg-fixed {
+    background-attachment: unset;
+    .w-1 { background-attachment: unset; }
+} }
 
 /* C */
 
@@ -113,8 +112,10 @@ article.node--type-advanced-page {
 
 footer.site-footer {
 
+  background-attachment: fixed;
   background-position: center;
   background-repeat: no-repeat;
+  background-size: cover;
 
   padding: 0;
   font-family: unset;
@@ -147,7 +148,9 @@ div.site-footer__bottom {
 
 #header {
   padding: 0 1em; // just for the smallest screens
+}
 
+.system-branding {
   .site-logo,
   .logo-lod {
     display: none;
@@ -231,7 +234,6 @@ ul.menu {
 
 /* superfish */
 
-
 ul.sf-menu {
   display: flex;
   justify-content: flex-end;
@@ -244,14 +246,17 @@ ul.sf-menu {
     color: var(--header-link-color);
   }
 
-  ul[role=menu] {
-    background: var(--header-menu-hover-bg, var(--header-bg) );
+  ul[role=menu] { /* this role means nested menu */
+    background: var(--header-menu-hover-bg);
   }
 }
 body.scrolled {
   ul.sf-menu {
-    ul[role=menu] {
-      background: var(--header-menu-hover-bg-scrolled, var(--header-bg-scrolled) );
+    li > span.nolink {
+      color: var(--header-scrolled-link-color);
+    }
+    ul[role=menu] { /* this role means nested menu */
+      background: var(--header-menu-hover-scrolled-bg);
     }
   }
 }

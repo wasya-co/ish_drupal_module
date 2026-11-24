@@ -4,7 +4,7 @@ version: VERSION
 configure: ish_drupal_module.admin_home
 core_version_requirement: ^9.5 || ^10
 
-description: ish_drupal_module - city ad directory, marketing sites and more.
+description: ish_drupal_module - 3.3.0 - city ad directory, marketing sites and more.
 dependencies:
   - drupal:admin_toolbar
   - drupal:admin_toolbar_tools

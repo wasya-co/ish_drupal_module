@@ -8,7 +8,7 @@
 .Card,
 .node--view-mode-card,
 .node--view-mode-teaser {
-  background-color: var(--bg-color-2);
+  background-color: var(--bg-2-color);
 
   border: 1px solid var(--text-color);
   border-radius: 0.4rem;
@@ -24,7 +24,7 @@
 
 
 .card-folder {
-  margin-bottom: 140px;
+  // margin-bottom: 140px;
 
   .card-top-illu {
     position: relative;

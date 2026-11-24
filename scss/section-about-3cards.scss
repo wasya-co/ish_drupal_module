@@ -50,7 +50,6 @@
       padding: 36px 20px;
       margin: 0 15px;
       text-align: center;
-      background: white;
       box-shadow: 0 2px 20px #0000000f;
 
       h5 {
@@ -120,14 +119,18 @@
     }
 
     .svg-wrapper {
+      background-color: var(--bg-2-color);
+      border-radius: 50%;
+
       width: 55px;
       height: 55px;
       margin: 0 auto 18px;
+
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 50%;
-      background-color: #effaf4;
+
+
 
       svg {
         width: 25px;

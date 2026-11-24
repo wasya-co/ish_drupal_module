@@ -42,3 +42,4 @@
 3.2.0 :: 2026-09-13 :: start wiring threejs
   v3.2.1 :: 2026-09-13 :: threejs is in, again.
 3.3.0 :: 2026-09-27 :: studio_fps actually renders
+  v3.3.4 :: 2026-11-24 :: restying for wasyaco_com

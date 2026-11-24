@@ -32,6 +32,7 @@ card_and_chip:
     theme:
       css/card.css: {}
       css/chip.css: {}
+  weight: 102
 
 collapse_expand:
   js:
@@ -48,12 +49,14 @@ elegant_icons:
 fancy_header:
   css:
     theme:
-      css/fancy-header.css: {}
+      css/fancy-header.css:
+        weight: 10
 
 main:
   css:
     theme:
-      css/ish_drupal_module.css: {}
+      css/ish_drupal_module.css:
+        weight: -10
   dependencies:
     - core/jquery
     - core/drupal
