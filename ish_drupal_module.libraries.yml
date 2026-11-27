@@ -57,6 +57,8 @@ main:
     theme:
       css/ish_drupal_module.css:
         weight: -10
+      css/custom.css:
+        weight: -9
   dependencies:
     - core/jquery
     - core/drupal
