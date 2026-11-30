@@ -22,3 +22,21 @@ function ish_drupal_module_update_9002() {
   \Drupal::messenger()->addMessage('Migrated field_tag_contrib values to field_tags_contrib.');
 }
 
+
+// function ish_drupal_module_update_9004() {
+//   $item = [
+//     'view_id' => 'articles',
+//     'display_name' => 'articles-0',
+//   ];
+//   ViewsConfig::create_view($item['view_id'], $item['display_name'], $item);
+// }
+
+function ish_drupal_module_update_9022(&$sandbox) {
+  $field_map['node'] = [
+    'field_subtitle' => 'text',
+  ];
+  \Drupal\field_type_converter\FieldTypeConverter::processBatch($sandbox, $field_map);
+}
+
+
+

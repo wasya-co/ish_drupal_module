@@ -1,0 +1,28 @@
+
+<div{{ content_attributes.addClass('content row') }}>
+
+  <div class='col-12'>
+    <div class="text-center">
+
+      {% if content.field_tagline %}
+        <span class="tagline">{{ content.field_tagline }}</span>
+      {% endif %}
+
+      {% if content.field_subtitle %}
+        <h2 class="section-title">
+          {{ content.field_subtitle }}
+        </h2>
+      {% endif %}
+
+      {% if content.body %}
+        {{ content.body }}
+      {% endif %}
+
+    </div>
+  </div>
+
+  {% if content.field_view_ref %}
+    {{ content.field_view_ref }}
+  {% endif %}
+
+</div>

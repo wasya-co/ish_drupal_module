@@ -163,15 +163,15 @@ class ThisConfig {
     BlocksConfig::setup_about_3cards();
     $section_name = 'section_about_3cards_viewref';
     $fields = [
-      'field_tagline'     => DefaultFields::text,
+      'field_tagline'     => DefaultFields::string,
       'field_subtitle'    => DefaultFields::text,
       'body'              => DefaultFields::body,
 
-      'field_class_name'  => DefaultFields::text,
-      'field_custom_css'  => DefaultFields::text_long,
+      'field_class_name'  => DefaultFields::string,
+      'field_custom_css'  => DefaultFields::string_long,
 
-      'field_link_text'   => DefaultFields::text,
-      'field_link_url'    => DefaultFields::text,
+      'field_link_text'   => DefaultFields::string,
+      'field_link_url'    => DefaultFields::string,
 
       'field_view_ref' => DefaultFields::view_ref,
     ];

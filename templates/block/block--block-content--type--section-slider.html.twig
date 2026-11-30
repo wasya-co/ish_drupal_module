@@ -11,6 +11,14 @@
     'block-' ~ plugin_id|clean_class,
   ]
 %}
+
+
+{# _TODO: this is not syntactic
+ # {% set swiper_config = [ field.autoplay ? '' : 'no-autoplay' ] %}
+##}
+
+
+
 <div{{ attributes.addClass(classes) }}>
 
   {{ title_prefix }}
@@ -23,7 +31,7 @@
     <div class='section-sliderW'>
       <h1>{{ content.field_subtitle }}</h1>
 
-      <div{{ content_attributes.addClass('content swiper one-per-page no-autoplay fixed-container ') }}>
+      <div{{ content_attributes.addClass('content swiper one-per-page fixed-container ') }}>
         <div class='swiper-wrapper'>
 
           {% set view          = content.field_view_ref.0.contents['#view'] %}

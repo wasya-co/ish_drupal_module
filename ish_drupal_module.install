@@ -11,9 +11,9 @@ use Drupal\ish_drupal_module\Config\ViewsConfig;
 
 /*
  * reset the counter:
- *   drush -l iro.local php:eval "\Drupal::keyValue('system.schema')->delete('ish_drupal_module');"
+ *   drush -l wco.local php:eval "\Drupal::keyValue('system.schema')->delete('ish_drupal_module');"
  * check the counter:
- *   drush -l iro.local php:eval "print \Drupal::keyValue('system.schema')->get('ish_drupal_module');"
+ *   drush -l wco.local php:eval "print \Drupal::keyValue('system.schema')->get('ish_drupal_module');"
  *
  *
  *
@@ -42,15 +42,3 @@ function ish_drupal_module_update_9003() {
   // $fields = DefaultFields::default_node_fields;
   // ContentTypesConfig::setup_content_type('article', $fields);
 }
-
-function ish_drupal_module_update_9004() {
-  $item = [
-    'view_id' => 'articles',
-    'display_name' => 'articles-0',
-  ];
-  ViewsConfig::create_view($item['view_id'], $item['display_name'], $item);
-}
-
-
-
-

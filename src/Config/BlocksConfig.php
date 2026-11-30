@@ -264,12 +264,12 @@ class BlocksConfig {
   public static function setup_about_10() {
     $section_name = 'section_about_10';
     $fields = [
-      'field_class_name'  => DefaultFields::text,
-      'field_custom_css'  => DefaultFields::text_long,
+      'field_class_name'  => DefaultFields::string,
+      'field_custom_css'  => DefaultFields::string_long,
       'field_style'       => DefaultFields::select_3style,
       'field_is_reverse'  => DefaultFields::toggle,
 
-      'field_tagline'    => DefaultFields::text,
+      'field_tagline'     => DefaultFields::string,
       'field_subtitle'    => DefaultFields::text,
       'body'              => DefaultFields::body,
 
@@ -277,8 +277,8 @@ class BlocksConfig {
       'field_image_thumb' => DefaultFields::image,
       'field_icon'        => DefaultFields::file,
 
-      'field_link_text'   => DefaultFields::text,
-      'field_link_url'    => DefaultFields::text,
+      'field_link_text'   => DefaultFields::string,
+      'field_link_url'    => DefaultFields::string,
 
     ];
     self::create_block_type($section_name, $fields);
@@ -289,26 +289,26 @@ class BlocksConfig {
   public static function setup_about_3cards() {
     $section_name = 'section_about_3cards';
     $fields = [
-      'field_tagline'    => DefaultFields::text,
+      'field_tagline'    => DefaultFields::string,
       'field_subtitle'    => DefaultFields::text,
       'body'              => DefaultFields::body,
 
-      'field_class_name'  => DefaultFields::text,
-      'field_custom_css'  => DefaultFields::text_long,
+      'field_class_name'  => DefaultFields::string,
+      'field_custom_css'  => DefaultFields::string_long,
 
-      'field_link_text'   => DefaultFields::text,
-      'field_link_url'    => DefaultFields::text,
+      'field_link_text'   => DefaultFields::string,
+      'field_link_url'    => DefaultFields::string,
 
       'field_1_subtitle'    => DefaultFields::text,
-      'field_1_body'        => DefaultFields::text,
+      'field_1_body'        => DefaultFields::text_long,
       'field_1_icon'        => DefaultFields::file,
 
       'field_2_subtitle'    => DefaultFields::text,
-      'field_2_body'        => DefaultFields::text,
+      'field_2_body'        => DefaultFields::text_long,
       'field_2_icon'        => DefaultFields::file,
 
       'field_3_subtitle'    => DefaultFields::text,
-      'field_3_body'        => DefaultFields::text,
+      'field_3_body'        => DefaultFields::text_long,
       'field_3_icon'        => DefaultFields::file,
     ];
     self::create_block_type($section_name, $fields);
@@ -321,12 +321,12 @@ class BlocksConfig {
     $section_name = 'section_callout_parallax';
     $fields = [
       'body'              => DefaultFields::body,
-      'field_class_name'  => DefaultFields::text,
-      'field_custom_css'  => DefaultFields::text_long,
+      'field_class_name'  => DefaultFields::string,
+      'field_custom_css'  => DefaultFields::string_long,
       'field_image_hero'  => DefaultFields::image_url,
       'field_image_thumb' => DefaultFields::image,
-      'field_link_text'   => DefaultFields::text,
-      'field_link_url'    => DefaultFields::text,
+      'field_link_text'   => DefaultFields::string,
+      'field_link_url'    => DefaultFields::string,
       'field_subtitle'    => DefaultFields::text,
     ];
     self::create_block_type($section_name, $fields);
@@ -341,7 +341,7 @@ class BlocksConfig {
     $fields = [
       'body'             => DefaultFields::body,
       'field_autoplay'   => DefaultFields::toggle,
-      'field_class_name' => DefaultFields::text,
+      'field_class_name' => DefaultFields::string,
       'field_video_file' => DefaultFields::file,
       'field_image_hero' => DefaultFields::image_url,
     ];
@@ -354,8 +354,8 @@ class BlocksConfig {
     $section_name = 'section_list_10';
     $fields = [
       'body'              => DefaultFields::body,
-      'field_class_name'  => DefaultFields::text,
-      'field_custom_css'  => DefaultFields::text_long,
+      'field_class_name'  => DefaultFields::string,
+      'field_custom_css'  => DefaultFields::string_long,
       'field_style'       => DefaultFields::select_3style,
       // 'field_is_reverse'  => DefaultFields::toggle,
 
@@ -366,8 +366,8 @@ class BlocksConfig {
       // 'field_image_hero'  => DefaultFields::image_url,
       // 'field_image_thumb' => DefaultFields::image,
 
-      // 'field_link_text'   => DefaultFields::text,
-      // 'field_link_url'    => DefaultFields::text,
+      // 'field_link_text'   => DefaultFields::string,
+      // 'field_link_url'    => DefaultFields::string,
     ];
     self::create_block_type($section_name, $fields);
   }

@@ -10,11 +10,14 @@ class DefaultFields {
     'body' => self::body,
     'file' => self::file,
     'select_3style' => self::select_3style,
-    'toggle'    => self::toggle,
-    'image'     => self::image,
-    'image_url' => self::image_url,
-    'text'      => self::text,
-    'text_long' => self::text_long, // use body instead?
+    'toggle'      => self::toggle,
+    'image'       => self::image,
+    'image_url'   => self::image_url,
+    'string'      => self::string,
+    'string_long' => self::string_long,
+    'text'        => self::text,
+    'text_long'   => self::text_long,
+
     'tags'      => self::tags,
     'view_ref'  => self::view_ref,
   ];
@@ -112,16 +115,26 @@ class DefaultFields {
     'type' => 'image',
   ];
 
-  public const text = [
-    'display' => 'string',
+  public const string = [
+    'display' => 'basic_string',
     'form_display' => 'string_textfield',
     'type' => 'string',
   ];
-  /* _TODO: @deprecated? use 'body' ? */
-  public const text_long = [
+  public const string_long = [
     'display' => 'basic_string',
     'form_display' => 'string_textarea',
     'type' => 'string_long',
+  ];
+
+  public const text = [
+    'display' => 'text_default',
+    'form_display' => 'text_textfield',
+    'type' => 'text',
+  ];
+  public const text_long = [
+    'display' => 'text_default',
+    'form_display' => 'text_textfield',
+    'type' => 'text_long',
   ];
 
   public const tags = [
@@ -160,19 +173,19 @@ class DefaultFields {
 
 
   public const default_block_fields = [
-    'field_tagline'     => DefaultFields::text,
-    'field_subtitle'    => DefaultFields::text,
+    'field_tagline'     => DefaultFields::string,
+    'field_subtitle'    => DefaultFields::string,
     'body'              => DefaultFields::body,
 
-    'field_class_name'  => DefaultFields::text,
-    'field_custom_css'  => DefaultFields::text_long,
+    'field_class_name'  => DefaultFields::string,
+    'field_custom_css'  => DefaultFields::string_long,
 
     'field_icon'        => DefaultFields::file,
     'field_image_hero'  => DefaultFields::image_url,
     'field_image_thumb' => DefaultFields::image,
 
-    'field_link_text'   => DefaultFields::text,
-    'field_link_url'    => DefaultFields::text,
+    'field_link_text'   => DefaultFields::string,
+    'field_link_url'    => DefaultFields::string,
 
   ];
 
@@ -182,8 +195,8 @@ class DefaultFields {
     'field_image_thumb' => DefaultFields::image,
     'field_tags'        => DefaultFields::tags,
 
-    'field_source_text' => DefaultFields::text,
-    'field_source_url'  => DefaultFields::text,
+    'field_source_text' => DefaultFields::string,
+    'field_source_url'  => DefaultFields::string,
   ];
   /* _TODO: the default_node_fields can be replaced with this one, with a bit of refactoring. */
   public const default_node_fields_list = [
@@ -192,8 +205,8 @@ class DefaultFields {
     'field_image_thumb' => 'image',
     'field_tags'        => 'tags',
 
-    'field_source_text' => 'text',
-    'field_source_url'  => 'text',
+    'field_source_text' => 'string',
+    'field_source_url'  => 'string',
   ];
 
 }
