@@ -2,6 +2,7 @@
   set classes = [
     'SectionList10',
     content.field_class_name[0]['#context']['value'],
+    content.field_style[0]['#markup'],
 
     'block',
     'block-' ~ configuration.provider|clean_class,
@@ -31,6 +32,10 @@
     {% elseif 'style_1' == content.field_style[0]['#markup'] %}
 
       {% include '@ish_drupal_module/block/section_list_10_style_1.html.twig' %}
+
+    {% elseif 'style_2' == content.field_style[0]['#markup'] %}
+
+      {% include '@ish_drupal_module/block/section_list_10_style_2.html.twig' %}
 
     {% else %}
 

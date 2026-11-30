@@ -42,3 +42,15 @@ function ish_drupal_module_update_9003() {
   // $fields = DefaultFields::default_node_fields;
   // ContentTypesConfig::setup_content_type('article', $fields);
 }
+function ish_drupal_module_update_9023(&$sandbox) {
+  $field_map = [
+    'node' => [
+      'field_subtitle' => 'text',
+    ],
+    'block_content' => [
+      'field_subtitle' => 'text',
+    ],
+  ];
+
+  return \Drupal\field_type_converter\FieldTypeConverter::processBatch($sandbox, $field_map);
+}

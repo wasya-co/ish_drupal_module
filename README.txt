@@ -26,6 +26,15 @@
   wco background
     #F8F3E8
 
+  == run on mac ==
+
+    brew install php@8.3
+    brew install composer
+    php -S localhost:8000 \
+      -d max_execution_time=300 \
+      -d max_input_time=300 \ # -t /path/to/folder
+    php -d memory_limit=512M vendor/bin/drush -l wco2.local cr
+
 = Test =
 
   export PATH="$PATH:/var/www/html/vendor/bin"

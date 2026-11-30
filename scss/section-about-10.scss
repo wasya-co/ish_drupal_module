@@ -3,7 +3,9 @@
   // border: 1px solid red;
 
   padding: 40px;
+}
 
+.SectionAbout10.style_1 {
   .container-2 {
     padding: 0 40px 40px 40px;
 
@@ -16,10 +18,15 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
   }
+}
+
+.SectionAbout10.style_2 {
+  // border: 1px solid gray;
+
+  padding: 120px 0 100px;
 
 
 }
-
 
 .Object3dRotating {
   > .row {

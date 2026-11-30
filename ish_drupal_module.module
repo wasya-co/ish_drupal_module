@@ -63,7 +63,34 @@ function logg($what, $label) {
 } */
 
 
+function ish_drupal_module_form_block_content_add_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
+  $bundle = $form_state->getFormObject()->getEntity()->bundle();
 
+  $form['help_link'] = [
+    '#type' => 'link',
+    '#title' => t('Block help'),
+    '#url' => \Drupal\Core\Url::fromUserInput('/admin/ish_drupal_module/blocks'),
+    '#weight' => -10,
+  ];
+
+  /* if ($bundle === 'section_about_10') {
+    $form['help_link'] = [
+      '#type' => 'link',
+      '#title' => t('Block help'),
+      '#url' => \Drupal\Core\Url::fromUserInput('/admin/ish_drupal_module/blocks/section_about_10'),
+      '#weight' => -10,
+    ];
+  } */
+
+  /* if ($bundle === 'section_callout_parallax') {
+    $form['help_link'] = [
+      '#type' => 'link',
+      '#title' => t('Block help'),
+      '#url' => \Drupal\Core\Url::fromUserInput('/help/blocks/section_callout_parallax'),
+      '#weight' => -10,
+    ];
+  } */
+}
 
 /*
  * Theme
@@ -137,6 +164,10 @@ function ish_drupal_module_theme($existing, $type, $theme, $path) {
     ],
 
     'node__card_folder' => [
+      'base hook' => 'node',
+      'path' => $path . '/templates/content',
+    ],
+    'node__card_simple' => [
       'base hook' => 'node',
       'path' => $path . '/templates/content',
     ],

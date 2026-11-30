@@ -2,6 +2,7 @@
   set classes = [
     'SectionAbout10',
     content.field_class_name[0]['#context']['value'],
+    content.field_style[0]['#markup'],
     'fixed-container',
 
     'block',
@@ -10,7 +11,7 @@
   ]
 %}
 
-{# <h1>{{ dump( content.field_link_text ) }}</h1> #}
+{# <h1>{{ dump( content.field_style[0]['#markup'] ) }}</h1> #}
 
 <div{{ attributes.addClass(classes) }} >
   {{ title_prefix }}
@@ -23,6 +24,14 @@
     {% if 'object3d_rotating' == content.field_style[0]['#markup'] %}
 
       {% include '@ish_drupal_module/block/section_about_10_object3d_rotating.html.twig' %}
+
+    {% elseif 'style_1' == content.field_style[0]['#markup'] %}
+
+      {% include '@ish_drupal_module/block/section_about_10_style_1.html.twig' %}
+
+    {% elseif 'style_2' == content.field_style[0]['#markup'] %}
+
+      {% include '@ish_drupal_module/block/section_about_10_style_2.html.twig' %}
 
     {% else %}
 
