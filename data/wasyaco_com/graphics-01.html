@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Creative Design Studio | Graphic Design & Digital Experiences</title>
+
+  <link
+    rel="stylesheet"
+    href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+  >
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: #202124;
+      background: #fff;
+    }
+
+    .navbar {
+      padding: 22px 0;
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .navbar-brand {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: #111 !important;
+    }
+
+    .navbar-brand span {
+      color: #7c3aed;
+    }
+
+    .nav-link {
+      color: #444 !important;
+      font-weight: 500;
+      margin-left: 22px;
+    }
+
+    .nav-link:hover {
+      color: #7c3aed !important;
+    }
+
+    .btn-main {
+      background: #7c3aed;
+      border-color: #7c3aed;
+      color: #fff;
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(124, 58, 237, 0.25);
+    }
+
+    .btn-main:hover {
+      background: #6d28d9;
+      border-color: #6d28d9;
+      color: #fff;
+    }
+
+    .btn-outline-main {
+      border: 2px solid #7c3aed;
+      color: #7c3aed;
+      padding: 11px 27px;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+
+    .btn-outline-main:hover {
+      background: #7c3aed;
+      color: #fff;
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 100px 0 120px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.15), transparent 30%),
+        radial-gradient(circle at 10% 80%, rgba(124, 58, 237, 0.15), transparent 35%),
+        linear-gradient(135deg, #faf9ff 0%, #fff 55%, #fdf5ff 100%);
+    }
+
+    .hero:before {
+      content: "";
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border: 1px solid rgba(124, 58, 237, 0.1);
+      border-radius: 50%;
+      right: -180px;
+      top: -180px;
+    }
+
+    .hero:after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border: 1px solid rgba(236, 72, 153, 0.1);
+      border-radius: 50%;
+      left: -150px;
+      bottom: -150px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: #7c3aed;
+      background: rgba(124, 58, 237, 0.08);
+      border-radius: 50px;
+      padding: 8px 17px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      line-height: 1.02;
+      font-weight: 800;
+      letter-spacing: -3px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #7c3aed, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: #666;
+      font-size: 19px;
+      line-height: 1.7;
+      max-width: 600px;
+      margin-bottom: 35px;
+    }
+
+    .hero-buttons .btn {
+      margin-right: 10px;
+      margin-bottom: 10px;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 450px;
+    }
+
+    .hero-card {
+      position: absolute;
+      width: 270px;
+      height: 330px;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(30, 20, 50, 0.18);
+    }
+
+    .hero-card-main {
+      right: 45px;
+      top: 40px;
+      transform: rotate(5deg);
+      z-index: 3;
+    }
+
+    .hero-card-secondary {
+      left: 25px;
+      top: 95px;
+      transform: rotate(-8deg);
+      z-index: 2;
+    }
+
+    .placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      background:
+        linear-gradient(135deg, #e9d5ff 0%, #ddd6fe 40%, #fbcfe8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6d28d9;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .placeholder.dark {
+      background: linear-gradient(135deg, #18181b, #312e81);
+      color: #fff;
+    }
+
+    .placeholder.blue {
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe, #c4b5fd);
+      color: #4338ca;
+    }
+
+    .placeholder.pink {
+      background: linear-gradient(135deg, #fce7f3, #fbcfe8, #ddd6fe);
+      color: #be185d;
+    }
+
+    /* TRUST */
+
+    .trust {
+      padding: 28px 0;
+      border-bottom: 1px solid #eee;
+      background: #fff;
+    }
+
+    .trust-text {
+      color: #999;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .trust-item {
+      color: #bbb;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    /* SECTIONS */
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-light {
+      background: #fafafa;
+    }
+
+    .section-heading {
+      max-width: 700px;
+      margin-bottom: 55px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 15px;
+    }
+
+    .section-heading h2 {
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading p {
+      color: #777;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    /* SERVICES */
+
+    .service-card {
+      height: 100%;
+      padding: 35px 30px;
+      border: 1px solid #eee;
+      border-radius: 18px;
+      background: #fff;
+      transition: all .25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 55px rgba(20, 10, 40, 0.1);
+      border-color: transparent;
+    }
+
+    .service-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f3e8ff;
+      color: #7c3aed;
+      font-size: 25px;
+      font-weight: 800;
+      margin-bottom: 25px;
+    }
+
+    .service-card h3 {
+      font-size: 22px;
+      font-weight: 750;
+      margin-bottom: 13px;
+    }
+
+    .service-card p {
+      color: #777;
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    /* PORTFOLIO */
+
+    .portfolio-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      margin-bottom: 30px;
+      background: #eee;
+    }
+
+    .portfolio-card .placeholder {
+      height: 340px;
+      transition: transform .5s ease;
+    }
+
+    .portfolio-card:hover .placeholder {
+      transform: scale(1.05);
+    }
+
+    .portfolio-overlay {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      padding: 20px 22px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+    }
+
+    .portfolio-overlay h4 {
+      font-weight: 750;
+      margin: 0 0 4px;
+    }
+
+    .portfolio-overlay p {
+      margin: 0;
+      color: #777;
+      font-size: 14px;
+    }
+
+    /* FEATURE */
+
+    .feature {
+      padding: 35px 0;
+    }
+
+    .feature-image {
+      min-height: 480px;
+      border-radius: 25px;
+      overflow: hidden;
+    }
+
+    .feature-image .placeholder {
+      min-height: 480px;
+    }
+
+    .feature-content {
+      padding: 30px 30px 30px 55px;
+    }
+
+    .feature-content h2 {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+
+    .feature-content p {
+      color: #777;
+      line-height: 1.8;
+      font-size: 17px;
+    }
+
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 30px 0;
+    }
+
+    .check-list li {
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .check-list li:before {
+      content: "✓";
+      color: #7c3aed;
+      font-weight: 800;
+      margin-right: 12px;
+    }
+
+    /* PROCESS */
+
+    .process-number {
+      font-size: 55px;
+      font-weight: 800;
+      color: #e5e7eb;
+      line-height: 1;
+      margin-bottom: 15px;
+    }
+
+    .process h3 {
+      font-size: 20px;
+      font-weight: 750;
+    }
+
+    .process p {
+      color: #777;
+      line-height: 1.7;
+    }
+
+    /* CTA */
+
+    .cta {
+      margin: 40px 0 100px;
+    }
+
+    .cta-inner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      padding: 80px 60px;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(236, 72, 153, .45), transparent 30%),
+        radial-gradient(circle at 10% 80%, rgba(96, 165, 250, .25), transparent 35%),
+        linear-gradient(135deg, #18111f, #31204c);
+      color: #fff;
+    }
+
+    .cta-inner h2 {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      max-width: 650px;
+    }
+
+    .cta-inner p {
+      color: #d5d0db;
+      font-size: 17px;
+      max-width: 600px;
+      line-height: 1.7;
+      margin: 20px 0 30px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 45px 0;
+      border-top: 1px solid #eee;
+    }
+
+    .footer-brand {
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .footer-brand span {
+      color: #7c3aed;
+    }
+
+    footer p {
+      color: #999;
+      margin: 0;
+    }
+
+    .footer-links a {
+      color: #666;
+      margin-left: 25px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .footer-links a:hover {
+      color: #7c3aed;
+    }
+
+    @media (max-width: 991px) {
+      .hero h1 {
+        font-size: 52px;
+      }
+
+      .hero-art {
+        margin-top: 50px;
+      }
+
+      .feature-content {
+        padding: 40px 10px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .navbar {
+        padding: 15px 0;
+      }
+
+      .nav-link {
+        margin-left: 0;
+      }
+
+      .hero {
+        padding: 70px 0 80px;
+      }
+
+      .hero h1 {
+        font-size: 43px;
+        letter-spacing: -2px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      .hero-art {
+        min-height: 400px;
+      }
+
+      .hero-card {
+        width: 220px;
+        height: 280px;
+      }
+
+      .hero-card-main {
+        right: 10px;
+      }
+
+      .hero-card-secondary {
+        left: 0;
+      }
+
+      .section {
+        padding: 70px 0;
+      }
+
+      .section-heading h2 {
+        font-size: 35px;
+      }
+
+      .feature-content h2 {
+        font-size: 35px;
+      }
+
+      .cta-inner {
+        padding: 55px 30px;
+      }
+
+      .cta-inner h2 {
+        font-size: 35px;
+      }
+
+      .footer-links {
+        margin-top: 20px;
+      }
+
+      .footer-links a {
+        margin-left: 0;
+        margin-right: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar navbar-expand-lg navbar-light sticky-top">
+  <div class="container">
+
+    <a class="navbar-brand" href="#">
+      Studio<span>.</span>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-toggle="collapse"
+      data-target="#mainNav"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ml-auto align-items-lg-center">
+        <li class="nav-item">
+          <a class="nav-link" href="#services">Services</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#work">Our Work</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#process">Process</a>
+        </li>
+        <li class="nav-item ml-lg-3">
+          <a class="btn btn-main" href="#contact">Start a Project</a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="container">
+    <div class="row align-items-center">
+
+      <div class="col-lg-7 hero-content">
+
+        <span class="eyebrow">Creative Design Studio</span>
+
+        <h1>
+          Design that makes
+          <span>your brand impossible to ignore.</span>
+        </h1>
+
+        <p>
+          We create distinctive visual experiences for companies that want
+          to look better, communicate clearly, and stand out everywhere
+          their customers see them.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-main">
+            Start a Project
+          </a>
+
+          <a href="#work" class="btn btn-outline-main">
+            Explore Our Work
+          </a>
+        </div>
+
+      </div>
+
+      <div class="col-lg-5">
+
+        <div class="hero-art">
+
+          <!-- IMAGE PLACEHOLDER 1 -->
+
+          <div class="hero-card hero-card-secondary">
+            <div class="placeholder pink">
+              Image Placeholder
+            </div>
+          </div>
+
+          <!-- IMAGE PLACEHOLDER 2 -->
+
+          <div class="hero-card hero-card-main">
+            <div class="placeholder dark">
+              Image Placeholder
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+
+<!-- TRUST -->
+
+<section class="trust">
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <div class="col-md-3">
+        <p class="trust-text">Creative services for</p>
+      </div>
+
+      <div class="col-md-9">
+        <div class="row text-center">
+
+          <div class="col-6 col-md-3">
+            <div class="trust-item">STARTUPS</div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="trust-item">AGENCIES</div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="trust-item">BRANDS</div>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <div class="trust-item">BUSINESSES</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- SERVICES -->
+
+<section class="section" id="services">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow">What We Do</span>
+
+      <h2>
+        From first sketch to final pixel.
+      </h2>
+
+      <p>
+        One creative team for the visual work your business needs,
+        from identity and illustration to interactive 3D experiences
+        and polished video.
+      </p>
+    </div>
+
+    <div class="row">
+
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="service-card">
+
+          <div class="service-icon">L</div>
+
+          <h3>Logo Design</h3>
+
+          <p>
+            Memorable logos and visual identities built around your
+            company's personality, positioning, and audience.
+          </p>
+
+        </div>
+      </div>
+
+
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="service-card">
+
+          <div class="service-icon">I</div>
+
+          <h3>Illustration</h3>
+
+          <p>
+            Custom illustrations, graphics, characters, icons, and
+            visual systems that give your brand its own distinctive style.
+          </p>
+
+        </div>
+      </div>
+
+
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="service-card">
+
+          <div class="service-icon">3D</div>
+
+          <h3>Three.js Solutions</h3>
+
+          <p>
+            Interactive 3D websites, product visualizations, WebGL
+            experiences, animations, and immersive digital interfaces.
+          </p>
+
+        </div>
+      </div>
+
+
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="service-card">
+
+          <div class="service-icon">W</div>
+
+          <h3>Web Design</h3>
+
+          <p>
+            Modern responsive websites that combine strong visual
+            design with intuitive navigation and clear communication.
+          </p>
+
+        </div>
+      </div>
+
+
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="service-card">
+
+          <div class="service-icon">P</div>
+
+          <h3>Print Design</h3>
+
+          <p>
+            Brochures, business cards, packaging, posters, catalogs,
+            signage, presentations, and professionally prepared artwork.
+          </p>
+
+        </div>
+      </div>
+
+
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="service-card">
+
+          <div class="service-icon">V</div>
+
+          <h3>Video Editing</h3>
+
+          <p>
+            Professional editing, motion graphics, titles, transitions,
+            social content, promotional videos, and branded media.
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PORTFOLIO -->
+
+<section class="section section-light" id="work">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <span class="eyebrow">Selected Work</span>
+
+      <h2>
+        Visuals with a purpose.
+      </h2>
+
+      <p>
+        Every design decision should help your audience understand,
+        remember, and trust your brand.
+      </p>
+
+    </div>
+
+
+    <div class="row">
+
+      <div class="col-lg-7">
+
+        <div class="portfolio-card">
+
+          <!-- IMAGE PLACEHOLDER 3 -->
+
+          <div class="placeholder dark">
+            Image Placeholder
+          </div>
+
+          <div class="portfolio-overlay">
+            <h4>Brand Identity</h4>
+            <p>Logo design · Art direction · Visual system</p>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-lg-5">
+
+        <div class="portfolio-card">
+
+          <!-- IMAGE PLACEHOLDER 4 -->
+
+          <div class="placeholder blue">
+            Image Placeholder
+          </div>
+
+          <div class="portfolio-overlay">
+            <h4>Interactive Experience</h4>
+            <p>Three.js · WebGL · 3D visualization</p>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-lg-5">
+
+        <div class="portfolio-card">
+
+          <div class="placeholder pink">
+            Image Placeholder
+          </div>
+
+          <div class="portfolio-overlay">
+            <h4>Editorial Design</h4>
+            <p>Print · Layout · Illustration</p>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-lg-7">
+
+        <div class="portfolio-card">
+
+          <!-- IMAGE PLACEHOLDER 5 -->
+
+          <div class="placeholder">
+            Image Placeholder
+          </div>
+
+          <div class="portfolio-overlay">
+            <h4>Digital Campaign</h4>
+            <p>Creative direction · Video · Web design</p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FEATURE -->
+
+<section class="section">
+
+  <div class="container">
+
+    <div class="row align-items-center feature">
+
+      <div class="col-lg-6">
+
+        <div class="feature-image">
+
+          <div class="placeholder dark">
+            Large Image Placeholder
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-6">
+
+        <div class="feature-content">
+
+          <span class="eyebrow">More Than Pretty Pictures</span>
+
+          <h2>
+            Design that works as hard as your business.
+          </h2>
+
+          <p>
+            Great design isn't decoration. It's a communication system.
+            We combine aesthetics, usability, technology, and strategy
+            to create work that looks great and performs in the real world.
+          </p>
+
+          <ul class="check-list">
+            <li>Consistent visual identity</li>
+            <li>Responsive digital experiences</li>
+            <li>Production-ready artwork</li>
+            <li>Modern interactive technology</li>
+            <li>Clear communication and fast iteration</li>
+          </ul>
+
+          <a href="#contact" class="btn btn-main">
+            Discuss Your Project
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PROCESS -->
+
+<section class="section section-light" id="process">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <span class="eyebrow">Our Process</span>
+
+      <h2>
+        Simple process. Serious design.
+      </h2>
+
+      <p>
+        We keep projects organized and collaborative from the first
+        conversation through final delivery.
+      </p>
+
+    </div>
+
+
+    <div class="row">
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="process">
+
+          <div class="process-number">01</div>
+
+          <h3>Discover</h3>
+
+          <p>
+            We learn about your business, audience, goals, and
+            the problem the design needs to solve.
+          </p>
+
+        </div>
+      </div>
+
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="process">
+
+          <div class="process-number">02</div>
+
+          <h3>Concept</h3>
+
+          <p>
+            We explore visual directions and turn ideas into
+            clear creative concepts.
+          </p>
+
+        </div>
+      </div>
+
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="process">
+
+          <div class="process-number">03</div>
+
+          <h3>Create</h3>
+
+          <p>
+            We refine the selected direction into polished,
+            production-ready design.
+          </p>
+
+        </div>
+      </div>
+
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <div class="process">
+
+          <div class="process-number">04</div>
+
+          <h3>Deliver</h3>
+
+          <p>
+            You receive organized, final artwork prepared for
+            web, print, video, or digital production.
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="container cta" id="contact">
+
+  <div class="cta-inner">
+
+    <h2>
+      Have an idea worth making beautiful?
+    </h2>
+
+    <p>
+      Tell us what you're building. We'll help turn the idea into
+      a visual experience your customers remember.
+    </p>
+
+    <a href="mailto:hello@example.com" class="btn btn-main">
+      Start a Conversation
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <div class="col-md-5">
+
+        <div class="footer-brand">
+          Studio<span>.</span>
+        </div>
+
+        <p class="mt-2">
+          Graphic design, digital experiences, and creative technology.
+        </p>
+
+      </div>
+
+      <div class="col-md-7 text-md-right">
+
+        <div class="footer-links">
+          <a href="#services">Services</a>
+          <a href="#work">Work</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</footer>
+
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Ruby on Rails Custom Software Development</title>
+
+  <!-- Bootstrap 4 -->
+  <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" > -->
+  <link rel="stylesheet" href="bootstrap@4.5.2.min.css" >
+
+  <style>
+    :root {
+      --primary: #cc0000;
+      --primary-dark: #990000;
+      --dark: #15171a;
+      --dark-2: #202328;
+      --text: #34383d;
+      --muted: #6c757d;
+      --light: #f5f6f8;
+      --border: #e5e7ea;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      background: #fff;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-light {
+      background: var(--light);
+    }
+
+    .section-dark {
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .section-dark h2,
+    .section-dark h3,
+    .section-dark h4 {
+      color: #fff;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-dark .eyebrow {
+      color: #ff6666;
+    }
+
+    .section-title {
+      max-width: 720px;
+      margin: 0 auto 20px;
+      font-size: 42px;
+      line-height: 1.15;
+    }
+
+    .section-intro {
+      max-width: 680px;
+      margin: 0 auto 55px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .section-dark .section-intro {
+      color: #b8bdc4;
+    }
+
+    /* Navbar */
+
+    .navbar {
+      padding: 18px 0;
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .navbar-brand {
+      color: var(--dark) !important;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .navbar-brand span {
+      color: var(--primary);
+    }
+
+    .navbar-nav .nav-link {
+      margin-left: 20px;
+      color: #444 !important;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: var(--primary) !important;
+    }
+
+    .btn {
+      border-radius: 4px;
+      padding: 12px 25px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-dark {
+      border-width: 2px;
+    }
+
+    /* Hero */
+
+    .hero {
+      position: relative;
+      padding: 120px 0 100px;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, #ffffff 0%, #f7f7f8 55%, #f1f1f2 100%);
+    }
+
+    .hero:before {
+      content: "";
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      right: -250px;
+      top: -250px;
+      border-radius: 50%;
+      background: rgba(204, 0, 0, 0.05);
+    }
+
+    .hero h1 {
+      max-width: 800px;
+      margin-bottom: 25px;
+      font-size: 58px;
+      line-height: 1.05;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-lead {
+      max-width: 680px;
+      margin-bottom: 35px;
+      color: #60656b;
+      font-size: 20px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      margin-bottom: 50px;
+    }
+
+    .hero-actions .btn {
+      margin-right: 10px;
+    }
+
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .proof-item {
+      margin-right: 40px;
+      color: #6c7075;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .proof-item strong {
+      display: block;
+      color: var(--dark);
+      font-size: 18px;
+    }
+
+    /* Image placeholders */
+
+    .image-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      padding: 30px;
+      border: 2px dashed #c8cdd2;
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, #f3f4f5 25%, #e9ebed 25%, #e9ebed 50%, #f3f4f5 50%, #f3f4f5 75%, #e9ebed 75%);
+      background-size: 32px 32px;
+      color: #777d83;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .image-placeholder.large {
+      min-height: 420px;
+    }
+
+    .image-placeholder.dark {
+      border-color: #555b62;
+      background:
+        linear-gradient(135deg, #24272b 25%, #202328 25%, #202328 50%, #24272b 50%, #24272b 75%, #202328 75%);
+      background-size: 32px 32px;
+      color: #9da2a8;
+    }
+
+    /* Services */
+
+    .service-card {
+      height: 100%;
+      padding: 35px 30px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      transition: all 0.25s ease;
+    }
+
+    .service-card:hover {
+      border-color: #d4d7da;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+      transform: translateY(-4px);
+    }
+
+    .service-number {
+      margin-bottom: 20px;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .service-card h3 {
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
+
+    .service-card p {
+      margin-bottom: 0;
+      color: #6c7075;
+    }
+
+    /* Rails section */
+
+    .rails-feature {
+      padding: 25px 0;
+      border-bottom: 1px solid #34383d;
+    }
+
+    .rails-feature:last-child {
+      border-bottom: 0;
+    }
+
+    .rails-feature h4 {
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .rails-feature p {
+      margin-bottom: 0;
+      color: #aeb3b9;
+    }
+
+    .code-panel {
+      padding: 30px;
+      border: 1px solid #34383d;
+      border-radius: 6px;
+      background: #0e1012;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .code-panel .code-line {
+      display: block;
+      color: #aeb5bd;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    .code-panel .keyword {
+      color: #ff7777;
+    }
+
+    .code-panel .string {
+      color: #b8d98b;
+    }
+
+    /* Process */
+
+    .process {
+      position: relative;
+    }
+
+    .process-step {
+      position: relative;
+      height: 100%;
+      padding: 25px;
+    }
+
+    .process-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 20px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .process-step h3 {
+      font-size: 20px;
+    }
+
+    .process-step p {
+      color: var(--muted);
+    }
+
+    /* Why us */
+
+    .check-list {
+      padding: 0;
+      margin: 30px 0 0;
+      list-style: none;
+    }
+
+    .check-list li {
+      position: relative;
+      padding: 12px 0 12px 30px;
+      border-bottom: 1px solid var(--border);
+      color: #4e5358;
+    }
+
+    .check-list li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Testimonials */
+
+    .testimonial {
+      height: 100%;
+      padding: 35px;
+      border-radius: 6px;
+      background: #fff;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+    }
+
+    .testimonial blockquote {
+      margin-bottom: 25px;
+      color: #444a50;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    .testimonial-author {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .testimonial-author span {
+      display: block;
+      color: #888e94;
+      font-weight: 400;
+    }
+
+    /* CTA */
+
+    .cta {
+      padding: 90px 0;
+      background:
+        linear-gradient(120deg, #8f0000 0%, #cc0000 55%, #b00000 100%);
+      color: #fff;
+    }
+
+    .cta h2 {
+      max-width: 750px;
+      margin: 0 auto 20px;
+      color: #fff;
+      font-size: 44px;
+      line-height: 1.15;
+    }
+
+    .cta p {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 18px;
+    }
+
+    .cta .btn-light {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Contact */
+
+    .contact-card {
+      padding: 45px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.06);
+    }
+
+    .form-control {
+      height: 50px;
+      border-color: #dfe2e5;
+      border-radius: 3px;
+    }
+
+    textarea.form-control {
+      height: auto;
+    }
+
+    .form-control:focus {
+      border-color: #cc6666;
+      box-shadow: 0 0 0 0.2rem rgba(204, 0, 0, 0.1);
+    }
+
+    .contact-info {
+      padding-left: 35px;
+    }
+
+    .contact-info h3 {
+      margin-bottom: 20px;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+    }
+
+    .contact-detail {
+      margin-top: 30px;
+    }
+
+    .contact-detail strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--dark);
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 35px 0;
+      background: #111315;
+      color: #777c82;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: #aaaeb3;
+    }
+
+    footer a:hover {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 991px) {
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      .navbar-nav .nav-link {
+        margin-left: 0;
+      }
+
+      .contact-info {
+        padding-left: 0;
+        margin-top: 40px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .section {
+        padding: 70px 0;
+      }
+
+      .hero {
+        padding: 80px 0 70px;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+        letter-spacing: -1px;
+      }
+
+      .hero-lead {
+        font-size: 18px;
+      }
+
+      .section-title {
+        font-size: 34px;
+      }
+
+      .cta h2 {
+        font-size: 34px;
+      }
+
+      .hero-proof {
+        display: block;
+      }
+
+      .proof-item {
+        margin-bottom: 20px;
+      }
+
+      .image-placeholder.large {
+        min-height: 280px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+
+<nav class="navbar navbar-expand-lg navbar-light sticky-top">
+  <div class="container">
+
+    <a class="navbar-brand" href="#">
+      Ruby<span>Works</span>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-toggle="collapse"
+      data-target="#mainNav"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ml-auto align-items-lg-center">
+        <li class="nav-item">
+          <a class="nav-link" href="#services">Services</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#process">Process</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#why-us">Why Rails</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#contact">Contact</a>
+        </li>
+        <li class="nav-item ml-lg-3 mt-2 mt-lg-0">
+          <a class="btn btn-primary" href="#contact">
+            Start a Project
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- Hero -->
+
+<section class="hero">
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <div class="col-lg-7">
+
+        <span class="eyebrow">Ruby on Rails Development</span>
+
+        <h1>
+          Custom software built with
+          <span>Ruby on Rails.</span>
+        </h1>
+
+        <p class="hero-lead">
+          We design and develop custom web applications, business platforms,
+          APIs and automation systems for companies that need software built
+          around the way their business actually works.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">
+            Discuss Your Project
+          </a>
+
+          <a href="#services" class="btn btn-outline-dark">
+            Explore Services
+          </a>
+        </div>
+
+        <div class="hero-proof">
+          <div class="proof-item">
+            <strong>Custom Software</strong>
+            Built around your business
+          </div>
+
+          <div class="proof-item">
+            <strong>Ruby on Rails</strong>
+            Proven application framework
+          </div>
+
+          <div class="proof-item">
+            <strong>Long-Term</strong>
+            Development partner
+          </div>
+        </div>
+
+      </div>
+
+      <div class="col-lg-5 mt-5 mt-lg-0">
+
+        <!-- IMAGE PLACEHOLDER 1 -->
+        <div class="image-placeholder large">
+          Image Placeholder 1<br>
+          Hero / Rails Application Screenshot
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Services -->
+
+<section class="section" id="services">
+
+  <div class="container">
+
+    <div class="text-center">
+      <span class="eyebrow">What We Build</span>
+
+      <h2 class="section-title">
+        Software that solves real business problems
+      </h2>
+
+      <p class="section-intro">
+        From internal business systems to customer-facing platforms,
+        we build software that replaces manual processes, connects
+        disconnected systems and creates new capabilities.
+      </p>
+    </div>
+
+    <div class="row">
+
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="service-card">
+
+          <div class="service-number">01</div>
+
+          <h3>Custom Web Applications</h3>
+
+          <p>
+            Full-featured web applications designed specifically for
+            your workflows, users and business requirements.
+          </p>
+
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="service-card">
+
+          <div class="service-number">02</div>
+
+          <h3>Business Software</h3>
+
+          <p>
+            Replace spreadsheets, disconnected tools and repetitive
+            administrative work with centralized business software.
+          </p>
+
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="service-card">
+
+          <div class="service-number">03</div>
+
+          <h3>APIs & Integrations</h3>
+
+          <p>
+            Connect your application with payment providers, CRMs,
+            ERPs, external APIs, databases and third-party services.
+          </p>
+
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="service-card">
+
+          <div class="service-number">04</div>
+
+          <h3>Automation</h3>
+
+          <p>
+            Automate repetitive operations, data processing,
+            communications and workflows so your team can focus
+            on higher-value work.
+          </p>
+
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="service-card">
+
+          <div class="service-number">05</div>
+
+          <h3>Legacy Modernization</h3>
+
+          <p>
+            Modernize aging applications and infrastructure without
+            throwing away the business logic and knowledge already
+            embedded in your software.
+          </p>
+
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="service-card">
+
+          <div class="service-number">06</div>
+
+          <h3>AI-Powered Applications</h3>
+
+          <p>
+            Add AI to existing applications and business processes,
+            including document processing, assistants, classification
+            and intelligent automation.
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- Image / Application showcase -->
+
+<section class="section section-light">
+
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <div class="col-lg-6 mb-5 mb-lg-0">
+
+        <!-- IMAGE PLACEHOLDER 2 -->
+        <div class="image-placeholder large">
+          Image Placeholder 2<br>
+          Custom Application / Dashboard
+        </div>
+
+      </div>
+
+      <div class="col-lg-6 pl-lg-5">
+
+        <span class="eyebrow">Built for Your Business</span>
+
+        <h2>
+          Your business is unique.
+          Your software should be too.
+        </h2>
+
+        <p>
+          Off-the-shelf software can be useful, but it often forces your
+          team to adapt to someone else's workflow. Custom software lets
+          you design the workflow around your business instead.
+        </p>
+
+        <p>
+          We work directly with your team to understand how information
+          moves through your organization, where work gets stuck and
+          which processes can be improved through software.
+        </p>
+
+        <a href="#contact" class="btn btn-primary mt-3">
+          Talk About Your Requirements
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- Rails -->
+
+<section class="section section-dark">
+
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <div class="col-lg-6">
+
+        <span class="eyebrow">Why Ruby on Rails</span>
+
+        <h2 class="mb-4">
+          A framework built for serious web applications.
+        </h2>
+
+        <p class="section-intro ml-0 mb-4">
+          Ruby on Rails gives development teams a productive foundation
+          for building sophisticated applications without unnecessary
+          complexity.
+        </p>
+
+        <div class="rails-feature">
+
+          <h4>Fast Development</h4>
+
+          <p>
+            Rails provides conventions and mature tools that allow
+            developers to spend more time solving business problems
+            and less time reinventing infrastructure.
+          </p>
+
+        </div>
+
+        <div class="rails-feature">
+
+          <h4>Proven Technology</h4>
+
+          <p>
+            Rails has been used to build and operate demanding web
+            applications for more than two decades.
+          </p>
+
+        </div>
+
+        <div class="rails-feature">
+
+          <h4>Maintainable Code</h4>
+
+          <p>
+            Strong conventions make Rails applications easier to
+            understand, extend and maintain over time.
+          </p>
+
+        </div>
+
+        <div class="rails-feature">
+
+          <h4>Excellent Ecosystem</h4>
+
+          <p>
+            Mature libraries and integrations provide a strong foundation
+            for authentication, payments, APIs, background jobs,
+            databases and more.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-5 offset-lg-1 mt-5 mt-lg-0">
+
+        <!-- IMAGE PLACEHOLDER 3 -->
+        <div class="image-placeholder dark large">
+          Image Placeholder 3<br>
+          Ruby on Rails / Code / Architecture
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- Process -->
+
+<section class="section" id="process">
+
+  <div class="container">
+
+    <div class="text-center">
+
+      <span class="eyebrow">Our Process</span>
+
+      <h2 class="section-title">
+        From idea to working software
+      </h2>
+
+      <p class="section-intro">
+        A straightforward development process keeps the project focused
+        on business outcomes instead of unnecessary complexity.
+      </p>
+
+    </div>
+
+    <div class="row process">
+
+      <div class="col-md-6 col-lg-3 mb-4">
+
+        <div class="process-step">
+
+          <div class="process-number">1</div>
+
+          <h3>Understand</h3>
+
+          <p>
+            We learn how your business works, what you're trying to
+            accomplish and where the current process breaks down.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+
+        <div class="process-step">
+
+          <div class="process-number">2</div>
+
+          <h3>Plan</h3>
+
+          <p>
+            We define the application architecture, features,
+            integrations and development priorities.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+
+        <div class="process-step">
+
+          <div class="process-number">3</div>
+
+          <h3>Build</h3>
+
+          <p>
+            We develop the application in focused iterations, keeping
+            the product usable and testable throughout development.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+
+        <div class="process-step">
+
+          <div class="process-number">4</div>
+
+          <h3>Improve</h3>
+
+          <p>
+            After launch, we continue improving the application as
+            your business grows and requirements evolve.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- Automation -->
+
+<section class="section section-light">
+
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <div class="col-lg-6 pr-lg-5">
+
+        <span class="eyebrow">Software + Automation</span>
+
+        <h2>
+          Turn repetitive work into automated workflows.
+        </h2>
+
+        <p>
+          Custom software becomes significantly more valuable when it
+          connects directly to the processes your team performs every day.
+        </p>
+
+        <ul class="check-list">
+
+          <li>Automate repetitive administrative tasks</li>
+          <li>Move data automatically between systems</li>
+          <li>Generate reports and documents</li>
+          <li>Trigger notifications and business workflows</li>
+          <li>Integrate APIs and third-party services</li>
+          <li>Introduce AI where it provides measurable value</li>
+
+        </ul>
+
+      </div>
+
+      <div class="col-lg-6 mt-5 mt-lg-0">
+
+        <!-- IMAGE PLACEHOLDER 4 -->
+        <div class="image-placeholder large">
+          Image Placeholder 4<br>
+          Automation Workflow / System Diagram
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- Why Us -->
+
+<section class="section" id="why-us">
+
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <div class="col-lg-5">
+
+        <!-- IMAGE PLACEHOLDER 5 -->
+        <div class="image-placeholder large">
+          Image Placeholder 5<br>
+          Development Team / Project Image
+        </div>
+
+      </div>
+
+      <div class="col-lg-6 offset-lg-1 mt-5 mt-lg-0">
+
+        <span class="eyebrow">A Long-Term Technology Partner</span>
+
+        <h2>
+          We build software with the future in mind.
+        </h2>
+
+        <p>
+          Custom software is an investment. The application needs to
+          remain useful after the initial launch, which means architecture,
+          maintainability and scalability matter from the beginning.
+        </p>
+
+        <ul class="check-list">
+
+          <li>Experienced Ruby on Rails development</li>
+          <li>Clean, maintainable application architecture</li>
+          <li>API-first integrations</li>
+          <li>Database-driven business applications</li>
+          <li>Cloud and server deployment</li>
+          <li>Ongoing development and maintenance</li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- Testimonials -->
+
+<section class="section section-light">
+
+  <div class="container">
+
+    <div class="text-center">
+
+      <span class="eyebrow">Client Experience</span>
+
+      <h2 class="section-title">
+        Built around business outcomes
+      </h2>
+
+    </div>
+
+    <div class="row">
+
+      <div class="col-lg-4 mb-4">
+
+        <div class="testimonial">
+
+          <blockquote>
+            "The biggest difference was having software designed around
+            our actual workflow instead of changing our workflow to fit
+            the software."
+          </blockquote>
+
+          <div class="testimonial-author">
+            Operations Director
+            <span>Business Services Company</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-4 mb-4">
+
+        <div class="testimonial">
+
+          <blockquote>
+            "We were able to replace several disconnected processes with
+            one application and eliminate a significant amount of manual
+            work."
+          </blockquote>
+
+          <div class="testimonial-author">
+            Founder
+            <span>Technology Company</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-4 mb-4">
+
+        <div class="testimonial">
+
+          <blockquote>
+            "The application continues to evolve with the business.
+            We can add new functionality without having to start over."
+          </blockquote>
+
+          <div class="testimonial-author">
+            CTO
+            <span>Growing Software Business</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta">
+
+  <div class="container text-center">
+
+    <h2>
+      Have a software problem that needs solving?
+    </h2>
+
+    <p>
+      Tell us what you're trying to build, improve or automate.
+      We'll help you determine the right technical approach.
+    </p>
+
+    <a href="#contact" class="btn btn-light btn-lg">
+      Start a Conversation
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- Contact -->
+
+<section class="section" id="contact">
+
+  <div class="container">
+
+    <div class="row align-items-start">
+
+      <div class="col-lg-7">
+
+        <div class="contact-card">
+
+          <span class="eyebrow">Start a Project</span>
+
+          <h2 class="mb-4">
+            Let's discuss your software requirements.
+          </h2>
+
+          <form>
+
+            <div class="form-row">
+
+              <div class="form-group col-md-6">
+                <label for="name">Name</label>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  id="name"
+                  placeholder="Your name"
+                >
+              </div>
+
+              <div class="form-group col-md-6">
+                <label for="email">Email</label>
+
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  placeholder="you@company.com"
+                >
+              </div>
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="company">Company</label>
+
+              <input
+                type="text"
+                class="form-control"
+                id="company"
+                placeholder="Company name"
+              >
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="project">Tell us about your project</label>
+
+              <textarea
+                class="form-control"
+                id="project"
+                rows="6"
+                placeholder="What are you trying to build, improve or automate?"
+              ></textarea>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg">
+              Send Project Inquiry
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-5">
+
+        <div class="contact-info">
+
+          <span class="eyebrow">Custom Software Development</span>
+
+          <h3>
+            Let's figure out what makes sense for your business.
+          </h3>
+
+          <p>
+            Whether you have a detailed technical specification or just
+            a business problem that needs solving, we can start from
+            where you are.
+          </p>
+
+          <div class="contact-detail">
+
+            <strong>Typical projects</strong>
+
+            <p>
+              SaaS applications<br>
+              Internal business systems<br>
+              APIs and integrations<br>
+              Workflow automation<br>
+              Legacy application modernization<br>
+              AI-powered applications
+            </p>
+
+          </div>
+
+          <div class="contact-detail">
+
+            <strong>Technology</strong>
+
+            <p>
+              Ruby on Rails, Ruby, PostgreSQL, JavaScript,
+              APIs, background processing, cloud infrastructure
+              and modern AI technologies.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- Footer -->
+
+<footer>
+
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <div class="col-md-6">
+
+        <strong style="color: #fff;">
+          Ruby<span style="color: #cc0000;">Works</span>
+        </strong>
+
+        <span class="ml-3">
+          Custom Ruby on Rails Software Development
+        </span>
+
+      </div>
+
+      <div class="col-md-6 text-md-right mt-3 mt-md-0">
+
+        <a href="#services">Services</a>
+        <span class="mx-2">|</span>
+        <a href="#process">Process</a>
+        <span class="mx-2">|</span>
+        <a href="#contact">Contact</a>
+
+      </div>
+
+    </div>
+
+    <div class="mt-4 pt-4" style="border-top: 1px solid #292c30;">
+      &copy; 2026 RubyWorks. All rights reserved.
+    </div>
+
+  </div>
+
+</footer>
+
+
+<!-- Bootstrap 4 JavaScript -->
+<!-- <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script> -->
+<!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script> -->
+
+<script src="jquery@3.5.1.slim.min.js"></script>
+<script src="bootstrap@4.5.3.bundle.min.js"></script>
+
+</body>
+</html>

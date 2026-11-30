@@ -64,8 +64,8 @@
 
   * tag, push to wasya-co remote:
 
-    git tag -a v3.3.4 -m "Release v3.3.4"
-    git push origin v3.3.4
+    git tag -a v3.3.5 -m "Release v3.3.5"
+    git push origin v3.3.5
 
 
   * update version in composer.json

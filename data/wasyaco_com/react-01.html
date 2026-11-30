@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>ReactJS Custom Software Development | Custom React Applications</title>
+
+  <meta name="description" content="Custom ReactJS software development for web applications, dashboards, SaaS platforms, business systems and high-performance digital products.">
+
+  <!-- Bootstrap 4 -->
+  <link
+    rel="stylesheet"
+    href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+  >
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --dark: #111827;
+      --dark-2: #1f2937;
+      --text: #4b5563;
+      --light: #f5f7fb;
+      --border: #e5e7eb;
+      --white: #ffffff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.7;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    a {
+      color: var(--primary);
+    }
+
+    a:hover {
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1140px;
+    }
+
+    /* Navbar */
+
+    .navbar {
+      padding: 18px 0;
+      background: #fff;
+      border-bottom: 1px solid #eef0f4;
+    }
+
+    .navbar-brand {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--dark) !important;
+      letter-spacing: -0.5px;
+    }
+
+    .navbar-brand span {
+      color: var(--primary);
+    }
+
+    .navbar-nav .nav-link {
+      color: #374151 !important;
+      font-size: 15px;
+      font-weight: 500;
+      margin-left: 24px;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: var(--primary) !important;
+    }
+
+    .nav-cta {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 10px 20px !important;
+      border-radius: 5px;
+      margin-left: 25px !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary-dark);
+    }
+
+    /* General */
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-light {
+      background: var(--light);
+    }
+
+    .section-dark {
+      background: var(--dark);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      font-size: 42px;
+      line-height: 1.2;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+
+    .section-lead {
+      font-size: 18px;
+      max-width: 700px;
+      margin: 0 auto;
+      color: #6b7280;
+    }
+
+    /* Hero */
+
+    .hero {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.12), transparent 35%),
+        linear-gradient(135deg, #ffffff 0%, #f5f8ff 100%);
+      padding: 95px 0 100px;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      font-size: 58px;
+      line-height: 1.08;
+      letter-spacing: -2px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero-lead {
+      font-size: 20px;
+      line-height: 1.7;
+      max-width: 650px;
+      margin-bottom: 35px;
+      color: #4b5563;
+    }
+
+    .btn-primary-custom {
+      background: var(--primary);
+      border: 2px solid var(--primary);
+      color: #fff;
+      font-weight: 700;
+      padding: 13px 27px;
+      border-radius: 5px;
+      transition: all .2s ease;
+    }
+
+    .btn-primary-custom:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-custom {
+      background: transparent;
+      border: 2px solid #d1d5db;
+      color: var(--dark);
+      font-weight: 700;
+      padding: 13px 27px;
+      border-radius: 5px;
+      margin-left: 10px;
+    }
+
+    .btn-outline-custom:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .hero-note {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    /* Image placeholder */
+
+    .image-placeholder {
+      min-height: 320px;
+      background:
+        linear-gradient(135deg, #e8eefc 25%, #f8faff 25%, #f8faff 50%, #e8eefc 50%, #e8eefc 75%, #f8faff 75%);
+      background-size: 40px 40px;
+      border: 2px dashed #b8c5e2;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero-image {
+      min-height: 430px;
+    }
+
+    /* Stats */
+
+    .stats {
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .stat {
+      padding: 35px 20px;
+      text-align: center;
+    }
+
+    .stat-number {
+      display: block;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      display: block;
+      margin-top: 5px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #6b7280;
+    }
+
+    /* Services */
+
+    .service-card {
+      height: 100%;
+      padding: 35px 30px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: all .2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: #c7d2fe;
+      box-shadow: 0 15px 40px rgba(15, 23, 42, .08);
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      background: #eff6ff;
+      color: var(--primary);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .service-card h3 {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      margin-bottom: 0;
+      font-size: 15px;
+    }
+
+    /* About */
+
+    .about-image {
+      min-height: 430px;
+    }
+
+    .about-content {
+      padding-left: 30px;
+    }
+
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 25px 0 0;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 30px;
+      margin-bottom: 14px;
+      color: #374151;
+    }
+
+    .check-list li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Technology */
+
+    .tech-section {
+      padding: 75px 0;
+      background: #111827;
+      color: #fff;
+    }
+
+    .tech-section h2 {
+      color: #fff;
+    }
+
+    .tech-section p {
+      color: #cbd5e1;
+    }
+
+    .tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 35px;
+    }
+
+    .tech-item {
+      padding: 12px 24px;
+      margin: 6px;
+      border: 1px solid #374151;
+      border-radius: 5px;
+      color: #e5e7eb;
+      font-weight: 600;
+      background: #1f2937;
+    }
+
+    /* Process */
+
+    .process-step {
+      position: relative;
+      padding: 30px;
+      height: 100%;
+    }
+
+    .process-number {
+      font-size: 44px;
+      font-weight: 800;
+      color: #dbeafe;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .process-step h3 {
+      font-size: 20px;
+    }
+
+    .process-step p {
+      font-size: 15px;
+    }
+
+    .process-step:not(:last-child):after {
+      content: "";
+      position: absolute;
+      top: 52px;
+      right: -15px;
+      width: 30px;
+      height: 1px;
+      background: #d1d5db;
+    }
+
+    /* Feature split */
+
+    .feature-box {
+      background: #fff;
+      border-radius: 8px;
+      padding: 45px;
+      border: 1px solid var(--border);
+    }
+
+    .feature-box h3 {
+      font-size: 27px;
+      margin-bottom: 15px;
+    }
+
+    .feature-image {
+      min-height: 360px;
+    }
+
+    /* CTA */
+
+    .cta {
+      padding: 90px 0;
+      background:
+        linear-gradient(135deg, #1d4ed8 0%, #2563eb 60%, #3b82f6 100%);
+      color: #fff;
+    }
+
+    .cta h2 {
+      color: #fff;
+      font-size: 42px;
+      letter-spacing: -1px;
+    }
+
+    .cta p {
+      color: #dbeafe;
+      font-size: 18px;
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--primary);
+      font-weight: 800;
+      padding: 14px 30px;
+      border-radius: 5px;
+      border: 2px solid #fff;
+    }
+
+    .btn-white:hover {
+      background: transparent;
+      color: #fff;
+    }
+
+    /* Footer */
+
+    footer {
+      background: #0b1120;
+      color: #94a3b8;
+      padding: 45px 0;
+    }
+
+    footer .brand {
+      color: #fff;
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    footer .brand span {
+      color: #60a5fa;
+    }
+
+    footer p {
+      font-size: 14px;
+      margin: 10px 0 0;
+    }
+
+    .footer-links {
+      text-align: right;
+    }
+
+    .footer-links a {
+      color: #94a3b8;
+      margin-left: 20px;
+      font-size: 14px;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 991px) {
+      .hero h1 {
+        font-size: 46px;
+      }
+
+      .about-content {
+        padding-left: 0;
+        margin-top: 40px;
+      }
+
+      .process-step:not(:last-child):after {
+        display: none;
+      }
+
+      .navbar-nav .nav-link {
+        margin-left: 0;
+      }
+
+      .nav-cta {
+        display: inline-block;
+        margin-left: 0 !important;
+        margin-top: 10px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .section {
+        padding: 70px 0;
+      }
+
+      .hero {
+        padding: 65px 0 70px;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .hero-lead {
+        font-size: 17px;
+      }
+
+      .section-title {
+        font-size: 34px;
+      }
+
+      .hero-image {
+        min-height: 280px;
+        margin-top: 45px;
+      }
+
+      .about-image {
+        min-height: 300px;
+      }
+
+      .feature-image {
+        min-height: 280px;
+        margin-bottom: 30px;
+      }
+
+      .btn-outline-custom {
+        margin-left: 0;
+        margin-top: 10px;
+      }
+
+      .footer-links {
+        text-align: left;
+        margin-top: 20px;
+      }
+
+      .footer-links a {
+        margin-left: 0;
+        margin-right: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-light sticky-top">
+  <div class="container">
+
+    <a class="navbar-brand" href="#">
+      React<span>Forge</span>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-toggle="collapse"
+      data-target="#mainNav"
+      aria-controls="mainNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ml-auto align-items-lg-center">
+        <li class="nav-item">
+          <a class="nav-link" href="#services">Services</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#process">Process</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#technology">Technology</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link nav-cta" href="#contact">Start a Project</a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <div class="col-lg-7">
+        <div class="eyebrow">ReactJS Custom Software Development</div>
+
+        <h1>
+          Build powerful software with
+          <span>ReactJS</span>
+        </h1>
+
+        <p class="hero-lead">
+          We design and develop custom React applications for businesses
+          that need fast, scalable and maintainable software built around
+          their specific requirements.
+        </p>
+
+        <div>
+          <a href="#contact" class="btn btn-primary-custom">
+            Discuss Your Project
+          </a>
+
+          <a href="#services" class="btn btn-outline-custom">
+            Explore Services
+          </a>
+        </div>
+
+        <div class="hero-note">
+          Custom applications. Business systems. SaaS platforms. Internal tools.
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <!-- IMAGE PLACEHOLDER 1 -->
+        <div class="image-placeholder hero-image">
+          IMAGE PLACEHOLDER 1
+          <br>
+          React application / dashboard screenshot
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Stats -->
+<section class="stats">
+  <div class="container">
+    <div class="row">
+
+      <div class="col-md-3 col-6">
+        <div class="stat">
+          <span class="stat-number">React</span>
+          <span class="stat-label">Modern frontend</span>
+        </div>
+      </div>
+
+      <div class="col-md-3 col-6">
+        <div class="stat">
+          <span class="stat-number">API</span>
+          <span class="stat-label">Backend integration</span>
+        </div>
+      </div>
+
+      <div class="col-md-3 col-6">
+        <div class="stat">
+          <span class="stat-number">SaaS</span>
+          <span class="stat-label">Product development</span>
+        </div>
+      </div>
+
+      <div class="col-md-3 col-6">
+        <div class="stat">
+          <span class="stat-number">UI/UX</span>
+          <span class="stat-label">User experiences</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Services -->
+<section class="section section-light" id="services">
+  <div class="container">
+
+    <div class="text-center mb-5">
+      <div class="eyebrow">What We Build</div>
+
+      <h2 class="section-title">
+        Custom React software for real business needs
+      </h2>
+
+      <p class="section-lead">
+        We build software around your workflows instead of forcing your
+        business into an off-the-shelf product.
+      </p>
+    </div>
+
+    <div class="row">
+
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="service-card">
+          <div class="service-icon">01</div>
+
+          <h3>Custom Web Applications</h3>
+
+          <p>
+            Full-featured React applications designed around your business
+            processes, users and data.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="service-card">
+          <div class="service-icon">02</div>
+
+          <h3>SaaS Development</h3>
+
+          <p>
+            Build scalable software products with authentication,
+            subscriptions, dashboards, APIs and multi-user workflows.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="service-card">
+          <div class="service-icon">03</div>
+
+          <h3>Business Dashboards</h3>
+
+          <p>
+            Turn complex business data into intuitive dashboards,
+            reporting systems and interactive management tools.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="service-card">
+          <div class="service-icon">04</div>
+
+          <h3>API Integration</h3>
+
+          <p>
+            Connect React applications with REST APIs, GraphQL,
+            databases, third-party platforms and existing software.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="service-card">
+          <div class="service-icon">05</div>
+
+          <h3>Legacy Modernization</h3>
+
+          <p>
+            Replace outdated interfaces and difficult-to-maintain frontend
+            systems with modern React applications.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="service-card">
+          <div class="service-icon">06</div>
+
+          <h3>React Maintenance</h3>
+
+          <p>
+            Improve existing applications through refactoring, performance
+            optimization, new features and ongoing development.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- About -->
+<section class="section" id="about">
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <div class="col-lg-6">
+        <!-- IMAGE PLACEHOLDER 2 -->
+        <div class="image-placeholder about-image">
+          IMAGE PLACEHOLDER 2
+          <br>
+          Product / software development image
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="about-content">
+
+          <div class="eyebrow">Why ReactJS</div>
+
+          <h2 class="section-title">
+            Software that can grow with your business
+          </h2>
+
+          <p>
+            React gives businesses a flexible foundation for building
+            interactive applications that can evolve as requirements change.
+          </p>
+
+          <p>
+            We combine React development with backend services, APIs,
+            databases and cloud infrastructure to create complete software
+            solutions rather than isolated frontend components.
+          </p>
+
+          <ul class="check-list">
+            <li>Responsive applications for desktop and mobile</li>
+            <li>Component-based architecture</li>
+            <li>Integration with existing business systems</li>
+            <li>Scalable application architecture</li>
+            <li>Clean, maintainable code</li>
+            <li>Ongoing development and support</li>
+          </ul>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Technology -->
+<section class="tech-section" id="technology">
+  <div class="container text-center">
+
+    <div class="eyebrow">Technology</div>
+
+    <h2 class="section-title">
+      A modern technology stack
+    </h2>
+
+    <p class="section-lead">
+      React is only one part of the solution. We select the technologies
+      that best fit the application and your existing infrastructure.
+    </p>
+
+    <div class="tech-list">
+      <div class="tech-item">ReactJS</div>
+      <div class="tech-item">JavaScript</div>
+      <div class="tech-item">TypeScript</div>
+      <div class="tech-item">Next.js</div>
+      <div class="tech-item">Node.js</div>
+      <div class="tech-item">REST APIs</div>
+      <div class="tech-item">GraphQL</div>
+      <div class="tech-item">PostgreSQL</div>
+      <div class="tech-item">MySQL</div>
+      <div class="tech-item">Redis</div>
+      <div class="tech-item">Docker</div>
+      <div class="tech-item">AWS</div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Process -->
+<section class="section section-light" id="process">
+  <div class="container">
+
+    <div class="text-center mb-5">
+      <div class="eyebrow">Our Process</div>
+
+      <h2 class="section-title">
+        From idea to working software
+      </h2>
+
+      <p class="section-lead">
+        A practical development process focused on understanding the
+        business problem before writing the software.
+      </p>
+    </div>
+
+    <div class="row">
+
+      <div class="col-lg-3 col-md-6">
+        <div class="process-step">
+          <div class="process-number">01</div>
+
+          <h3>Understand</h3>
+
+          <p>
+            We learn how your business works, identify the problem and
+            define what the software needs to accomplish.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="process-step">
+          <div class="process-number">02</div>
+
+          <h3>Design</h3>
+
+          <p>
+            We define the application architecture, user experience,
+            data model and technical approach.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="process-step">
+          <div class="process-number">03</div>
+
+          <h3>Develop</h3>
+
+          <p>
+            React components, APIs, business logic and integrations are
+            developed incrementally and tested throughout the project.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="process-step">
+          <div class="process-number">04</div>
+
+          <h3>Launch</h3>
+
+          <p>
+            We deploy the application, monitor its operation and continue
+            improving the system as your business evolves.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Feature -->
+<section class="section">
+  <div class="container">
+
+    <div class="feature-box">
+      <div class="row align-items-center">
+
+        <div class="col-lg-6">
+          <!-- IMAGE PLACEHOLDER 3 -->
+          <div class="image-placeholder feature-image">
+            IMAGE PLACEHOLDER 3
+            <br>
+            React dashboard / application UI
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="pl-lg-4">
+
+            <div class="eyebrow">Business Applications</div>
+
+            <h3>
+              Turn complicated workflows into simple software
+            </h3>
+
+            <p>
+              Many businesses rely on spreadsheets, email, disconnected
+              systems and manual processes to operate every day.
+            </p>
+
+            <p>
+              A custom React application can bring those workflows together
+              into one system with centralized data, automated processes
+              and a much better experience for employees and customers.
+            </p>
+
+            <a href="#contact" class="btn btn-primary-custom mt-2">
+              Build Your Application
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Second feature -->
+<section class="section section-light">
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <div class="col-lg-6 order-lg-2">
+        <!-- IMAGE PLACEHOLDER 4 -->
+        <div class="image-placeholder feature-image">
+          IMAGE PLACEHOLDER 4
+          <br>
+          SaaS / web application screenshot
+        </div>
+      </div>
+
+      <div class="col-lg-6 order-lg-1">
+        <div class="pr-lg-5">
+
+          <div class="eyebrow">Custom SaaS</div>
+
+          <h2 class="section-title">
+            Build your own software product
+          </h2>
+
+          <p>
+            Whether you're launching a new SaaS product or turning an
+            internal business process into a commercial platform, we can
+            build the application from the ground up.
+          </p>
+
+          <p>
+            We can handle the frontend, backend, APIs, authentication,
+            database integration, deployment and ongoing development.
+          </p>
+
+          <ul class="check-list">
+            <li>Customer-facing applications</li>
+            <li>Administrative interfaces</li>
+            <li>User accounts and permissions</li>
+            <li>Subscription and billing workflows</li>
+            <li>Third-party API integrations</li>
+          </ul>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Portfolio -->
+<section class="section" id="portfolio">
+  <div class="container">
+
+    <div class="text-center mb-5">
+      <div class="eyebrow">Custom Software</div>
+
+      <h2 class="section-title">
+        Software designed around your requirements
+      </h2>
+
+      <p class="section-lead">
+        From internal business tools to customer-facing SaaS products,
+        the application is built around the way you actually work.
+      </p>
+    </div>
+
+    <div class="row">
+
+      <div class="col-md-4 mb-4">
+        <div class="service-card">
+          <h3>Customer Portals</h3>
+          <p>
+            Give customers a centralized place to manage accounts,
+            orders, documents, communications and services.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="service-card">
+          <h3>Internal Systems</h3>
+          <p>
+            Replace spreadsheets and disconnected tools with a unified
+            application tailored to your organization's workflows.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="service-card">
+          <h3>Data Applications</h3>
+          <p>
+            Build reporting, analytics and operational interfaces that
+            make important business information easier to use.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Final image -->
+<section class="section section-light">
+  <div class="container">
+
+    <!-- IMAGE PLACEHOLDER 5 -->
+    <div class="image-placeholder" style="min-height: 400px;">
+      IMAGE PLACEHOLDER 5
+      <br>
+      Large project / team / application image
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="container text-center">
+
+    <div class="eyebrow" style="color: #bfdbfe;">
+      Start Your Project
+    </div>
+
+    <h2>
+      Have a React application in mind?
+    </h2>
+
+    <p>
+      Tell us what you're trying to build. We'll help you define the
+      technical approach and determine the best way to turn your idea
+      into working software.
+    </p>
+
+    <a href="mailto:hello@example.com" class="btn btn-white">
+      Talk About Your Project
+    </a>
+
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <div class="col-md-6">
+        <div class="brand">
+          React<span>Forge</span>
+        </div>
+
+        <p>
+          Custom ReactJS software development.
+        </p>
+      </div>
+
+      <div class="col-md-6">
+        <div class="footer-links">
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="#technology">Technology</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- Bootstrap 4 JS -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>
