@@ -8,17 +8,39 @@
 .Card,
 .node--view-mode-card,
 .node--view-mode-teaser {
-  background-color: var(--bg-2-color);
+  background-color: var(--bg-more-color);
 
-  border: 1px solid var(--text-color);
+  border: 1px solid var(--emphasis-less-color);
   border-radius: 0.4rem;
 
   box-shadow: 0 1px 2px rgba(40, 32, 16, 0.06), 0 6px 12px rgba(40, 32, 16, 0.08), 0 16px 32px rgba(40, 32, 16, 0.1);
 
   padding: 1.25rem 1.1rem;
   margin-bottom: 1.25rem;
+  height: calc( 100% - 1.25rem ); // subtract margin-bottom
 
   width: 100%;
+
+  transition: all .2s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: var(--emphasis-color);
+    box-shadow: 0 15px 40px rgba(15, 23, 42, .08);
+  }
+
+  h1,h2,h3,h4,h5 {
+    color: var(--text-color);
+
+    link {
+      color: var(--text-color);
+    }
+  }
+
+  .subtitle {
+    color: var(--text-less-color);
+  }
+
 }
 
 

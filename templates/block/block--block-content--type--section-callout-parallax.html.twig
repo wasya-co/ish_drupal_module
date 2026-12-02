@@ -25,12 +25,19 @@
 
   {% block content %}
     <div{{ content_attributes.addClass('content') }}>
-      {# {{ content | without('field_class_name', 'field_image_bg', 'field_image_thumb', 'field_link_text', 'field_link_url', 'field_title' ) }} #}
+
       <h3>{{ content.field_subtitle }}</h3>
 
       {{ content.body }}
 
-      {# {{ dump( content ) }} #}
+      {% if content.field_link_url[0]['#context']['value'] %}
+        <a class='btn btn-primary'
+          href="{{ content.field_link_url[0]['#context']['value'] }}"
+        >{{ content.field_link_text[0]['#context']['value'] }}</a>
+      {% endif %}
+
     </div>
   {% endblock %}
 </div>
+
+{# <h5>{{ dump( content ) }}</h5> #}

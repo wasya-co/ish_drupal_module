@@ -3,6 +3,9 @@
   // border: 1px solid red;
 
   padding: 40px;
+
+
+
 }
 
 .SectionAbout10.style_1 {
@@ -21,11 +24,24 @@
 }
 
 .SectionAbout10.style_2 {
-  // border: 1px solid gray;
+  // border: 1px solid red;
 
   padding: 120px 0 100px;
 
+  .container-2 {
+    display: flex;
+    align-items: center;
 
+    height: 100%;
+  }
+  .is-reverse {
+    .container-2 {
+      // border: 1px solid red;
+
+      display: flex;
+      flex-direction: row-reverse;
+    }
+  }
 }
 
 .Object3dRotating {

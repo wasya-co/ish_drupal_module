@@ -84,6 +84,16 @@ _TODO: implement multiple styles of slider: continuous for image_thumbs only, an
 
       * field_image_hero
       * field_image_thumb
+      * field_subtitle
+
+        Is wrapped in H3, and allows html inside it.
+
+        In slide image_thumb, it's not wrapepd.
+
+      * field_tagline
+
+        Is always plaintext.
+
       * field_tags
 
     optional fields that can be added separately:
@@ -234,6 +244,11 @@ _TODO: implement multiple styles of slider: continuous for image_thumbs only, an
 
         .Card
 
+    === Lists ===
+
+      ul.check-list
+
+        gives you a nice colored checkmark.
 
     === Mobile vs Desktop ===
 

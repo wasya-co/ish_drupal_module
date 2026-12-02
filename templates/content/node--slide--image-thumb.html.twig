@@ -12,13 +12,12 @@
 
 <article{{ attributes.addClass(classes) }}>
 
-  {{ title_prefix }}
-  {% if label and not page %}
-    <h2{{ title_attributes }}>
-      <a href="{{ url }}" rel="bookmark">{{ label }}</a>
-    </h2>
-  {% endif %}
-  {{ title_suffix }}
+  {# {{ title_prefix }}
+  {{ title_suffix }} #}
+
+  {# {% if content.field_subtitle %}
+    {{ content.field_subtitle }}
+  {% endif %} #}
 
   <div{{ content_attributes.addClass('node__content') }}>
     {% for key, item in content %}
@@ -29,6 +28,7 @@
       {% endif %}
     {% endfor %}
   </div>
-
   <div class="clearfix"></div>
 </article>
+
+{# <h5>{{ dump( content ) }}</h5> #}

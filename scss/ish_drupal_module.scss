@@ -72,6 +72,30 @@ article.node--type-advanced-page {
   position: relative; // for field_image_hero to display a nice header
 }
 
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 25px 0 0;
+
+  li {
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 14px;
+
+    &:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--emphasis-color);
+      font-weight: 800;
+    }
+  }
+}
+
+
+
 /* D */
 
 .debug {
@@ -173,12 +197,34 @@ div.site-footer__bottom {
 }
 
 
+
 .field--name-field-image-thumb {
   img {
+    height: auto; /* why?! */
+
     max-width: 100%;
-    height: auto;
+    max-height: 100%;
+
   }
 }
+
+.node--view-mode-image-thumb {
+  .field--name-field-image-thumb {
+    // border: 1px solid red;
+
+    height: 100px;
+    max-width: 200px;
+    width: auto;
+
+    img {
+      height: 100%; /* anticipating nice scrolling */
+      width: auto;
+
+    }
+  }
+}
+
+
 
 /* L */
 
