@@ -57,6 +57,10 @@
     .Card {
       position: relative;
       z-index: 6;
+
+      margin-bottom: 160px;
+      height: calc(100% - 160px);
+
     }
   }
 

@@ -57,7 +57,7 @@ body.scrolled #header {
 
 body.node--type-issue {
   main#content {
-    margin: 0;
+    // margin: 0; /* why was this here? */
     padding: 0;
   }
   .node__content {

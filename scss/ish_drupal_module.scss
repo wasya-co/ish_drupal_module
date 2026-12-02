@@ -59,8 +59,8 @@ article.node--type-advanced-page {
 
 
 .bg-fixed {
-  background-attachment: fixed; background-size: cover;
-  .w-1 { background-attachment: fixed; background-size: cover; }
+  background-attachment: fixed; background-size: cover; background-position: center;
+  .w-1 { background-attachment: fixed; background-size: cover; background-position: center; }
 } @media (max-width: 767px) { .bg-fixed {
     background-attachment: unset;
     .w-1 { background-attachment: unset; }
@@ -107,6 +107,8 @@ article.node--type-advanced-page {
 
 .fixed-container {
   margin: auto;
+  padding-left: 12px;
+  padding-right: 12px;
 }
 @media (min-width: 576px) {
   .fixed-container { width: 540px; }
@@ -230,7 +232,7 @@ div.site-footer__bottom {
 
 .layout--onecol {
   .w-1 {
-    background-position: center;
+    background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
   }
@@ -306,15 +308,22 @@ body.scrolled {
     }
   }
 }
+@media (max-width: 767px) {
+  ul.sf-menu {
+    li > span.nolink {
+      color: var(--header-scroller-link-color);
+    }
+  }
+}
+
 
 .more-link {
-
-  width: 100%;
-
   display: flex;
   justify-content: center;
 
   padding-bottom: 1em;
+
+  width: 100%;
 
   a::after {
     content: " →";
@@ -452,6 +461,8 @@ article.node--view-mode-teaser {
 
 
 main#content {
+  margin-bottom: -1rem; /* remove the annoying strip between last CTA and footer */
+
   .node--type-page,
   .node--type-article,
   .node--type-advanced-page,

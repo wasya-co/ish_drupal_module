@@ -43,6 +43,17 @@
     }
   }
 }
+@media (max-width: 767px) { /* mobile */
+  .SectionAbout10.style_2 {
+
+    .container-2 {
+      justify-content: center;
+      padding-top: 3rem;
+    }
+
+  }
+}
+
 
 .Object3dRotating {
   > .row {

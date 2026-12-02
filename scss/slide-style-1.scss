@@ -2,12 +2,14 @@
 .node--view-mode-slide-style-1 {
 
   height: 400px;
+
   .row {
     height: 100%;
   }
 
-  .card-folder {
+  .Card.card-folder {
     max-width: 300px;
+    height: unset;
   }
 
   .first-col {
