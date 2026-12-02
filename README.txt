@@ -75,8 +75,8 @@
 
   * tag, push to wasya-co remote:
 
-    git tag -a v3.3.7 -m "Release v3.3.7"
-    git push origin v3.3.7
+    git tag -a v3.3.9 -m "Release v3.3.9 - better image in card-folder card-25d-illu"
+    git push origin v3.3.9
 
 
   * update version in composer.json

@@ -44,9 +44,25 @@
 }
 
 
-
-.card-folder {
+/* _TODO:
+ * should be called card-25d-illu
+**/
+.Card.card-folder {
   // margin-bottom: 140px;
+
+  height: auto;
+
+  &:hover {
+    h5 {
+      font-size: 1.4rem;
+    }
+    .card-top-illu img {
+      transform: scale(1.12);
+    }
+    .subtitle {
+      font-size: 1.1rem;
+    }
+  }
 
   .card-top-illu {
     position: relative;
@@ -59,23 +75,14 @@
       right: 0;
       transform-origin: bottom right;
       transition: transform 0.2s ease;
+
+      max-height: unset;
+      max-width: unset;
     }
   }
 }
-.card-folder:hover {
-  h5 {
-    font-size: 1.4rem;
-  }
-  .card-top-illu img {
-    transform: scale(1.12);
-  }
-  .subtitle {
-    font-size: 1.1rem;
-  }
-}
 @media (max-width: 768px) {
-  .card-folder {
-
+  Card.card-folder {
   }
 }
 
