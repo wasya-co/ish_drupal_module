@@ -23,16 +23,18 @@
 
   tail -f /var/log/apache2/error.log | sed 's/\\n/\n/g'
 
-  wco background
-    #F8F3E8
+  wco background #F8F3E8
 
   == run on mac ==
 
     brew install php@8.3
     brew install composer
-    php -S localhost:8000 \
+    php -S wco2.local:8001 \
+      -d memory_limit=512M \
       -d max_execution_time=300 \
-      -d max_input_time=300 \ # -t /path/to/folder
+      -d max_input_time=300 \
+      -t /Users/piousbox/projects/docker_drupal/volumes/ish3_local/web
+
     php -d memory_limit=512M vendor/bin/drush -l wco2.local cr
 
 = Test =
@@ -73,8 +75,8 @@
 
   * tag, push to wasya-co remote:
 
-    git tag -a v3.3.5 -m "Release v3.3.5"
-    git push origin v3.3.5
+    git tag -a v3.3.7 -m "Release v3.3.7"
+    git push origin v3.3.7
 
 
   * update version in composer.json
