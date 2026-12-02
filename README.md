@@ -200,7 +200,7 @@ _TODO: implement multiple styles of slider: continuous for image_thumbs only, an
     * section_bg_video
 
 
-  == Styles and Classes ==
+  == Classes and Styles ==
 
     The class to make something, eg header and footer, fixed-width eg 1200px inside a fluid container. This is the most common setup.
 
