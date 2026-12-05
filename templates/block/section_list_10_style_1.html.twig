@@ -1,24 +1,21 @@
 
-<div{{ content_attributes.addClass('content row') }}>
+<div{{ content_attributes }}>
 
-  <div class='col-12'>
-    <div class="text-center">
-
+  <div class="row align-items-end mb-5">
+    <div class="col-lg-7">
       {% if content.field_tagline %}
         <span class="tagline">{{ content.field_tagline }}</span>
       {% endif %}
 
       {% if content.field_subtitle %}
-        <h2 class="section-title">
+        <h2 class="section-title display-5 fw-semibold mt-3">
           {{ content.field_subtitle }}
         </h2>
       {% endif %}
-
-      {% if content.body %}
-        {{ content.body }}
-      {% endif %}
-
     </div>
+    {% if content.body %}
+      <div class="col-lg-4 ms-auto text-secondary">{{ content.body }}</div>
+    {% endif %}
   </div>
 
   {% if content.field_view_ref %}

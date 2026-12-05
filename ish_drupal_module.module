@@ -163,6 +163,11 @@ function ish_drupal_module_theme($existing, $type, $theme, $path) {
       'path' => $path . '/templates/block',
     ],
 
+    'field__field_icon' => [
+      'base hook' => 'field',
+      'path' => $path . '/templates/field',
+    ],
+
     'node__card_folder' => [
       'base hook' => 'node',
       'path' => $path . '/templates/content',
