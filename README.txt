@@ -75,8 +75,8 @@
 
   * tag, push to wasya-co remote:
 
-    git tag -a v3.3.10 -m "Release v3.3.10 - ror services page looks good"
-    git push origin v3.3.10
+    git tag -a v3.3.11 -m "Release v3.3.11 - raw of field_custom_css"
+    git push origin v3.3.11
 
 
   * update version in composer.json
