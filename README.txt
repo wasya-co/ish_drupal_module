@@ -75,8 +75,8 @@
 
   * tag, push to wasya-co remote:
 
-    git tag -a v3.3.11 -m "Release v3.3.11 - raw of field_custom_css"
-    git push origin v3.3.11
+    git tag -a v3.3.12 -m "Release v3.3.12 - for iron-warbler"
+    git push origin v3.3.12
 
 
   * update version in composer.json
