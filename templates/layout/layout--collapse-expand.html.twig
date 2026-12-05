@@ -5,7 +5,9 @@
 <hr />
 {{ dump( settings ) }} #}
 
-
+<style>
+  {{ settings.field_custom_css |raw }}
+</style>
 {{ attach_library('ish_drupal_module/collapse_expand') }}
 {%
   set classes = [

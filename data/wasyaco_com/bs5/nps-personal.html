@@ -1,0 +1,1310 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>NewsForge — AI News Generation Platform</title>
+  <meta name="description" content="Research, generate, edit and publish news articles with an AI-powered news production platform.">
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --dark: #111318;
+      --dark-soft: #1c2028;
+      --red: #e7443e;
+      --orange: #ff8545;
+      --light: #f5f5f4;
+      --muted: #777d87;
+    }
+
+    body {
+      color: #202127;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+    }
+
+    .navbar {
+      background: var(--dark);
+    }
+
+    .navbar-brand {
+      font-size: 1.45rem;
+      font-weight: 850;
+      letter-spacing: -.06em;
+    }
+
+    .brand-mark {
+      color: var(--red);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 120px 0 100px;
+      color: white;
+      background:
+        radial-gradient(circle at 85% 30%, rgba(231,68,62,.24), transparent 30%),
+        radial-gradient(circle at 65% 100%, rgba(255,133,69,.12), transparent 35%),
+        var(--dark);
+    }
+
+    .hero h1 {
+      max-width: 850px;
+      font-size: clamp(3.2rem, 7vw, 6.5rem);
+      line-height: .95;
+      letter-spacing: -.075em;
+      font-weight: 850;
+    }
+
+    .hero .lead {
+      max-width: 650px;
+      color: #b8bbc4;
+      font-size: 1.25rem;
+    }
+
+    .eyebrow {
+      color: var(--red);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .hero .eyebrow {
+      color: #ff927d;
+    }
+
+    .btn-primary-custom {
+      color: white;
+      background: var(--red);
+      border: 1px solid var(--red);
+      padding: .85rem 1.5rem;
+      font-weight: 700;
+    }
+
+    .btn-primary-custom:hover {
+      color: white;
+      background: #c93330;
+      border-color: #c93330;
+    }
+
+    .btn-outline-custom {
+      color: white;
+      border: 1px solid #626773;
+      padding: .85rem 1.5rem;
+      font-weight: 600;
+    }
+
+    .btn-outline-custom:hover {
+      color: white;
+      background: #292e38;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-light {
+      background: var(--light);
+    }
+
+    .section-dark {
+      color: white;
+      background: var(--dark);
+    }
+
+    .section h2 {
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      font-weight: 850;
+      line-height: 1;
+      letter-spacing: -.065em;
+    }
+
+    .section-description {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .product-preview {
+      overflow: hidden;
+      border: 1px solid #343944;
+      border-radius: 14px;
+      background: #20242d;
+      box-shadow: 0 30px 90px rgba(0,0,0,.3);
+    }
+
+    .preview-top {
+      padding: 12px 18px;
+      color: #b8bbc4;
+      background: #171a20;
+      border-bottom: 1px solid #343944;
+      font-size: .8rem;
+    }
+
+    .preview-content {
+      padding: 25px;
+    }
+
+    .preview-sidebar {
+      color: #b8bbc4;
+      background: #191c23;
+      min-height: 350px;
+      padding: 20px;
+      font-size: .85rem;
+    }
+
+    .preview-sidebar div {
+      padding: 10px 8px;
+      border-radius: 6px;
+    }
+
+    .preview-sidebar .active {
+      color: white;
+      background: #343944;
+    }
+
+    .preview-editor {
+      padding: 25px;
+      color: #282c35;
+      background: #fff;
+      min-height: 350px;
+    }
+
+    .preview-editor h4 {
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .preview-label {
+      color: var(--red);
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+    }
+
+    .feature-card {
+      height: 100%;
+      padding: 30px;
+      border: 1px solid #e3e4e6;
+      border-radius: 14px;
+      background: white;
+    }
+
+    .feature-number {
+      margin-bottom: 25px;
+      color: var(--red);
+      font-size: 1.5rem;
+      font-weight: 850;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .feature-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .workflow-item {
+      position: relative;
+      padding: 0 0 40px 75px;
+    }
+
+    .workflow-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .workflow-item:before {
+      content: "";
+      position: absolute;
+      left: 23px;
+      top: 50px;
+      bottom: 0;
+      width: 1px;
+      background: #d7d9dd;
+    }
+
+    .workflow-item:last-child:before {
+      display: none;
+    }
+
+    .workflow-number {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--red);
+      border-radius: 50%;
+      font-weight: 800;
+    }
+
+    .article-card {
+      overflow: hidden;
+      height: 100%;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      background: white;
+    }
+
+    .article-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .article-content {
+      padding: 22px;
+    }
+
+    .article-category {
+      color: var(--red);
+      font-size: .7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .article-content h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .article-content p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .check-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .check-list li {
+      padding: 9px 0;
+      color: #555b66;
+    }
+
+    .check-list li:before {
+      content: "✓";
+      margin-right: 12px;
+      color: var(--red);
+      font-weight: 900;
+    }
+
+    .pricing-card {
+      height: 100%;
+      padding: 32px;
+      border: 1px solid #e1e3e6;
+      border-radius: 14px;
+      background: white;
+    }
+
+    .pricing-card.featured {
+      border: 2px solid var(--red);
+      box-shadow: 0 20px 60px rgba(231,68,62,.1);
+    }
+
+    .price {
+      font-size: 3.5rem;
+      font-weight: 850;
+      letter-spacing: -.07em;
+    }
+
+    .price small {
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .badge-custom {
+      display: inline-block;
+      padding: 6px 12px;
+      color: var(--red);
+      background: #fff0ed;
+      border-radius: 30px;
+      font-size: .7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .cta {
+      color: white;
+      background:
+        radial-gradient(circle at 90% 20%, rgba(255,133,69,.3), transparent 30%),
+        linear-gradient(120deg, #8f2525, #d63b37);
+    }
+
+    footer {
+      color: #a5a8b0;
+      background: #0b0d11;
+    }
+
+    footer a {
+      color: #a5a8b0;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    @media (max-width: 767px) {
+      .hero {
+        padding: 85px 0;
+      }
+
+      .section {
+        padding: 70px 0;
+      }
+
+      .preview-sidebar {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-dark py-3">
+  <div class="container">
+
+    <a class="navbar-brand" href="#">
+      <span class="brand-mark">N</span> NEWSFORGE
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNav"
+      aria-controls="mainNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+        <li class="nav-item">
+          <a class="nav-link" href="#features">Features</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#workflow">How it works</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#examples">Examples</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#pricing">Pricing</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="btn btn-primary-custom ms-lg-2" href="#get-started">
+            Get Started
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<header class="hero">
+
+  <div class="container">
+
+    <div class="row">
+
+      <div class="col-lg-9">
+
+        <div class="eyebrow mb-4">
+          AI-powered news production
+        </div>
+
+        <h1 class="mb-4">
+          Turn information
+          <br>
+          into journalism.
+        </h1>
+
+        <p class="lead mb-4">
+          Research topics, discover stories, generate news articles and
+          publish consistently. Your AI-powered newsroom, available 24/7.
+        </p>
+
+        <div class="d-flex flex-wrap gap-3">
+
+          <a href="#get-started" class="btn btn-primary-custom btn-lg">
+            Start Creating
+          </a>
+
+          <a href="#workflow" class="btn btn-outline-custom btn-lg">
+            See How It Works
+          </a>
+
+        </div>
+
+        <p class="small text-white-50 mt-4">
+          AI-assisted content production. Editorial control stays with you.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- PRODUCT INTRO -->
+<section class="section">
+
+  <div class="container">
+
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-5">
+
+        <div class="eyebrow mb-3">
+          Your automated newsroom
+        </div>
+
+        <h2 class="mb-4">
+          From an idea to a finished article.
+        </h2>
+
+        <p class="section-description">
+          NewsForge transforms the way you produce news content.
+          Define your topics, connect your sources and let AI help
+          you turn information into structured, publication-ready drafts.
+        </p>
+
+        <ul class="check-list mt-4">
+          <li>Discover relevant news and developments</li>
+          <li>Collect and organize source material</li>
+          <li>Generate structured news articles</li>
+          <li>Review and edit generated content</li>
+          <li>Publish to your preferred channels</li>
+        </ul>
+
+      </div>
+
+      <div class="col-lg-7">
+
+        <div class="product-preview">
+
+          <div class="preview-top">
+            NEWSFORGE / ARTICLE WORKSPACE
+          </div>
+
+          <div class="row g-0">
+
+            <div class="col-md-3 preview-sidebar">
+
+              <div class="fw-bold text-white mb-3">
+                WORKSPACE
+              </div>
+
+              <div class="active">Dashboard</div>
+              <div>Topics</div>
+              <div>Sources</div>
+              <div>Articles</div>
+              <div>Publishing</div>
+              <div>Settings</div>
+
+            </div>
+
+            <div class="col-md-9">
+
+              <div class="preview-editor">
+
+                <div class="d-flex justify-content-between mb-4">
+
+                  <span class="preview-label">
+                    GENERATED ARTICLE
+                  </span>
+
+                  <span class="badge-custom">
+                    Draft
+                  </span>
+
+                </div>
+
+                <h4 class="mb-3">
+                  The Future of Artificial Intelligence in Modern Industry
+                </h4>
+
+                <p class="small text-secondary">
+                  Generated from 6 source documents · Technology
+                </p>
+
+                <hr>
+
+                <p>
+                  Artificial intelligence continues to reshape the
+                  industrial landscape, introducing new approaches to
+                  automation, data analysis and operational efficiency.
+                </p>
+
+                <p>
+                  Recent developments indicate that businesses are
+                  increasingly adopting intelligent systems to improve
+                  decision-making and streamline complex processes.
+                </p>
+
+                <p>
+                  Industry experts point to continued investment in
+                  infrastructure and research as major drivers of this
+                  transformation.
+                </p>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+
+                  <button class="btn btn-sm btn-dark">
+                    Edit Article
+                  </button>
+
+                  <button class="btn btn-sm btn-outline-secondary">
+                    Review Sources
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FEATURES -->
+<section id="features" class="section section-light">
+
+  <div class="container">
+
+    <div class="row mb-5">
+
+      <div class="col-lg-8">
+
+        <div class="eyebrow mb-3">
+          Platform capabilities
+        </div>
+
+        <h2>
+          Your entire content pipeline, automated.
+        </h2>
+
+        <p class="section-description mt-4">
+          A collection of specialized tools that work together
+          to turn information into useful content.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-number">01</div>
+          <h3>Topic Discovery</h3>
+          <p>
+            Define subjects, industries, keywords and geographic areas.
+            Find the stories that matter to your audience.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-number">02</div>
+          <h3>Source Aggregation</h3>
+          <p>
+            Gather information from websites, RSS feeds, publications
+            and other configured sources.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-number">03</div>
+          <h3>AI Article Generation</h3>
+          <p>
+            Transform research and source material into structured
+            articles with headlines, summaries and body content.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-number">04</div>
+          <h3>Editorial Workflows</h3>
+          <p>
+            Review, revise, approve and organize generated articles
+            before they reach your audience.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-number">05</div>
+          <h3>Content Scheduling</h3>
+          <p>
+            Build an editorial calendar and schedule content production
+            around your publishing strategy.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-number">06</div>
+          <h3>Multi-Channel Publishing</h3>
+          <p>
+            Prepare content for websites, blogs, newsletters and
+            other publishing destinations.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- WORKFLOW -->
+<section id="workflow" class="section">
+
+  <div class="container">
+
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-5">
+
+        <div class="eyebrow mb-3">
+          Simple workflow
+        </div>
+
+        <h2 class="mb-4">
+          A newsroom that works while you sleep.
+        </h2>
+
+        <p class="section-description">
+          Configure your content production process once.
+          NewsForge handles the repetitive steps while you
+          maintain control over the final output.
+        </p>
+
+      </div>
+
+      <div class="col-lg-7">
+
+        <div class="workflow-item">
+
+          <div class="workflow-number">1</div>
+
+          <h3 class="fw-bold">Choose your topics</h3>
+
+          <p class="text-secondary mb-0">
+            Set up subjects, keywords, categories and the areas
+            of news coverage you want to follow.
+          </p>
+
+        </div>
+
+        <div class="workflow-item">
+
+          <div class="workflow-number">2</div>
+
+          <h3 class="fw-bold">Collect information</h3>
+
+          <p class="text-secondary mb-0">
+            Gather relevant articles, sources, documents and
+            information from configured feeds.
+          </p>
+
+        </div>
+
+        <div class="workflow-item">
+
+          <div class="workflow-number">3</div>
+
+          <h3 class="fw-bold">Generate content</h3>
+
+          <p class="text-secondary mb-0">
+            Use AI to analyze source material and generate
+            structured news articles.
+          </p>
+
+        </div>
+
+        <div class="workflow-item">
+
+          <div class="workflow-number">4</div>
+
+          <h3 class="fw-bold">Review and publish</h3>
+
+          <p class="text-secondary mb-0">
+            Edit, fact-check, approve and distribute the
+            finished articles.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ARTICLE EXAMPLES -->
+<section id="examples" class="section section-light">
+
+  <div class="container">
+
+    <div class="row mb-5">
+
+      <div class="col-lg-8">
+
+        <div class="eyebrow mb-3">
+          Content generation
+        </div>
+
+        <h2>
+          One platform. Many kinds of news.
+        </h2>
+
+        <p class="section-description mt-4">
+          Generate content across multiple industries and editorial
+          categories while maintaining consistent formatting and style.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-4">
+
+        <div class="article-card">
+
+          <img
+            src="https://placehold.co/800x500/222b3a/ffffff?text=TECHNOLOGY"
+            alt="Technology news">
+
+          <div class="article-content">
+
+            <div class="article-category">
+              Technology
+            </div>
+
+            <h3 class="mt-2">
+              Artificial Intelligence Is Changing the Global Economy
+            </h3>
+
+            <p>
+              Track emerging technologies, industry developments,
+              companies and innovation.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+
+        <div class="article-card">
+
+          <img
+            src="https://placehold.co/800x500/314c42/ffffff?text=BUSINESS"
+            alt="Business news">
+
+          <div class="article-content">
+
+            <div class="article-category">
+              Business
+            </div>
+
+            <h3 class="mt-2">
+              Global Markets Respond to New Economic Developments
+            </h3>
+
+            <p>
+              Generate coverage of financial markets, business
+              activity and economic trends.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+
+        <div class="article-card">
+
+          <img
+            src="https://placehold.co/800x500/5a3535/ffffff?text=POLITICS"
+            alt="Politics news">
+
+          <div class="article-content">
+
+            <div class="article-category">
+              Politics
+            </div>
+
+            <h3 class="mt-2">
+              Policy Changes and Their Impact on International Relations
+            </h3>
+
+            <p>
+              Monitor political developments, legislation,
+              institutions and public policy.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- AI / HUMAN EDITORIAL CONTROL -->
+<section class="section section-dark">
+
+  <div class="container">
+
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-6">
+
+        <img
+          src="https://placehold.co/1200x850/292d38/ffffff?text=EDITORIAL+REVIEW"
+          class="img-fluid rounded-4"
+          alt="Editorial review interface">
+
+      </div>
+
+      <div class="col-lg-6">
+
+        <div class="eyebrow mb-3">
+          Human-directed AI
+        </div>
+
+        <h2 class="mb-4">
+          Automation without losing editorial control.
+        </h2>
+
+        <p class="text-white-50">
+          AI is a production assistant, not a replacement for
+          responsible journalism. Keep sources visible, review
+          generated material and decide what gets published.
+        </p>
+
+        <ul class="check-list mt-4">
+
+          <li class="text-white-50">
+            Source references attached to generated content
+          </li>
+
+          <li class="text-white-50">
+            Editable article drafts
+          </li>
+
+          <li class="text-white-50">
+            Human approval before publication
+          </li>
+
+          <li class="text-white-50">
+            Configurable editorial tone and formatting
+          </li>
+
+          <li class="text-white-50">
+            Transparent production history
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- USE CASES -->
+<section class="section">
+
+  <div class="container">
+
+    <div class="row mb-5">
+
+      <div class="col-lg-8">
+
+        <div class="eyebrow mb-3">
+          Who is it for?
+        </div>
+
+        <h2>
+          Built for people who publish.
+        </h2>
+
+      </div>
+
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-3">
+
+        <h3 class="fw-bold">Independent Publishers</h3>
+
+        <p class="text-secondary">
+          Build a focused news publication without requiring
+          a large editorial operation.
+        </p>
+
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+
+        <h3 class="fw-bold">Media Companies</h3>
+
+        <p class="text-secondary">
+          Expand content production and coordinate multiple
+          editorial teams and publications.
+        </p>
+
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+
+        <h3 class="fw-bold">Digital Agencies</h3>
+
+        <p class="text-secondary">
+          Manage research and content production for clients
+          across different industries.
+        </p>
+
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+
+        <h3 class="fw-bold">Content Creators</h3>
+
+        <p class="text-secondary">
+          Turn areas of interest into a consistent stream
+          of informative content.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PRICING -->
+<section id="pricing" class="section section-light">
+
+  <div class="container">
+
+    <div class="row mb-5">
+
+      <div class="col-lg-8">
+
+        <div class="eyebrow mb-3">
+          Simple subscription
+        </div>
+
+        <h2>
+          Start producing more content.
+        </h2>
+
+        <p class="section-description mt-4">
+          Choose a plan based on your publishing volume and
+          production requirements.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-lg-4">
+
+        <div class="pricing-card">
+
+          <span class="badge-custom">Individual</span>
+
+          <h3 class="fw-bold mt-3">Starter</h3>
+
+          <p class="text-secondary">
+            For personal projects and independent publishers.
+          </p>
+
+          <div class="price my-4">
+            $19<small>/month</small>
+          </div>
+
+          <a href="#get-started" class="btn btn-outline-danger w-100 mb-4">
+            Get Started
+          </a>
+
+          <ul class="check-list">
+            <li>1 publication</li>
+            <li>100 generated articles / month</li>
+            <li>Topic monitoring</li>
+            <li>Basic source management</li>
+            <li>Article editor</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-4">
+
+        <div class="pricing-card featured">
+
+          <span class="badge-custom">Most popular</span>
+
+          <h3 class="fw-bold mt-3">Professional</h3>
+
+          <p class="text-secondary">
+            For growing publications and content teams.
+          </p>
+
+          <div class="price my-4">
+            $49<small>/month</small>
+          </div>
+
+          <a href="#get-started" class="btn btn-primary-custom w-100 mb-4">
+            Get Started
+          </a>
+
+          <ul class="check-list">
+            <li>5 publications</li>
+            <li>500 generated articles / month</li>
+            <li>Advanced source management</li>
+            <li>Editorial workflows</li>
+            <li>Custom AI instructions</li>
+            <li>Publishing integrations</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-4">
+
+        <div class="pricing-card">
+
+          <span class="badge-custom">Business</span>
+
+          <h3 class="fw-bold mt-3">Enterprise</h3>
+
+          <p class="text-secondary">
+            For agencies and larger media operations.
+          </p>
+
+          <div class="price my-4">
+            Custom
+          </div>
+
+          <a href="#get-started" class="btn btn-outline-danger w-100 mb-4">
+            Contact Us
+          </a>
+
+          <ul class="check-list">
+            <li>Multiple publications</li>
+            <li>Custom production volume</li>
+            <li>Team management</li>
+            <li>Advanced automation</li>
+            <li>Custom integrations</li>
+            <li>Dedicated support</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+<section id="get-started" class="section cta">
+
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <div class="col-lg-8">
+
+        <div class="eyebrow text-white mb-3">
+          Start your newsroom
+        </div>
+
+        <h2 class="mb-4">
+          Less time producing.
+          <br>
+          More time publishing.
+        </h2>
+
+        <p class="lead text-white-50">
+          Build your own automated news production workflow
+          and turn information into a consistent stream of content.
+        </p>
+
+      </div>
+
+      <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+
+        <a href="#" class="btn btn-light btn-lg fw-bold px-4">
+          Create Your Account
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="py-5">
+
+  <div class="container">
+
+    <div class="row g-4">
+
+      <div class="col-lg-5">
+
+        <a class="navbar-brand text-white" href="#">
+          <span class="brand-mark">N</span> NEWSFORGE
+        </a>
+
+        <p class="mt-3">
+          AI-powered news research, generation and publishing.
+          A modern production platform for independent media.
+        </p>
+
+      </div>
+
+      <div class="col-6 col-lg-2">
+
+        <h6 class="text-white">Product</h6>
+
+        <ul class="list-unstyled mt-3">
+          <li class="mb-2"><a href="#features">Features</a></li>
+          <li class="mb-2"><a href="#workflow">How it works</a></li>
+          <li class="mb-2"><a href="#pricing">Pricing</a></li>
+        </ul>
+
+      </div>
+
+      <div class="col-6 col-lg-2">
+
+        <h6 class="text-white">Company</h6>
+
+        <ul class="list-unstyled mt-3">
+          <li class="mb-2"><a href="#">About</a></li>
+          <li class="mb-2"><a href="#">Contact</a></li>
+          <li class="mb-2"><a href="#">Blog</a></li>
+        </ul>
+
+      </div>
+
+      <div class="col-lg-3">
+
+        <h6 class="text-white">Resources</h6>
+
+        <ul class="list-unstyled mt-3">
+          <li class="mb-2"><a href="#">Documentation</a></li>
+          <li class="mb-2"><a href="#">Privacy Policy</a></li>
+          <li class="mb-2"><a href="#">Terms of Service</a></li>
+        </ul>
+
+      </div>
+
+    </div>
+
+    <hr class="border-secondary my-5">
+
+    <div class="small">
+      © 2026 NewsForge. All rights reserved.
+    </div>
+
+  </div>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,723 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Newsroom Studio — Modern News Production</title>
+
+  <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" > -->
+  <link href="bootstrap@5.3.3.min.css" rel="stylesheet" >
+
+  <style>
+    :root {
+      --studio-dark: #101318;
+      --studio-red: #e53935;
+      --studio-orange: #ff7a18;
+      --studio-light: #f5f6f8;
+    }
+
+    body {
+      color: #17191c;
+      background: #fff;
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .hero {
+      min-height: 720px;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(10, 12, 16, .95) 0%, rgba(10, 12, 16, .75) 48%, rgba(10, 12, 16, .35) 100%),
+        url("https://placehold.co/1920x1100/17191c/ffffff?text=NEWS+PRODUCTION+STUDIO")
+        center/cover no-repeat;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 800;
+      line-height: .95;
+      letter-spacing: -.06em;
+    }
+
+    .hero .lead {
+      max-width: 650px;
+      font-size: 1.3rem;
+      color: rgba(255,255,255,.82);
+    }
+
+    .eyebrow {
+      color: var(--studio-orange);
+      font-weight: 700;
+      font-size: .8rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .btn-studio {
+      color: #fff;
+      background: var(--studio-red);
+      border-color: var(--studio-red);
+      font-weight: 700;
+      padding: .8rem 1.4rem;
+    }
+
+    .btn-studio:hover {
+      color: #fff;
+      background: #c92f2c;
+      border-color: #c92f2c;
+    }
+
+    .btn-outline-light {
+      font-weight: 600;
+      padding: .8rem 1.4rem;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-light {
+      background: var(--studio-light);
+    }
+
+    .section-dark {
+      color: #fff;
+      background: var(--studio-dark);
+    }
+
+    .section h2 {
+      font-size: clamp(2.3rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.05em;
+    }
+
+    .feature-card {
+      height: 100%;
+      padding: 2rem;
+      border: 1px solid #e2e4e8;
+      border-radius: 1rem;
+      background: #fff;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      font-weight: 750;
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      border-radius: 12px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--studio-red), var(--studio-orange));
+      font-weight: 800;
+    }
+
+    .product-screen {
+      border-radius: 1rem;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .18);
+    }
+
+    .stat {
+      border-left: 3px solid var(--studio-red);
+      padding-left: 1.5rem;
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .workflow-step {
+      position: relative;
+      padding-left: 4.5rem;
+    }
+
+    .workflow-number {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--studio-red);
+      font-weight: 800;
+    }
+
+    .quote {
+      font-size: 1.8rem;
+      line-height: 1.35;
+      font-weight: 600;
+      letter-spacing: -.02em;
+    }
+
+    .cta {
+      background:
+        linear-gradient(120deg, #b82020, #e53935 50%, #ff7a18);
+    }
+
+    footer {
+      color: rgba(255,255,255,.65);
+      background: #0b0d10;
+    }
+
+    footer a {
+      color: rgba(255,255,255,.65);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3">
+  <div class="container">
+    <a class="navbar-brand" href="#">NEWSROOM</a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNav"
+      aria-controls="mainNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+        <li class="nav-item">
+          <a class="nav-link" href="#features">Features</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#workflow">Workflow</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#studio">Studio</a>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn-studio ms-lg-2" href="#demo">Request a Demo</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8">
+
+        <div class="eyebrow mb-3">
+          News Production Studio
+        </div>
+
+        <h1 class="mb-4">
+          Produce the news.
+          <br>
+          Faster.
+        </h1>
+
+        <p class="lead mb-4">
+          A complete production environment for modern newsrooms.
+          Write, edit, schedule, publish and broadcast from one place.
+        </p>
+
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#demo" class="btn btn-studio btn-lg">
+            Book a Demo
+          </a>
+
+          <a href="#features" class="btn btn-outline-light btn-lg">
+            Explore the Studio
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<!-- INTRO -->
+<section class="section">
+  <div class="container">
+
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-6">
+        <div class="eyebrow mb-3">One newsroom. One workflow.</div>
+
+        <h2 class="mb-4">
+          Everything your newsroom needs to get the story out.
+        </h2>
+
+        <p class="lead text-secondary">
+          Replace disconnected tools and manual handoffs with a single
+          production workspace built around the way news teams actually work.
+        </p>
+
+        <p class="text-secondary">
+          From the first assignment to the final broadcast, your reporters,
+          editors, producers and publishers stay connected to the same
+          stories, assets and production schedule.
+        </p>
+      </div>
+
+      <div class="col-lg-6">
+        <img
+          src="https://placehold.co/1200x800/e9ecef/343a40?text=NEWSROOM+INTERFACE"
+          class="img-fluid product-screen"
+          alt="News production studio interface">
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FEATURES -->
+<section id="features" class="section section-light">
+  <div class="container">
+
+    <div class="row mb-5">
+      <div class="col-lg-8">
+        <div class="eyebrow mb-3">Production tools</div>
+
+        <h2>
+          Built for the entire news operation.
+        </h2>
+      </div>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon">01</div>
+
+          <h3>Story Management</h3>
+
+          <p class="text-secondary mb-0">
+            Organize assignments, drafts, research, sources and publishing
+            status in one newsroom workspace.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon">02</div>
+
+          <h3>Editorial Workflow</h3>
+
+          <p class="text-secondary mb-0">
+            Move stories from assignment to editing, approval and publication
+            without losing context or duplicating work.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon">03</div>
+
+          <h3>Media Management</h3>
+
+          <p class="text-secondary mb-0">
+            Keep images, video, audio, graphics and documents attached to the
+            stories where your team needs them.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon">04</div>
+
+          <h3>Live Production</h3>
+
+          <p class="text-secondary mb-0">
+            Coordinate rundowns, segments, presenters and production teams
+            while the news is happening.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon">05</div>
+
+          <h3>Multi-Platform Publishing</h3>
+
+          <p class="text-secondary mb-0">
+            Prepare content for websites, social platforms, newsletters,
+            streaming channels and broadcast.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon">06</div>
+
+          <h3>AI-Assisted Production</h3>
+
+          <p class="text-secondary mb-0">
+            Accelerate research, transcription, summarization, headlines,
+            scripts and other repetitive newsroom tasks.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- PRODUCT SHOWCASE -->
+<section id="studio" class="section section-dark">
+  <div class="container">
+
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-5">
+
+        <div class="eyebrow mb-3">The production desk</div>
+
+        <h2 class="mb-4">
+          See the whole operation at a glance.
+        </h2>
+
+        <p class="text-white-50">
+          Monitor breaking stories, assignments, production schedules and
+          publishing activity without jumping between applications.
+        </p>
+
+        <div class="row mt-5 g-4">
+
+          <div class="col-6">
+            <div class="stat">
+              <div class="stat-number">24/7</div>
+              <div class="text-white-50 mt-2">Newsroom operation</div>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <div class="stat">
+              <div class="stat-number">1</div>
+              <div class="text-white-50 mt-2">Production workspace</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-7">
+        <img
+          src="https://placehold.co/1400x900/242830/ffffff?text=PRODUCTION+DASHBOARD"
+          class="img-fluid product-screen"
+          alt="News production dashboard">
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- WORKFLOW -->
+<section id="workflow" class="section">
+  <div class="container">
+
+    <div class="row mb-5">
+      <div class="col-lg-7">
+        <div class="eyebrow mb-3">How it works</div>
+
+        <h2>
+          From breaking story to published report.
+        </h2>
+      </div>
+    </div>
+
+    <div class="row g-5">
+
+      <div class="col-md-6">
+        <div class="workflow-step">
+          <div class="workflow-number">1</div>
+
+          <h3>Assign</h3>
+
+          <p class="text-secondary">
+            Create a story assignment, add contributors and establish the
+            deadline and editorial requirements.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="workflow-step">
+          <div class="workflow-number">2</div>
+
+          <h3>Produce</h3>
+
+          <p class="text-secondary">
+            Reporters and producers collect information, write copy and
+            assemble the media required for the story.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="workflow-step">
+          <div class="workflow-number">3</div>
+
+          <h3>Edit</h3>
+
+          <p class="text-secondary">
+            Editors review, revise and approve content while maintaining a
+            complete history of the production process.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="workflow-step">
+          <div class="workflow-number">4</div>
+
+          <h3>Publish</h3>
+
+          <p class="text-secondary">
+            Push finished content to the appropriate destinations and keep
+            every platform synchronized.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- LARGE IMAGE -->
+<section class="section section-light py-5">
+  <div class="container">
+
+    <img
+      src="https://placehold.co/1800x800/dfe3e8/343a40?text=LIVE+NEWS+PRODUCTION"
+      class="img-fluid w-100 rounded-4"
+      alt="Live news production placeholder">
+
+  </div>
+</section>
+
+
+<!-- AI -->
+<section class="section">
+  <div class="container">
+
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-6">
+        <img
+          src="https://placehold.co/1200x850/eeeeee/343a40?text=AI+ASSISTANT"
+          class="img-fluid product-screen"
+          alt="AI newsroom assistant">
+      </div>
+
+      <div class="col-lg-6">
+
+        <div class="eyebrow mb-3">Intelligent production</div>
+
+        <h2 class="mb-4">
+          Let AI handle the repetitive work.
+        </h2>
+
+        <p class="lead text-secondary">
+          Give journalists more time to investigate, verify and report.
+        </p>
+
+        <ul class="list-group list-group-flush mt-4">
+
+          <li class="list-group-item px-0 py-3">
+            Automated transcription
+          </li>
+
+          <li class="list-group-item px-0 py-3">
+            Story and interview summarization
+          </li>
+
+          <li class="list-group-item px-0 py-3">
+            Headline and metadata suggestions
+          </li>
+
+          <li class="list-group-item px-0 py-3">
+            Script and rundown assistance
+          </li>
+
+          <li class="list-group-item px-0 py-3">
+            Research and content organization
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- TESTIMONIAL -->
+<section class="section section-dark">
+  <div class="container">
+
+    <div class="row justify-content-center">
+      <div class="col-lg-9 text-center">
+
+        <div class="eyebrow mb-4">Built for modern newsrooms</div>
+
+        <div class="quote">
+          "The newsroom shouldn't be a collection of disconnected
+          applications. It should be one production system."
+        </div>
+
+        <p class="text-white-50 mt-4 mb-0">
+          — Editorial Director
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CTA -->
+<section id="demo" class="section cta text-white">
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <div class="col-lg-8">
+
+        <div class="eyebrow text-white mb-3">
+          Ready to modernize your newsroom?
+        </div>
+
+        <h2 class="mb-3">
+          Build your next news operation on one platform.
+        </h2>
+
+        <p class="lead mb-0">
+          See how the Newsroom Production Studio can fit your editorial,
+          broadcast and publishing workflow.
+        </p>
+
+      </div>
+
+      <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+
+        <a href="#" class="btn btn-light btn-lg fw-bold px-4">
+          Request a Demo
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="py-5">
+  <div class="container">
+
+    <div class="row g-4">
+
+      <div class="col-lg-5">
+        <div class="navbar-brand text-white mb-3">
+          NEWSROOM
+        </div>
+
+        <p class="mb-0">
+          A modern production platform for digital and broadcast news teams.
+        </p>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h6 class="text-white">Product</h6>
+
+        <ul class="list-unstyled">
+          <li class="mb-2"><a href="#features">Features</a></li>
+          <li class="mb-2"><a href="#studio">Studio</a></li>
+          <li class="mb-2"><a href="#workflow">Workflow</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h6 class="text-white">Company</h6>
+
+        <ul class="list-unstyled">
+          <li class="mb-2"><a href="#">About</a></li>
+          <li class="mb-2"><a href="#">Contact</a></li>
+          <li class="mb-2"><a href="#">Support</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3">
+        <h6 class="text-white">Get started</h6>
+
+        <a href="#demo" class="btn btn-studio mt-2">
+          Request a Demo
+        </a>
+      </div>
+
+    </div>
+
+    <hr class="border-secondary my-5">
+
+    <div class="small">
+      © 2026 Newsroom. All rights reserved.
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> -->
+<script src="bootstrap@5.3.3.bundle.min.js"></script>
+
+</body>
+</html>

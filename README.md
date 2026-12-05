@@ -232,10 +232,10 @@ _TODO: implement multiple styles of slider: continuous for image_thumbs only, an
 
     === black and white ===
 
-    makes children images grayscale.
+      makes children images grayscale.
 
-      .black-and-white
-      .bw
+        .black-and-white
+        .bw
 
 
     === Card ===
@@ -243,6 +243,9 @@ _TODO: implement multiple styles of slider: continuous for image_thumbs only, an
       A bordered, padded container with a different background.
 
         .Card
+
+    === grey ===
+      .gray or .grey
 
     === Lists ===
 
@@ -288,6 +291,9 @@ _TODO: implement multiple styles of slider: continuous for image_thumbs only, an
           }
 
         The slider is autoWidth by default.
+
+    === small ===
+      .sm or .small
 
     === Swiper ===
 

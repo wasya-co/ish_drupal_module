@@ -1,5 +1,5 @@
 <style>
-  {{ content.field_custom_css[0]['#context']['value'] }}
+  {{ content.field_custom_css[0]['#context']['value'] |raw }}
 </style>
 {%
   set classes = [
