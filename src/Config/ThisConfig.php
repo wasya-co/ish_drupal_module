@@ -158,38 +158,22 @@ class ThisConfig {
     BlocksConfig::hours_of_operation();
     BlocksConfig::copyright();
 
-    BlocksConfig::create_block_type('advanced_block', DefaultFields::default_block_fields);
+    // BlocksConfig::create_block_type('advanced_block', DefaultFields::default_block_fields);
+    // BlocksConfig::setup_about_3cards();
+    // BlocksConfig::create_block_type('section_about_3cards_viewref', $fields_with_ref);
+    // BlocksConfig::create_block_type('section_slider_images', $fields); // slider_images should be one of the styles.
+
     BlocksConfig::setup_about_10();
-    BlocksConfig::setup_about_3cards();
-    $section_name = 'section_about_3cards_viewref';
-    $fields = [
-      'field_tagline'     => DefaultFields::string,
-      'field_subtitle'    => DefaultFields::text,
-      'body'              => DefaultFields::body,
-
-      'field_class_name'  => DefaultFields::string,
-      'field_custom_css'  => DefaultFields::string_long,
-
-      'field_link_text'   => DefaultFields::string,
-      'field_link_url'    => DefaultFields::string,
-
-      'field_view_ref' => DefaultFields::view_ref,
-    ];
-    BlocksConfig::create_block_type($section_name, $fields);
-
-    BlocksConfig::create_block_type('section_callout_parallax', DefaultFields::default_block_fields);
-    BlocksConfig::create_block_type('section_hero_video',       DefaultFields::default_block_fields);
-    BlocksConfig::create_block_type('section_list_10',          DefaultFields::default_block_fields);
-
-
-    $fields = DefaultFields::default_block_fields;
-    $fields['field_view_ref'] = DefaultFields::view_ref;
-    BlocksConfig::create_block_type('section_slider', $fields);
-    BlocksConfig::create_block_type('section_slider_images', $fields);
-
-
     BlocksConfig::setup_hero_video();
-    BlocksConfig::setup_callout_parallax();
+
+    $fields_with_ref = DefaultFields::default_block_fields;
+    $fields_with_ref['field_view_ref'] = DefaultFields::view_ref;
+    $fields_with_ref['field_style']    = DefaultFields::select_3style;
+
+    BlocksConfig::create_block_type('section_cta',                  DefaultFields::default_block_fields);
+    BlocksConfig::create_block_type('section_list_10',              $fields_with_ref);
+    BlocksConfig::create_block_type('section_slider',               $fields_with_ref);
+
 
     ViewsConfig::create_view('master', 'block_frontpage', ['display_plugin' => 'block']);
 

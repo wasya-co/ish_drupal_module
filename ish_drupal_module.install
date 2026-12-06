@@ -11,9 +11,10 @@ use Drupal\ish_drupal_module\Config\ViewsConfig;
 
 /*
  * reset the counter:
- *   drush -l wco.local php:eval "\Drupal::keyValue('system.schema')->delete('ish_drupal_module');"
+ *   drush -l dnw.local php:eval "\Drupal::keyValue('system.schema')->delete('ish_drupal_module');"
+ *   drush -l twostep.local php:eval "\Drupal::keyValue('system.schema')->set('ish_drupal_module', 9000);"
  * check the counter:
- *   drush -l wco.local php:eval "print \Drupal::keyValue('system.schema')->get('ish_drupal_module');"
+ *   drush -l twostep.local php:eval "print \Drupal::keyValue('system.schema')->get('ish_drupal_module');"
  *
  *
  *
@@ -25,32 +26,39 @@ use Drupal\ish_drupal_module\Config\ViewsConfig;
 
 /*
 **/
-function ish_drupal_module_update_9002() {
+function ish_drupal_module_update_9003() {
   ThisConfig::do_initial_setup();
 }
 
-function ish_drupal_module_update_9003() {
-  // ContentTypesConfig::setup_slide();
+/* this is rolled into do_initial_setup() - uncomment to make iterative changes
+**/
+function ish_drupal_module_update_9007() {
 
-  // $fields = DefaultFields::default_block_fields;
-  // $fields['field_view_ref'] = DefaultFields::view_ref;
-  // $fields['field_style']    = DefaultFields::select_3style;
-  // BlocksConfig::create_block_type('section_slider', $fields);
-  // BlocksConfig::create_block_type('section_slider_images', $fields);
-  // BlocksConfig::create_block_type('section_list_10', $fields);
+//   ContentTypesConfig::setup_slide();
 
-  // $fields = DefaultFields::default_node_fields;
-  // ContentTypesConfig::setup_content_type('article', $fields);
+//   $fields = DefaultFields::default_block_fields;
+//   $fields['field_view_ref'] = DefaultFields::view_ref;
+
+//   BlocksConfig::create_block_type('section_slider', $fields);
+//   BlocksConfig::create_block_type('section_slider_images', $fields);
+//   BlocksConfig::create_block_type('section_list_10', $fields);
+
+  $fields = DefaultFields::default_node_fields;
+  ContentTypesConfig::setup_content_type('city',  $fields);
+  // ContentTypesConfig::setup_content_type('event', $fields);
+  // ContentTypesConfig::setup_content_type('venue', $fields);
 }
-function ish_drupal_module_update_9023(&$sandbox) {
-  $field_map = [
-    'node' => [
-      'field_subtitle' => 'text',
-    ],
-    'block_content' => [
-      'field_subtitle' => 'text',
-    ],
-  ];
 
-  return \Drupal\field_type_converter\FieldTypeConverter::processBatch($sandbox, $field_map);
-}
+/* not used in a fresh install */
+// function ish_drupal_module_update_9004(&$sandbox) {
+//   $field_map = [
+//     'node' => [
+//       'field_subtitle' => 'text',
+//     ],
+//     'block_content' => [
+//       'field_subtitle' => 'text',
+//     ],
+//   ];
+//   return \Drupal\field_type_converter\FieldTypeConverter::processBatch($sandbox, $field_map);
+// }
+

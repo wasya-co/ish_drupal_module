@@ -1,4 +1,8 @@
 
+-=--- prompt
+
+ - make a multi-page site for a  trading platform. use bootstrap5 and plain html. make some sliding/animated elements with jquery on landing pages. the main product is a trading strategy and a platform. the platform is a gamified, opinionated interface for option trading that analyzes risk and suggests steps for best risk/value trades. there is also a newsletter. use image placeholders as appropriate
+
 -=---
 
 Irowor is an opinionated trading platform that (1) teaches you the fundamentals of markets and options trading, (2) presents a minimal working list of advanced curated techniques, (3) intuitively visualizes data to help mitigate risk, and (4) automates your trading via configurable hyper-strategies, or structures that control and modify your strategies.

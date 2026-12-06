@@ -186,7 +186,6 @@ class DefaultFields {
 
     'field_link_text'   => DefaultFields::string,
     'field_link_url'    => DefaultFields::string,
-
   ];
 
   public const default_node_fields = [

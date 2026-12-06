@@ -284,7 +284,7 @@ class BlocksConfig {
     self::create_block_type($section_name, $fields);
   }
 
-  /*
+  /* OK
   **/
   public static function setup_about_3cards() {
     $section_name = 'section_about_3cards';
@@ -316,8 +316,9 @@ class BlocksConfig {
 
   /*
    * section_callout_parallax
+   * 20261205 no longer used: use generic config
   **/
-  public static function setup_callout_parallax() {
+  /* public static function setup_callout_parallax() {
     $section_name = 'section_callout_parallax';
     $fields = [
       'body'              => DefaultFields::body,
@@ -330,7 +331,7 @@ class BlocksConfig {
       'field_subtitle'    => DefaultFields::text,
     ];
     self::create_block_type($section_name, $fields);
-  }
+  } */
 
 
   /*
