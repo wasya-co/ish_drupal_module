@@ -40,7 +40,7 @@ class MainHelper {
             ->condition('nid', $node->id(), '<>') // exclude current node
             ->condition('field_tags_contrib.target_id', $tag_ids, 'IN')
             ->condition('langcode', $langcode)
-            ->condition('created', $node->getCreated(), '<')
+            ->condition('created', $node->get('created')->value, '<')
             ->sort('created', 'DESC')
             ->accessCheck(TRUE)
             ->range(0, 3);

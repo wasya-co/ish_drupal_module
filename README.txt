@@ -75,8 +75,8 @@
 
   * tag, push to wasya-co remote:
 
-    git tag -a v3.3.13 -m "Release v3.3.13 - related articles are always older"
-    git push origin v3.3.13
+    git tag -a v3.3.15 -m "Release v3.3.15 - related articles are always older again2"
+    git push origin v3.3.15
 
 
   * update version in composer.json
