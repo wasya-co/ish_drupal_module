@@ -167,6 +167,10 @@ function ish_drupal_module_theme($existing, $type, $theme, $path) {
       'base hook' => 'field',
       'path' => $path . '/templates/field',
     ],
+    'field__field_link2' => [
+      'base hook' => 'field',
+      'path' => $path . '/templates/field',
+    ],
 
     'node__card_folder' => [
       'base hook' => 'node',

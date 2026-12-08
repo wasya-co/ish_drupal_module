@@ -1,2 +1,5 @@
 
 - make a multi-page website that is a travel guide. Each city has news articles, photo galleries, and videos. There is a newsfeed of articles, galleries and videos in each city. Use image placeholders for a photo gallery. a city also has a description, and links to events and venues in this city. an example venue has event description, location on a map, and events at this venue. And example event has the venue in which it's hosted, and a date/time and description. use bootstrap 5, and jquery for sliders and other animated elements. have some css transitions and animations. write it in plain html, bootstrap 5, jquery, plain javascript.
+
+- make a multi-page website that is a travel guide. Each city has news articles, photo galleries, and videos. There is a newsfeed of articles, galleries and videos in each city. Use image placeholders for a photo gallery. a city also has a description, and links to events and venues in this city. an example venue has event description, location on a map, and events at this venue. And example event has the venue in which it's hosted, and a date/time and description.
+

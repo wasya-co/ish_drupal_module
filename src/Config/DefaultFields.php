@@ -194,8 +194,8 @@ class DefaultFields {
     'field_image_thumb' => DefaultFields::image,
     'field_tags'        => DefaultFields::tags,
 
-    'field_source_text' => DefaultFields::string,
-    'field_source_url'  => DefaultFields::string,
+    // 'field_source_text' => DefaultFields::string,
+    // 'field_source_url'  => DefaultFields::string,
   ];
   /* _TODO: the default_node_fields can be replaced with this one, with a bit of refactoring. */
   public const default_node_fields_list = [

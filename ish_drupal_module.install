@@ -32,7 +32,7 @@ function ish_drupal_module_update_9003() {
 
 /* this is rolled into do_initial_setup() - uncomment to make iterative changes
 **/
-function ish_drupal_module_update_9007() {
+function ish_drupal_module_update_9008() {
 
 //   ContentTypesConfig::setup_slide();
 
@@ -44,7 +44,7 @@ function ish_drupal_module_update_9007() {
 //   BlocksConfig::create_block_type('section_list_10', $fields);
 
   $fields = DefaultFields::default_node_fields;
-  ContentTypesConfig::setup_content_type('city',  $fields);
+  ContentTypesConfig::setup_content_type('service',  $fields);
   // ContentTypesConfig::setup_content_type('event', $fields);
   // ContentTypesConfig::setup_content_type('venue', $fields);
 }

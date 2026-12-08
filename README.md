@@ -224,6 +224,8 @@ _TODO: implement multiple styles of slider: continuous for image_thumbs only, an
 
         .bg-fixed
 
+        .bg-gradient-right
+
 
       @obsolete: We encourage defining/customizing (default: different grays) the following to distinguish between consecutive sections:
 
