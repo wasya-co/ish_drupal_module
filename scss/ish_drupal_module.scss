@@ -373,6 +373,15 @@ article.node--view-mode-full:not(.node--type-issue) {
   }
 }
 
+/* P */
+
+pre {
+  max-height: 60vh;
+  border: 1px solid #633;
+  background: #eee;
+  padding: 0.5rem;
+}
+
 /* S */
 
 .block-content-section_slider_images {
@@ -389,6 +398,12 @@ article.node--view-mode-full:not(.node--type-issue) {
 .sf-accordion-toggle {
   display: flex;
   justify-content: flex-end;
+}
+
+/* search */
+.content > form#search-form,
+.content > .list-group.node_search-results {
+  @extend .fixed-container;
 }
 
 /* social login */

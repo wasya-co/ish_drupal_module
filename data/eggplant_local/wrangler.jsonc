@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "satire-news-clone-aoawf7qn9f1ugyeuewxae",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-04-24",
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "directory": "./public"
+  }
+}

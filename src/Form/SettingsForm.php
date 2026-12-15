@@ -38,6 +38,7 @@ class SettingsForm extends ConfigFormBase {
         'bootstrap5'      => 'bootstrap5',
         'card_and_chip'   => 'card_and_chip',
         'collapse_expand' => 'collapse_expand',
+        'dark_theme'      => 'dark_theme',
         'elegant_icons'   => 'elegant_icons',
         'fancy_header'    => 'fancy_header',
         'swiper_cdn'      => 'swiper_cdn',

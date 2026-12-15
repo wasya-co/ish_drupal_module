@@ -41,6 +41,11 @@ collapse_expand:
     - core/drupal
     - core/jquery
 
+dark_theme:
+  css:
+    theme:
+      css/dark_theme.css: {}
+
 elegant_icons:
   css:
     theme:

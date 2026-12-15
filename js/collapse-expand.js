@@ -1,7 +1,4 @@
 
-
-
-
 $(".collapse-expand").each(function() {
   const thisId = $(this).attr('id')
   console.log('thisId:', thisId)

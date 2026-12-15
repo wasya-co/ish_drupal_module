@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Daily Satire | News for the Absurd</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="py-3 border-bottom shadow-sm bg-white sticky-top header-custom">
+        <div class="container position-relative">
+            <!-- User Actions (Absolute Right) -->
+            <div class="user-actions d-none d-md-flex gap-2">
+                <a class="btn btn-outline-dark btn-sm fw-bold" href="#" aria-label="Login">Login</a>
+                <a class="btn btn-dark btn-sm fw-bold" href="#" aria-label="Join">Join</a>
+            </div>
+            <!-- Logo -->
+            <div class="text-center mb-2">
+                <a class="text-decoration-none fw-bold fs-1 text-dark" style="font-family: 'Playfair Display', serif;" href="/" aria-label="The Daily Satire Home">THE DAILY <span class="text-accent">SATIRE</span></a>
+            </div>
+            <!-- Navigation -->
+            <nav class="navbar navbar-expand p-0 justify-content-center" aria-label="Main Navigation">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link px-3 fw-semibold text-uppercase" style="font-size: 0.9rem;" href="#politics">Politics</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-semibold text-uppercase" style="font-size: 0.9rem;" href="#science">Science</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-semibold text-uppercase" style="font-size: 0.9rem;" href="#tech">Tech</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 fw-semibold text-uppercase" style="font-size: 0.9rem;" href="#culture">Culture</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main class="container my-5">
+        <!-- Hero Section -->
+        <section class="hero mb-5" aria-label="Featured News">
+            <div class="row g-4">
+                <!-- Left Col -->
+                <div class="col-lg-3">
+                    <article class="card border-0 mb-4 h-100-responsive">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&h=300&fit=crop" class="card-img-top" alt="News event">
+                        <div class="card-body p-0 pt-3">
+                            <span class="badge bg-warning text-dark mb-2">Politics</span>
+                            <h5 class="card-title fw-bold"><a href="#" class="text-decoration-none text-dark">Politician Actually Answers A Question For Once</a></h5>
+                        </div>
+                    </article>
+                    <article class="card border-0">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=500&h=300&fit=crop" class="card-img-top" alt="Person looking at phone">
+                        <div class="card-body p-0 pt-3">
+                            <span class="badge bg-warning text-dark mb-2">Tech</span>
+                            <h5 class="card-title fw-bold"><a href="#" class="text-decoration-none text-dark">New App Designed To Distract You From Distraction</a></h5>
+                        </div>
+                    </article>
+                </div>
+                <!-- Center Col -->
+                <div class="col-lg-6">
+                    <article class="card border-0 mb-4 h-100">
+                        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=800&h=500&fit=crop" class="card-img-top img-fluid rounded main-feature-img" alt="Person eating pizza">
+                        <div class="card-body px-0">
+                            <span class="badge bg-warning text-dark mb-2">Breaking</span>
+                            <h1 class="display-4 fw-bold"><a href="#" class="text-decoration-none text-dark">Local Man Claims He's 'Just Getting Started' After Eating 12th Slice Of Pizza</a></h1>
+                            <p class="text-muted">By Editorial Staff | 5 min read</p>
+                        </div>
+                    </article>
+                </div>
+                <!-- Right Col -->
+                <div class="col-lg-3">
+                    <aside class="bg-light p-4 rounded h-100">
+                        <h4 class="fw-bold mb-4">Subscriber Headlines</h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-3 pb-3 border-bottom"><a href="#" class="text-decoration-none text-dark d-block headline-hover">Man buys treadmill, turns it into $400 laundry rack</a></li>
+                            <li class="mb-3 pb-3 border-bottom"><a href="#" class="text-decoration-none text-dark d-block headline-hover">Dog elected mayor of small town</a></li>
+                            <li class="mb-3 pb-3 border-bottom"><a href="#" class="text-decoration-none text-dark d-block headline-hover">Scientists discover coffee makes you awake</a></li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+        <!-- Latest Section -->
+        <section class="latest-news mb-5" aria-label="Latest Updates">
+            <h2 class="section-title mb-4">Latest</h2>
+            <div class="row g-4">
+                <!-- Column 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <article class="card border-0 flex-row align-items-center mb-4 latest-article-card">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=200&h=200&fit=crop" class="rounded me-3 latest-thumb" alt="Robot face">
+                        <div class="card-body p-0 py-1">
+                            <h6 class="card-title fw-bold mb-2"><a href="#" class="text-decoration-none text-dark">Robot Learns To Feel Sad</a></h6>
+                            <div class="meta-text text-muted small d-flex gap-2 flex-wrap align-items-center">
+                                <span><i class="far fa-calendar-alt" aria-hidden="true"></i> Oct 24</span>
+                                <span class="badge bg-light text-dark border">Tech</span>
+                                <span><i class="far fa-comments" aria-hidden="true"></i> 15</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="card border-0 flex-row align-items-center latest-article-card">
+                        <img src="https://images.unsplash.com/photo-1589254065878-42c9da997008?w=200&h=200&fit=crop" class="rounded me-3 latest-thumb" alt="Coffee beans">
+                        <div class="card-body p-0 py-1">
+                            <h6 class="card-title fw-bold mb-2"><a href="#" class="text-decoration-none text-dark">Coffee Prices Now A Random Number</a></h6>
+                            <div class="meta-text text-muted small d-flex gap-2 flex-wrap align-items-center">
+                                <span><i class="far fa-calendar-alt" aria-hidden="true"></i> Oct 24</span>
+                                <span class="badge bg-light text-dark border">Culture</span>
+                                <span><i class="far fa-comments" aria-hidden="true"></i> 82</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <!-- Column 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <article class="card border-0 flex-row align-items-center mb-4 latest-article-card">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=200&h=200&fit=crop" class="rounded me-3 latest-thumb" alt="Science lab">
+                        <div class="card-body p-0 py-1">
+                            <h6 class="card-title fw-bold mb-2"><a href="#" class="text-decoration-none text-dark">Gravity Optional On Tuesdays Now</a></h6>
+                            <div class="meta-text text-muted small d-flex gap-2 flex-wrap align-items-center">
+                                <span><i class="far fa-calendar-alt" aria-hidden="true"></i> Oct 23</span>
+                                <span class="badge bg-light text-dark border">Science</span>
+                                <span><i class="far fa-comments" aria-hidden="true"></i> 404</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="card border-0 flex-row align-items-center latest-article-card">
+                        <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=200&h=200&fit=crop" class="rounded me-3 latest-thumb" alt="Money stack">
+                        <div class="card-body p-0 py-1">
+                            <h6 class="card-title fw-bold mb-2"><a href="#" class="text-decoration-none text-dark">Economy Saved By Guy Finding $5</a></h6>
+                            <div class="meta-text text-muted small d-flex gap-2 flex-wrap align-items-center">
+                                <span><i class="far fa-calendar-alt" aria-hidden="true"></i> Oct 23</span>
+                                <span class="badge bg-light text-dark border">Economy</span>
+                                <span><i class="far fa-comments" aria-hidden="true"></i> 12</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <!-- Column 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <article class="card border-0 flex-row align-items-center mb-4 latest-article-card">
+                        <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=200&h=200&fit=crop" class="rounded me-3 latest-thumb" alt="Dog">
+                        <div class="card-body p-0 py-1">
+                            <h6 class="card-title fw-bold mb-2"><a href="#" class="text-decoration-none text-dark">Local Dog Tired Of Fetch Paradigm</a></h6>
+                            <div class="meta-text text-muted small d-flex gap-2 flex-wrap align-items-center">
+                                <span><i class="far fa-calendar-alt" aria-hidden="true"></i> Oct 22</span>
+                                <span class="badge bg-light text-dark border">Culture</span>
+                                <span><i class="far fa-comments" aria-hidden="true"></i> 99</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="card border-0 flex-row align-items-center latest-article-card">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=200&h=200&fit=crop" class="rounded me-3 latest-thumb" alt="Smartphone">
+                        <div class="card-body p-0 py-1">
+                            <h6 class="card-title fw-bold mb-2"><a href="#" class="text-decoration-none text-dark">New Phone Just A Brick With Screen</a></h6>
+                            <div class="meta-text text-muted small d-flex gap-2 flex-wrap align-items-center">
+                                <span><i class="far fa-calendar-alt" aria-hidden="true"></i> Oct 22</span>
+                                <span class="badge bg-light text-dark border">Tech</span>
+                                <span><i class="far fa-comments" aria-hidden="true"></i> 56</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- Buzzing Section -->
+        <section class="buzzing-news mb-5" aria-label="Buzzing News">
+            <h2 class="section-title mb-4">Buzzing</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                <!-- Card 1 -->
+                <div class="col">
+                    <article class="card h-100 border-0 interactive-card">
+                        <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=400&h=250&fit=crop" class="card-img-top rounded buzzing-img" alt="Money">
+                        <div class="card-body p-0 pt-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-warning text-dark">Economy</span>
+                                <div class="meta-text">
+                                    <span class="me-2"><i class="far fa-calendar-alt" aria-hidden="true"></i> Oct 24</span>
+                                    <span><i class="far fa-comments" aria-hidden="true"></i> 128</span>
+                                </div>
+                            </div>
+                            <h5 class="card-title fw-bold"><a href="#" class="text-decoration-none text-dark stretched-link">Economy Fixed By Guy Yelling At TV</a></h5>
+                            <p class="card-text text-muted small line-clamp-2">Experts baffled as local man's strategy of shouting "Just print more money" actually solves inflation.</p>
+                        </div>
+                    </article>
+                </div>
+                <!-- Card 2 -->
+                <div class="col">
+                    <article class="card h-100 border-0 interactive-card">
+                        <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=400&h=250&fit=crop" class="card-img-top rounded buzzing-img" alt="Dog">
+                        <div class="card-body p-0 pt-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-warning text-dark">Culture</span>
+                                <div class="meta-text">
+                                    <span class="me-2"><i class="far fa-calendar-alt" aria-hidden="true"></i> Oct 23</span>
+                                    <span><i class="far fa-comments" aria-hidden="true"></i> 45</span>
+                                </div>
+                            </div>
+                            <h5 class="card-title fw-bold"><a href="#" class="text-decoration-none text-dark stretched-link">Dog Still Waiting For 'Who's A Good Boy' Answer</a></h5>
+                            <p class="card-text text-muted small line-clamp-2">Golden Retriever reportedly losing patience after five years of philosophical questioning from owner.</p>
+                        </div>
+                    </article>
+                </div>
+                <!-- Card 3 -->
+                <div class="col">
+                    <article class="card h-100 border-0 interactive-card">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=250&fit=crop" class="card-img-top rounded buzzing-img" alt="Science equipment">
+                        <div class="card-body p-0 pt-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-warning text-dark">Science</span>
+                                <div class="meta-text">
+                                    <span class="me-2"><i class="far fa-calendar-alt" aria-hidden="true"></i> Oct 22</span>
+                                    <span><i class="far fa-comments" aria-hidden="true"></i> 312</span>
+                                </div>
+                            </div>
+                            <h5 class="card-title fw-bold"><a href="#" class="text-decoration-none text-dark stretched-link">Study: Water Is Actually Quite Wet</a></h5>
+                            <p class="card-text text-muted small line-clamp-2">A decade-long research project costing $4 million finally concludes that water does, indeed, have wet properties.</p>
+                        </div>
+                    </article>
+                </div>
+                <!-- Card 4 -->
+                <div class="col">
+                    <article class="card h-100 border-0 interactive-card">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400&h=250&fit=crop" class="card-img-top rounded buzzing-img" alt="Tech device">
+                        <div class="card-body p-0 pt-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge bg-warning text-dark">Tech</span>
+                                <div class="meta-text">
+                                    <span class="me-2"><i class="far fa-calendar-alt" aria-hidden="true"></i> Oct 21</span>
+                                    <span><i class="far fa-comments" aria-hidden="true"></i> 89</span>
+                                </div>
+                            </div>
+                            <h5 class="card-title fw-bold"><a href="#" class="text-decoration-none text-dark stretched-link">Smart Fridge Judges Your Late Night Diet</a></h5>
+                            <p class="card-text text-muted small line-clamp-2">The latest AI integration not only orders groceries but also sighs loudly when you reach for ice cream at 2 AM.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Newsletter Section -->
+    <section class="newsletter-section bg-dark text-white py-5 mt-5 border-bottom border-secondary">
+        <div class="container text-center">
+            <h3 class="mb-4">Get the news delivered directly to your brain</h3>
+            <form id="newsletter-form" class="row justify-content-center g-3">
+                <div class="col-auto">
+                    <label for="email-input" class="visually-hidden">Email address</label>
+                    <input type="email" id="email-input" class="form-control" placeholder="Enter your email" required aria-label="Email address">
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-warning fw-bold px-4">Subscribe</button>
+                </div>
+            </form>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="main-footer bg-light py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Column 1: Footer Menu -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3 text-uppercase" style="font-size: 1rem;">Navigation</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">About Us</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Contact</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Advertise with Us</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Careers</a></li>
+                    </ul>
+                </div>
+                <!-- Column 2: Related Sites -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3 text-uppercase" style="font-size: 1rem;">Related Sites</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">The Weekly Truth</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Satire Sports</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark">Faux Finance</a></li>
+                    </ul>
+                </div>
+                <!-- Column 3: Social Media -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3 text-uppercase" style="font-size: 1rem;">Follow Us</h5>
+                    <div class="d-flex flex-column gap-2 footer-links">
+                        <a href="#" class="text-dark text-decoration-none"><i class="fab fa-twitter me-2 w-15px text-center"></i> Twitter</a>
+                        <a href="#" class="text-dark text-decoration-none"><i class="fab fa-facebook me-2 w-15px text-center"></i> Facebook</a>
+                        <a href="#" class="text-dark text-decoration-none"><i class="fab fa-instagram me-2 w-15px text-center"></i> Instagram</a>
+                    </div>
+                </div>
+                <!-- Column 4: Image -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3 text-uppercase" style="font-size: 1rem;">Award Winner</h5>
+                    <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=300&h=200&fit=crop" class="img-fluid rounded border shadow-sm" alt="Award trophy">
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Sub-footer -->
+    <div class="sub-footer bg-dark text-secondary py-3 text-center text-md-start">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <p class="mb-2 mb-md-0 small">&copy; 2025 The Daily Satire. All rights reserved.</p>
+            <a href="#" class="text-secondary text-decoration-none hover-white small">Terms and Conditions</a>
+        </div>
+    </div>
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/app.js" type="module"></script>
+</body>
+</html>
