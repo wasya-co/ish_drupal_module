@@ -1,7 +1,7 @@
 
 -=--- prompt
 
- - make a multi-page site for a  trading platform. use bootstrap5 and plain html. make some sliding/animated elements with jquery on landing pages. the main product is a trading strategy and a platform. the platform is a gamified, opinionated interface for option trading that analyzes risk and suggests steps for best risk/value trades. there is also a newsletter. use image placeholders as appropriate
+ - explain: Options price a 14% move. how do I confirm that? show the math.
 
 -=---
 
@@ -16,3 +16,14 @@ Examples of visualizations and the user interface can be found on our blog.
 The automation consists of multiple levels, strategies and hyper-strategies, and is described in the docs. Book a a demo with our sales team. Sign up for a closed alpha account.
 
 At the moment, we are in closed alpha testing stage. The only backend currently supported is Schwab. You can request an account to test-drive the platform's capabilities.
+
+-=---
+
+https://github.com/wasya-co/iron_warbler
+
+Iro Wor is an opinionated trading platform.
+
+While limited in scope, it offers a hands-off approach to options trading, and earning passive income without committing significant time.
+
+Iro Wor, the advanced options trading platform offers a sophisticated user interface with real-time data feeds, advanced charting tools, and complex options trading strategies. It provides access to a wide range of option contracts, including various strike prices and expiration dates, as well as multi-leg strategies like iron condors and butterfly spreads. Additionally, it offers risk management features, including portfolio analysis and margin requirements, to help traders make informed decisions and manage their options positions effectively.
+

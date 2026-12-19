@@ -1,0 +1,102 @@
+/* Northstar Studio — shared design system */
+:root{--ink:#20211f;--paper:#f4f2ec;--muted:#777971;--line:#d8d6ce;--acid:#d5f36a;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;font-size:15px}
+a{color:inherit;text-decoration:none}
+.site-nav{padding:22px 0;background:var(--paper);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.wordmark{font-family:"Manrope",sans-serif;font-size:12px;font-weight:800;letter-spacing:.09em;display:flex;align-items:center;gap:9px}
+.brand-mark{display:inline-grid;place-items:center;background:var(--ink);color:var(--acid);width:29px;height:29px;font-size:14px;letter-spacing:-.08em}
+.brand-studio{color:var(--muted);font-weight:500}
+.nav-link{font-size:12px;color:#565851!important}
+.nav-link:hover,.nav-link.active{color:var(--ink)!important}
+.nav-contact{border:1px solid var(--ink);padding:11px 16px!important;color:var(--ink)!important}
+.nav-contact span{margin-left:13px}
+.navbar-toggler{border:0;padding:5px}.navbar-toggler:focus{box-shadow:none}
+.hero-section{padding:88px 0 0}
+.eyebrow{font:10px "DM Mono",monospace;letter-spacing:.12em;color:var(--muted);display:flex;align-items:center;gap:10px}
+.eyebrow-line{height:1px;width:25px;background:var(--ink);display:inline-block}
+.hero-section h1,.work-hero h1{font:800 clamp(3.7rem,8.5vw,8.2rem)/.94 "Manrope",sans-serif;letter-spacing:-.085em;margin:35px 0 48px}
+.serif-accent{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.07em}
+.hero-aside{padding-bottom:54px;max-width:360px}
+.hero-aside p,.contact-section p{font-size:15px;line-height:1.7;color:#55574f;margin-bottom:25px}
+.text-link{display:inline-flex;gap:20px;align-items:center;border-bottom:1px solid var(--ink);padding-bottom:7px;font-size:12px;font-weight:600}
+.text-link span{font-size:16px;transition:transform .2s}.text-link:hover span{transform:translate(3px,-2px)}
+.hero-image-wrap{height:clamp(280px,48vw,610px);position:relative;overflow:hidden}
+.hero-image-wrap img{width:100%;height:100%;object-fit:cover;filter:saturate(.78)}
+.hero-image-note{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;padding:15px 18px;color:white;background:linear-gradient(transparent,rgba(0,0,0,.42));font:10px "DM Mono",monospace;letter-spacing:.1em}
+.section-pad{padding:115px 0}
+.intro-section{padding-bottom:100px}
+.intro-copy{font:500 clamp(1.65rem,3vw,2.8rem)/1.24 "Manrope",sans-serif;letter-spacing:-.045em;max-width:850px;margin:0 0 20px}
+.muted-copy{color:var(--muted);line-height:1.75;max-width:610px}
+.service-list{margin-top:78px;border-top:1px solid var(--line)}
+.service-row{display:grid;grid-template-columns:8% 1fr 31%;gap:25px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+.service-number{font:11px "DM Mono",monospace;color:var(--muted);align-self:start;padding-top:9px}
+.service-main h2{font:600 clamp(1.6rem,3vw,2.7rem) "Manrope",sans-serif;letter-spacing:-.06em;margin:0 0 9px}
+.service-main p{color:var(--muted);line-height:1.65;max-width:510px;margin:0 0 15px}
+.service-main .text-link{font-size:11px}
+.service-image{height:190px;overflow:hidden;background:#e5e2d8}
+.service-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.service-row:hover .service-image img{transform:scale(1.04)}
+.statement-section{background:var(--ink);color:var(--paper);padding:92px 0 105px}
+.statement-top{display:flex;justify-content:space-between;gap:20px}
+.statement-section .eyebrow{color:#aaa99f}
+.statement-index{font:9px "DM Mono",monospace;color:#aaa99f;letter-spacing:.1em}
+.statement-section h2{font:700 clamp(2.7rem,6vw,5.8rem)/1.05 "Manrope",sans-serif;letter-spacing:-.075em;margin:70px 0 48px}
+.statement-section .serif-accent{color:var(--acid)}
+.statement-section p{color:#b5b5ac;line-height:1.8}
+.light-link{color:var(--paper);border-color:var(--paper);margin-top:10px}
+.section-heading{margin-bottom:40px}
+.section-heading h2,.process-section h2{font:700 clamp(2.5rem,5vw,4.7rem)/1.05 "Manrope",sans-serif;letter-spacing:-.07em;margin:22px 0 0}
+.section-heading .serif-accent,.process-section .serif-accent{color:#898b7d}
+.preview-card{display:block;position:relative;height:420px;overflow:hidden;background:#dedbd2}
+.preview-large{height:510px}
+.preview-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.preview-card:hover img{transform:scale(1.035)}
+.preview-caption{position:absolute;bottom:0;left:0;right:0;padding:45px 22px 18px;color:white;background:linear-gradient(transparent,rgba(0,0,0,.55));display:flex;align-items:end;justify-content:space-between}
+.preview-caption b{font:600 18px "Manrope"}.preview-caption small{font:9px "DM Mono";letter-spacing:.1em}
+.process-section{background:#e9e7df}
+.process-section h2{margin-top:0}
+.process-step{display:grid;grid-template-columns:55px 1fr;gap:15px;padding:23px 0;border-top:1px solid #ceccc4}
+.process-step>span{font:11px "DM Mono";color:var(--muted);padding-top:5px}
+.process-step h3{font:600 19px "Manrope";letter-spacing:-.04em;margin:0 0 7px}
+.process-step p{color:var(--muted);line-height:1.7;margin:0;max-width:570px}
+.contact-section{background:var(--acid);padding:85px 0 95px}
+.contact-section .eyebrow{color:#59613f}
+.contact-section h2{font:800 clamp(3.1rem,7vw,7rem)/.95 "Manrope";letter-spacing:-.085em;margin:40px 0 0}
+.contact-section .serif-accent{color:#4f5834}
+.contact-section p{color:#525a3c}
+.contact-email{display:inline-flex;justify-content:space-between;align-items:center;width:100%;border-bottom:1px solid #697248;padding:12px 0;font-size:17px;font-weight:600}
+.site-footer{padding:25px 0;background:var(--ink);color:#aaa99f;font-size:10px}
+.site-footer .wordmark{color:var(--paper)}
+.site-footer .brand-mark{background:var(--acid);color:var(--ink)}
+.site-footer .brand-studio{color:#888980}
+.work-hero{padding-bottom:65px}
+.work-hero h1{margin-bottom:0}
+.work-hero .muted-copy{margin:0 0 8px}
+.gallery-section{padding:0 0 110px}
+.gallery-filters{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:0 0 20px;margin-bottom:30px}
+.filter-btn{border:1px solid var(--line);background:transparent;padding:9px 15px;font:10px "DM Mono";color:var(--muted);transition:all .2s}
+.filter-btn span{margin-left:8px;color:inherit}
+.filter-btn:hover,.filter-btn.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.gallery-card{display:block}
+.gallery-card>img{width:100%;height:clamp(260px,34vw,450px);object-fit:cover;background:#e2dfd6;transition:filter .3s}
+.gallery-card:hover>img{filter:saturate(.8)}
+.gallery-meta{display:flex;justify-content:space-between;align-items:start;padding:16px 0 6px;border-bottom:1px solid var(--line)}
+.gallery-meta h2{font:600 19px "Manrope";letter-spacing:-.04em;margin:0 0 6px}
+.gallery-meta p{font:9px "DM Mono";letter-spacing:.1em;color:var(--muted);margin:0}
+.gallery-meta>span{font-size:18px}
+.gallery-item.is-hidden{display:none}
+.compact-contact{padding:65px 0 75px}
+.compact-contact h2{font-size:clamp(2.8rem,6vw,5.5rem);margin-top:25px}
+@media(max-width:767.98px){
+ .hero-section{padding-top:58px}.hero-section h1,.work-hero h1{font-size:clamp(3.5rem,15vw,6rem);margin:28px 0 28px}
+ .hero-aside{padding-bottom:35px}.section-pad{padding:75px 0}.service-list{margin-top:45px}
+ .service-row{grid-template-columns:35px 1fr;gap:10px;padding:24px 0}
+ .service-image{grid-column:2;height:180px;margin-top:10px}
+ .statement-section{padding:70px 0}.statement-top{display:block}.statement-index{display:block;margin-top:12px}
+ .statement-section h2{margin:55px 0 35px}.preview-card,.preview-large{height:330px}
+ .process-section h2{margin-bottom:20px}.contact-section{padding:65px 0}
+ .site-footer .container{flex-direction:column!important}
+ .work-hero{padding-top:65px}.gallery-section{padding-bottom:75px}
+}

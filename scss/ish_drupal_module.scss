@@ -402,7 +402,8 @@ pre {
 
 /* search */
 .content > form#search-form,
-.content > .list-group.node_search-results {
+.content > .list-group.node_search-results,
+.content > .item-list {
   @extend .fixed-container;
 }
 
