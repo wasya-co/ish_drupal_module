@@ -43,7 +43,7 @@ class MainHelper {
             ->condition('created', $node->get('created')->value, '<')
             ->sort('created', 'DESC')
             ->accessCheck(TRUE)
-            ->range(0, 3);
+            ->range(0, 6);
 
           $nids = $query->execute();
 
