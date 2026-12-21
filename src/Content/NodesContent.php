@@ -189,6 +189,7 @@ class NodesContent {
                 case 'block_content':
                 case 'section_about_10':
                 case 'section_callout_parallax':
+                case 'section_list_10':
 
 
                     $block = BlocksConfig::create_block($block_c);

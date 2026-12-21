@@ -70,6 +70,7 @@ class PutContentForm extends FormBase {
         case 'layout_block':
         case 'section_callout_parallax':
         case 'section_about_10':
+        case 'section_list_10':
           BlocksConfig::create_block($item);
 
         //   break;
@@ -106,7 +107,7 @@ class PutContentForm extends FormBase {
           break;
 
         default:
-          throw new \Exception('zz3 - Not implemented - '.$item['type'] );
+          throw new \Exception( "zz3 :: Not implemented :: {$item['type']}" );
       }
 
       \Drupal::messenger()->addMessage('Churned a content yaml.');
