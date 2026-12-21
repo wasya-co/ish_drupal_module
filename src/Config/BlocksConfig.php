@@ -228,13 +228,19 @@ class BlocksConfig {
     }
 
     foreach ($fields as $field_name => $field_c) {
-      if (!FieldStorageConfig::loadByName('block_content', $field_name)) {
+      $storage = FieldStorageConfig::loadByName('block_content', $field_name);
+      if (!$storage) {
         FieldStorageConfig::create([
           'field_name'  => $field_name,
           'entity_type' => 'block_content',
           'type'        => $field_c['type'],
           'cardinality' => $field_c['cardinality'] ?? 1,
+          'settings'    => $field_c['field_storage_config_settings'] ?? [],
         ])->save();
+      }
+      elseif ($field_name === 'field_style' && empty($storage->getSetting('allowed_values')) && !empty($field_c['field_storage_config_settings']['allowed_values'])) {
+        $storage->setSetting('allowed_values', $field_c['field_storage_config_settings']['allowed_values']);
+        $storage->save();
       }
       if (!FieldConfig::loadByName('block_content', $block_type, $field_name)) {
         FieldConfig::create([
