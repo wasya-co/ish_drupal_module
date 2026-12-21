@@ -390,9 +390,14 @@ class BlocksConfig {
       BlockContentType::create($values)->save();
     }
 
+    $fields = [
+      'body' => DefaultFields::body,
+    ];
+    self::create_block_type('layout_block', $fields);
+
     $display_repository = \Drupal::service('entity_display.repository');
     if (EntityViewDisplay::load('block_content.layout_block.full')) {
-      $view_modes[ 'full' ];
+      $view_modes = ['full'];
     } else {
       $view_modes = ['default'];
     }
