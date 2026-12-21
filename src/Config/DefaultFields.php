@@ -13,6 +13,7 @@ class DefaultFields {
     'toggle'      => self::toggle,
     'image'       => self::image,
     'image_url'   => self::image_url,
+    'link'        => self::link,
     'string'      => self::string,
     'string_long' => self::string_long,
     'text'        => self::text,
@@ -113,6 +114,23 @@ class DefaultFields {
       'preview_image_style' => 'thumbnail',
     ],
     'type' => 'image',
+  ];
+
+  public const link = [
+    'display' => 'link',
+    'field_config_settings' => [
+      // DRUPAL_OPTIONAL: link text can be entered alongside the URL.
+      'title' => 1,
+      // LinkItemInterface::LINK_GENERIC: both internal and external links.
+      'link_type' => 17,
+    ],
+    'field_storage_config_settings' => [],
+    'form_display' => 'link_default',
+    'form_display_settings' => [
+      'placeholder_url' => '',
+      'placeholder_title' => '',
+    ],
+    'type' => 'link',
   ];
 
   public const string = [
