@@ -62,7 +62,9 @@ class NodesContent {
           'pathauto' => 0,
         ];
       }
-      $values = array_merge($values, self::prepare_field_values($item['fields']));
+      if ($item['fields']) {
+        $values = array_merge($values, self::prepare_field_values($item['fields']));
+      }
       $node = Node::create($values);
       $node->save();
     }
@@ -185,6 +187,7 @@ class NodesContent {
                 case 'advanced_block':
                 case 'basic':
                 case 'block_content':
+                case 'section_about_10':
                 case 'section_callout_parallax':
 
 
@@ -218,7 +221,7 @@ class NodesContent {
 
                     break;
                 default:
-                  throw new \Exception('iou - this should never happen');
+                  throw new \Exception("{$type} :: iou - this should never happen");
               } // end switch $type
 
             }
@@ -332,7 +335,7 @@ class NodesContent {
         $values[$field_name] = self::image_field_from_url($field_name, $field_value);
         continue;
       }
-      if ($field_name === 'field_tags' && is_array($field_value)) {
+      if ($field_name === 'field_tags') {
         $values[$field_name] = self::prepare_tag_values($field_value);
         continue;
       }
@@ -347,13 +350,17 @@ class NodesContent {
   /**
    * Resolve tag names to taxonomy term references on the tags vocabulary.
    *
-   * @param array $tag_names
+   * @param $tag_names
    *   Tag names, e.g. ['main-features'].
    *
    * @return array
    *   Entity reference values keyed for Node::create().
    */
-  public static function prepare_tag_values(array $tag_names): array {
+  public static function prepare_tag_values($tag_names): array {
+    if (is_string($tag_names)) {
+      $tag_names = preg_split('/\s+/', trim($tag_names));
+    }
+
     $refs = [];
     foreach ($tag_names as $tag_name) {
       if (is_array($tag_name) && isset($tag_name['target_id'])) {
