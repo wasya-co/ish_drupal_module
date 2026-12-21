@@ -17,6 +17,9 @@
 @import './threejs';
 @import './z_indexes.scss';
 
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
 /* A */
 
 article,
