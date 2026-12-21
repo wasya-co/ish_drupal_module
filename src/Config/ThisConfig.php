@@ -183,7 +183,7 @@ class ThisConfig {
   }
 
 
-  /*
+  /* unused?! 2026-12-21
   **/
   public static function put_block($regions) {
     $theme   = \Drupal::config('system.theme')->get('default');

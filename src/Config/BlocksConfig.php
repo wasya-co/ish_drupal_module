@@ -94,6 +94,7 @@ class BlocksConfig {
   **/
   public static function create_block($config) {
     logg($config, 'BlocksConfig.create_block()');
+    \Drupal::messenger()->addMessage( "BlocksConfig.create_block() {$config['type']}:{$config['info']}" );
 
     if (!$config['info']) {
       throw new \Exception("create_block() expects key 'info'.");

@@ -1,8 +1,8 @@
 
 - type: issue
   meta:
-    replace: true
-    update: false
+    # replace: true
+    update: true
   path: /tmp
   fields:
     title: Tmp Issue
@@ -10,8 +10,8 @@
     - type: layout_onecol_any
       regions:
         first:
-          - info: hello-world
           - 'layout_block:hello-world'
+          - 'hello-world-basic'
 
 
 
