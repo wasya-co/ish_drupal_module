@@ -185,13 +185,13 @@ class ThisConfig {
 
   /*
   **/
-  public static function put_block_layout($regions) {
+  public static function put_block($regions) {
     $theme   = \Drupal::config('system.theme')->get('default');
     $storage = \Drupal::entityTypeManager()->getStorage('block');
 
     foreach ($regions as $r_name => $blocks) {
       foreach ($blocks as $c) {
-        logg($c, "c in put_block_layout");
+        logg($c, "c in put_block()");
 
         [$type, $name] = explode(':', $c, 2);
         switch ($type) {
@@ -206,7 +206,7 @@ class ThisConfig {
 
             break;
           case 'basic':
-          case 'advanced_block':
+          case 'layout_block':
 
             $block     = BlocksConfig::create_block(['type' => $type, 'info' => $name ]);
             $plugin_id = "block_content:{$block->uuid()}";

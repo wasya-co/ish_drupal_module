@@ -94,6 +94,7 @@ class BlocksConfig {
   **/
   public static function create_block($config) {
     logg($config, 'BlocksConfig.create_block()');
+
     if (!$config['info']) {
       throw new \Exception("create_block() expects key 'info'.");
     }

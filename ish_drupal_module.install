@@ -56,13 +56,8 @@ function ish_drupal_module_update_9009() {
   // ContentTypesConfig::setup_content_type('venue', $fields);
 }
 
-/**
- * Create the layout_block block type if it does not exist.
- *
- * The block type is modeled on the basic block type, including its fields and
- * displays, and Layout Builder is enabled so each layout block can have its
- * layout customized.
- */
+
+
 function ish_drupal_module_update_9011() {
   ThisConfig::do_initial_setup();
 

@@ -1,0 +1,13 @@
+---
+
+- type: layout_block
+  info: hello-world
+
+
+- type: basic
+  info: hello-world-basic
+  fields:
+    body:
+      format: basic_html
+      value: |
+        <center><h1>Hello, <b>worl</b>d!</h1></center>
