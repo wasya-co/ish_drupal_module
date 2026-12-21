@@ -39,7 +39,7 @@ class NodesContent {
         if ($item['meta']['replace'] ?? false) {
           $node->delete();
         } else {
-          \Drupal::messenger()->addStatus("Node `${item['path']}` already exists.");
+          \Drupal::messenger()->addStatus("Node `${item['path']}` already exists - skipping.");
           return;
         }
       }
@@ -70,7 +70,15 @@ class NodesContent {
             logg($block_c, 'create_node() sections block_c');
 
             if (is_string($block_c)) {
-              [$provider, $name] = explode(':', $block_c, 2);
+              if (str_contains($block_c, ':')) {
+                [$provider, $name] = explode(':', $block_c, 2);
+              } else {
+                $provider = 'block_content'; // default
+                $name = $block_c;
+              }
+
+              logg($name, 'zze name');
+
               switch($provider) {
                 case 'field':
 
@@ -146,10 +154,6 @@ class NodesContent {
                   $component = new SectionComponent( $uuid, $region_name, $extra );
                   $section->appendComponent($component);
 
-
-                //   break;
-                // default:
-                //   throw new \Exception("iot - this should never happen: $name");
               }
             } elseif (is_array($block_c)) {
 

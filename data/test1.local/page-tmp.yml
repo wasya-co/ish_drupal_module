@@ -1,8 +1,8 @@
 
 - type: issue
   meta:
-    # replace: true
-    update: true
+    replace: true
+    # update: true
   path: /tmp
   fields:
     title: Tmp Issue

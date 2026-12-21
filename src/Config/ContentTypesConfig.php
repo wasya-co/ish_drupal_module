@@ -70,16 +70,20 @@ class ContentTypesConfig {
   /*
   **/
   public static function setup_content_type($content_type, $fields) {
-    if (!NodeType::load($content_type)) {
-      NodeType::create([
-        'type' => $content_type,
-        'name' => $content_type,
-        'description'  => $content_type,
-        'new_revision' => FALSE,
-        'preview_mode' => DRUPAL_OPTIONAL,
-        'display_submitted' => FALSE,
-      ])->save();
+    if (NodeType::load($content_type)) {
+      \Drupal::messenger()->addMessage( "{$content_type} already exists - skipping." );
+      return;
     }
+
+    NodeType::create([
+      'type' => $content_type,
+      'name' => $content_type,
+      'description'  => $content_type,
+      'new_revision' => FALSE,
+      'preview_mode' => DRUPAL_OPTIONAL,
+      'display_submitted' => FALSE,
+    ])->save();
+
 
     $form_display = EntityFormDisplay::load("node.$content_type.default");
     if (!$form_display) {
@@ -144,8 +148,11 @@ class ContentTypesConfig {
         ])->save();
       }
 
-    } // end fields loop
-  }
+    } // END fields loop
+
+    \Drupal::messenger()->addMessage( "Created `{$content_type}`." );
+
+  } // END setup_content_type()
 
   /*
   **/
