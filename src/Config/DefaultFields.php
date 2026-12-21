@@ -56,7 +56,7 @@ class DefaultFields {
     'default_value' => ['value' => 'style_1'],
     'field_config_settings' => [],
     'field_storage_config_settings' => [
-      'allowed_value' => [
+      'allowed_values' => [
         'style_1' => 'style_1',
         'style_2' => 'style_2',
         'style_3' => 'style_3',
