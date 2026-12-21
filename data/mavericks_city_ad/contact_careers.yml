@@ -44,6 +44,7 @@
   fields:
     title: Careers
     body:
+      format: basic_html
       value: |
         <p>Apply now</p>
         <h5>Buda</h5>

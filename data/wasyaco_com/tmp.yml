@@ -18,7 +18,7 @@
         </ul>
 
 
-- type: 'block_layout'
+- type: block_layout
   regions:
     top_header:
       - 'basic:preheader_contact_info'

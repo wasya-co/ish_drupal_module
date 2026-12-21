@@ -3,13 +3,6 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "scripts": {
-    "dev": "bun scripts/dev.ts",
-    "build": "wrangler build",
-    "deploy": "wrangler deploy",
-    "lint": "eslint --cache -f json --quiet .",
-    "prepare": "bun .bootstrap.js || true"
-  },
   "dependencies": {
     "hono": "^4.9.8"
   },
@@ -24,5 +17,12 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "scripts": {
+    "dev": "bun scripts/dev.ts",
+    "build": "wrangler build",
+    "deploy": "wrangler deploy",
+    "lint": "eslint --cache -f json --quiet .",
+    "prepare": "bun .bootstrap.js || true"
   }
 }
