@@ -86,9 +86,9 @@ _TODO: implement multiple styles of slider: continuous for image_thumbs only, an
       * field_image_thumb
       * field_subtitle
 
-        Is wrapped in H3, and allows html inside it.
+        The field allows html inside it. Adding <em>Some Emphasis</em> is common inside this field.
 
-        In slide image_thumb, it's not wrapepd.
+        (is this true?) The field is always wrapped in H3. In slide image_thumb, it's not wrapepd.
 
       * field_tagline
 

@@ -1,0 +1,1 @@
+This folder contains the built output assets for the worker "satire-news-clone-aoawf7qn9f1ugyeuewxae" generated at 2026-12-21T19:46:59.211Z.

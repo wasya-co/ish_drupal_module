@@ -33,31 +33,39 @@ class NodesContent {
   public static function create_node($item) {
     logg($item, 'create_node()');
 
+
     if ($item['path']) {
       $node = self::get_node_by_path($item['path']);
       if ($node) {
         if ($item['meta']['replace'] ?? false) {
           $node->delete();
         } else {
-          \Drupal::messenger()->addStatus("Node `${item['path']}` already exists - skipping.");
-          return;
+          if ($item['meta']['update'] ?? false) {
+            // well then, continue.
+            $created = true;
+          } else {
+            \Drupal::messenger()->addStatus("Node `${item['path']}` already exists - skipping.");
+            return;
+          }
         }
       }
     }
 
-    $values = [
-      'type' => $item['type'],
-      'status' => 1,
-    ];
-    if ($item['path']) {
-      $values['path'] = [
-        'alias' => $item['path'],
-        'pathauto' => 0,
+    if (!$created) {
+      $values = [
+        'type' => $item['type'],
+        'status' => 1,
       ];
+      if ($item['path']) {
+        $values['path'] = [
+          'alias' => $item['path'],
+          'pathauto' => 0,
+        ];
+      }
+      $values = array_merge($values, self::prepare_field_values($item['fields']));
+      $node = Node::create($values);
+      $node->save();
     }
-    $values = array_merge($values, self::prepare_field_values($item['fields']));
-    $node = Node::create($values);
-    $node->save();
 
 
     if ($item['sections']) {
