@@ -154,7 +154,7 @@ class ThisConfig {
     ContentTypesConfig::setup_slide();
     fwritee("Done slide");
 
-
+    BlocksConfig::create_layout_block();
     BlocksConfig::hours_of_operation();
     BlocksConfig::copyright();
 

@@ -1,5 +1,10 @@
 <?php
 
+use Drupal\block_content\Entity\BlockContentType;
+use Drupal\Core\Entity\Entity\EntityFormDisplay;
+use Drupal\Core\Entity\Entity\EntityViewDisplay;
+use Drupal\field\Entity\FieldConfig;
+use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\ish_drupal_module\Config\BlocksConfig;
 use Drupal\ish_drupal_module\Config\ContentTypesConfig;
 use Drupal\ish_drupal_module\Config\DefaultFields;
@@ -8,13 +13,14 @@ use Drupal\ish_drupal_module\Config\ModulesConfig;
 use Drupal\ish_drupal_module\Config\SectionsConfig;
 use Drupal\ish_drupal_module\Config\ThisConfig;
 use Drupal\ish_drupal_module\Config\ViewsConfig;
+use Drupal\layout_builder\Entity\LayoutBuilderEntityViewDisplayInterface;
 
 /*
  * reset the counter:
  *   drush -l dnw.local php:eval "\Drupal::keyValue('system.schema')->delete('ish_drupal_module');"
  *   drush -l twostep.local php:eval "\Drupal::keyValue('system.schema')->set('ish_drupal_module', 9000);"
  * check the counter:
- *   drush -l twostep.local php:eval "print \Drupal::keyValue('system.schema')->get('ish_drupal_module');"
+ *   drush -l test1.local php:eval "print \Drupal::keyValue('system.schema')->get('ish_drupal_module');"
  *
  *
  *
@@ -30,35 +36,34 @@ function ish_drupal_module_update_9003() {
   ThisConfig::do_initial_setup();
 }
 
-/* this is rolled into do_initial_setup() - uncomment to make iterative changes
+
+/* this all should be rolled into do_initial_setup() - uncomment to make iterative changes
 **/
-function ish_drupal_module_update_9008() {
+function ish_drupal_module_update_9009() {
 
-//   ContentTypesConfig::setup_slide();
+  //   ContentTypesConfig::setup_slide();
 
-//   $fields = DefaultFields::default_block_fields;
-//   $fields['field_view_ref'] = DefaultFields::view_ref;
+  //   $fields = DefaultFields::default_block_fields;
+  //   $fields['field_view_ref'] = DefaultFields::view_ref;
 
-//   BlocksConfig::create_block_type('section_slider', $fields);
-//   BlocksConfig::create_block_type('section_slider_images', $fields);
-//   BlocksConfig::create_block_type('section_list_10', $fields);
+  //   BlocksConfig::create_block_type('section_slider', $fields);
+  //   BlocksConfig::create_block_type('section_slider_images', $fields);
+  //   BlocksConfig::create_block_type('section_list_10', $fields);
 
-  $fields = DefaultFields::default_node_fields;
-  ContentTypesConfig::setup_content_type('service',  $fields);
+  // $fields = DefaultFields::default_node_fields;
+  // ContentTypesConfig::setup_content_type('service',  $fields);
   // ContentTypesConfig::setup_content_type('event', $fields);
   // ContentTypesConfig::setup_content_type('venue', $fields);
 }
 
-/* not used in a fresh install */
-// function ish_drupal_module_update_9004(&$sandbox) {
-//   $field_map = [
-//     'node' => [
-//       'field_subtitle' => 'text',
-//     ],
-//     'block_content' => [
-//       'field_subtitle' => 'text',
-//     ],
-//   ];
-//   return \Drupal\field_type_converter\FieldTypeConverter::processBatch($sandbox, $field_map);
-// }
+/**
+ * Create the layout_block block type if it does not exist.
+ *
+ * The block type is modeled on the basic block type, including its fields and
+ * displays, and Layout Builder is enabled so each layout block can have its
+ * layout customized.
+ */
+function ish_drupal_module_update_9011() {
+  ThisConfig::do_initial_setup();
 
+}

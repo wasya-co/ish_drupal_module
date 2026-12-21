@@ -195,7 +195,6 @@ class BlocksConfig {
 
 
   /*
-   * the block definition. should be create_block_type()
   **/
   public static function create_block_type($block_type, $fields) {
     if (!BlockContentType::load($block_type)) {
@@ -371,6 +370,46 @@ class BlocksConfig {
       // 'field_link_url'    => DefaultFields::string,
     ];
     self::create_block_type($section_name, $fields);
+  }
+
+  public static function create_layout_block() {
+    $entity_type_manager = \Drupal::entityTypeManager();
+    $created = FALSE;
+
+    if (!BlockContentType::load('layout_block')) {
+      $created = TRUE;
+
+      $values = [
+        'id' => 'layout_block',
+        'label' => 'Layout block',
+        'revision' => TRUE,
+        'description' => 'layout_block',
+      ];
+
+      BlockContentType::create($values)->save();
+    }
+
+    $display_repository = \Drupal::service('entity_display.repository');
+    if (EntityViewDisplay::load('block_content.layout_block.full')) {
+      $view_modes[ 'full' ];
+    } else {
+      $view_modes = ['default'];
+    }
+    foreach ($view_modes as $view_mode) {
+      $display = $display_repository->getViewDisplay('block_content', 'layout_block', $view_mode);
+      if ($display instanceof LayoutBuilderEntityViewDisplayInterface) {
+        $display->enableLayoutBuilder();
+        $display->setOverridable(TRUE);
+      } else {
+        $display->setThirdPartySetting('layout_builder', 'enabled', TRUE);
+        $display->setThirdPartySetting('layout_builder', 'allow_custom', TRUE);
+      }
+      $display->save();
+    }
+
+    return $created
+      ? t('Created the layout_block block type with Layout Builder enabled.')
+      : t('The layout_block block type already exists. Layout Builder is enabled for it.');
   }
 
 }
