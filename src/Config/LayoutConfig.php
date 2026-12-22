@@ -202,7 +202,14 @@ class LayoutConfig {
         $block_id = "{$theme}_{$id}";
         logg($id, 'ze-id');
 
-        if (Block::load($block_id)) { continue; }
+        $existing = Block::load($block_id);
+        if ($existing) {
+          if ($existing->getRegion() !== $region_name) {
+            $existing->setRegion($region_name);
+            $existing->save();
+          }
+          continue;
+        }
 
         $proto_block = $proto_blocks[$id];
         if (!$proto_block) { $proto_block = $proto_blocks[$provider]; }
@@ -229,7 +236,7 @@ class LayoutConfig {
           'id' => $block_id,
           'theme' => $theme,
           'plugin' => $proto_block['plugin'],
-          'region' => $region,
+          'region' => $region_name,
           'weight' => $proto_block['weight'] ?? $weight++,
           'visibility' => [],
           'settings' => $settings,
