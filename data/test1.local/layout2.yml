@@ -2,7 +2,7 @@
 ---
 - type: layout
   meta:
-    replace: false
+    replace: true
   regions:
     content:
     header:
@@ -11,7 +11,7 @@
     footer_first:
     footer_second:
     footer_third:
-      - tasty_block_1
+      # - tasty_block_1
     footer_fourth:
-      - core:local_tasks_block
+      - tabs
     footer_fifth:

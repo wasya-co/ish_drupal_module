@@ -158,11 +158,8 @@ class LayoutConfig {
       ],
       'default' => [
         'label_display' => false,
-        // 'plugin' => 'block_content:' . $copyright->uuid(),
         'provider' => '',
-        // 'settings' => [
-        //   'id' => 'block_content:' . $copyright->uuid(),
-        // ],
+        'settings' => [],
       ],
       'menu' => [
         'plugin' => 'system_menu_block:main',
@@ -195,7 +192,7 @@ class LayoutConfig {
     $weight = 1;
 
     foreach ($regions as $region_name => $blocks) {
-      foreach ($blocks as $block) {
+      foreach ($blocks ?? [] as $block) {
         if (str_contains($block, ':')) {
           [ $provider, $id ] = explode(':', $block, 2);
         } else {
@@ -203,13 +200,21 @@ class LayoutConfig {
           $id = $block;
         }
         $block_id = "{$theme}_{$id}";
-        // logg($id, 'ze-id');
+        logg($id, 'ze-id');
 
         if (Block::load($block_id)) { continue; }
 
         $proto_block = $proto_blocks[$id];
         if (!$proto_block) { $proto_block = $proto_blocks[$provider]; }
-        if (!$proto_block) { $proto_block = $proto_blocks['default']; }
+        if (!$proto_block) {
+          $proto_block = $proto_blocks['default'];
+          $the_block = \Drupal::entityTypeManager()->getStorage('block_content')->loadByProperties([ 'info' => $id ]);
+          $the_block = reset($the_block);
+          logg($the_block, '$the_block');
+
+          $proto_block['plugin'] = "block_content:{$the_block->uuid()}";
+          $proto_block['settings']['id'] = "block_content:{$the_block->uuid()}";
+        }
 
         $settings = [
           'id' => $proto_block['plugin'],

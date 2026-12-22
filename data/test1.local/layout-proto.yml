@@ -12,7 +12,7 @@
     footer_first:
     footer_second:
     footer_third:
-      - tasty_block_1
+      # - tasty_block_1
     footer_fourth:
       - core:tabs
     footer_fifth:
