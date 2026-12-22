@@ -124,7 +124,7 @@ class AdminController extends ControllerBase {
           break;
 
         default:
-          throw new \Exception( "zz3 :: Not implemented :: {$item['type']}" );
+          throw new \Exception( "{$item['type']} :: zz3 - Not implemented" );
       }
 
       $this->messenger()->addMessage('Churned a content yaml.');

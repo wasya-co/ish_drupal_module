@@ -25,6 +25,8 @@
 
   wco background #F8F3E8
 
+  search:    ag -G '\.yml$' config data/
+
   == run on mac ==
 
     brew install php@8.3

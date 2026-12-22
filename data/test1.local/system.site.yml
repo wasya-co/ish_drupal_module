@@ -1,0 +1,24 @@
+
+---
+- type: site_config
+  name: 'Test1 Modified'
+  mail: admin@example.com
+  slogan: '-ze-Slogan-'
+  page:
+    403: '/403-mod'
+    404: '/404-mod'
+    front: /tmp3
+
+- type: menu
+  id: menu_main_1
+  meta:
+    replace: false
+  langcode: en
+  links:
+    - title: Home
+      uri: 'internal:/'
+      options: {}
+    - title: Features
+      uri: 'internal:/features'
+    - title: Contact
+      uri: 'internal:/contact-us'
