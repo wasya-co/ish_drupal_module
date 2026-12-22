@@ -100,6 +100,15 @@ class AdminController extends ControllerBase {
           NodesContent::create_node($item);
 
           break;
+        case 'layout':
+          LayoutConfig::place_blocks($item['regions']);
+
+          break;
+        case 'layout':
+
+          LayoutConfig::place_blocks($item['regions']);
+
+          break;
         case 'menu':
 
           ThisConfig::put_menu_links($item['id'], $item['links']);

@@ -1,5 +1,7 @@
 ---
-# Shared sections used across the SMT marketing site.
+
+- type: basic
+  info: tasty_block_1
 
 - type: section_cta
   info: smt-cta-demo
@@ -18,7 +20,7 @@
         compliance, communication and payments for your subcontractors.</p>
   meta:
     # replace: true
-    update: true
+    # update: true
 
 - type: basic
   info: smt-trust-note

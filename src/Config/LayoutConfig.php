@@ -148,6 +148,94 @@ class LayoutConfig {
 
   /*
   **/
+  public static function place_blocks($regions) {
+    $theme = \Drupal::config('system.theme')->get('default');
+
+    $proto_blocks = [
+      'content' => [
+        'plugin' => 'system_main_block',
+        'provider' => 'system',
+      ],
+      'default' => [
+        'label_display' => false,
+        // 'plugin' => 'block_content:' . $copyright->uuid(),
+        'provider' => '',
+        // 'settings' => [
+        //   'id' => 'block_content:' . $copyright->uuid(),
+        // ],
+      ],
+      'menu' => [
+        'plugin' => 'system_menu_block:main',
+        'provider' => 'system',
+        'settings' => [
+          'id' => 'system_menu_block:main',
+        ],
+      ],
+      'page_title' => [
+        'plugin' => 'page_title_block',
+        'provider' => 'system',
+        'settings' => [],
+      ],
+      'site_branding' => [
+        'plugin' => 'system_branding_block',
+        'provider' => 'system',
+        'settings' => [
+          'id' => 'system_branding_block',
+          'provider' => 'system',
+          'use_site_logo' => TRUE,
+          'use_site_name' => TRUE,
+        ],
+      ],
+      'tabs' => [
+        'plugin' => 'local_tasks_block',
+        'provider' => 'core',
+      ],
+    ];
+
+    $weight = 1;
+
+    foreach ($regions as $region_name => $blocks) {
+      foreach ($blocks as $block) {
+        if (str_contains($block, ':')) {
+          [ $provider, $id ] = explode(':', $block, 2);
+        } else {
+          $provider = '';
+          $id = $block;
+        }
+        $block_id = "{$theme}_{$id}";
+        logg($id, 'ze-id');
+
+        $proto_block = $proto_blocks[$id]; // herehere, defaults
+        if (!$proto_block) { $proto_block = $proto_blocks[$provider]; }
+        if (!$proto_block) { $proto_block = $proto_blocks['default']; }
+
+        $settings = [
+          'id' => $proto_block['plugin'],
+          'label' => $id,
+          'label_display' => FALSE,
+          'provider' => $proto_block['provider'],
+        ];
+        if (!empty($proto_block['settings'])) {
+          $settings += $proto_block['settings'];
+        }
+        Block::create([
+          'id' => $block_id,
+          'theme' => $theme,
+          'plugin' => $proto_block['plugin'],
+          'region' => $region,
+          'weight' => $proto_block['weight'] ?? $weight++,
+          'visibility' => [],
+          'settings' => $settings,
+        ])->save();
+
+      }
+    }
+
+  }
+
+
+  /*
+  **/
   public static function no_pagetitle_for_issue() {
     $theme = \Drupal::config('system.theme')->get('default');
     $block = Block::load("{$theme}_pagetitle");
@@ -170,4 +258,3 @@ class LayoutConfig {
   }
 
 }
-

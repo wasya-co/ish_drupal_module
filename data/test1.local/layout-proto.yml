@@ -1,0 +1,18 @@
+
+---
+- type: layout
+  regions:
+    content:
+      - system:page_title
+      - system:content
+    header:
+      - system:site_branding
+    primary_menu:
+      - menu:menu_main_1
+    footer_first:
+    footer_second:
+    footer_third:
+      - tasty_block_1
+    footer_fourth:
+      - core:tabs
+    footer_fifth:

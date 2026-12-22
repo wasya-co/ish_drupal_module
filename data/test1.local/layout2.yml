@@ -1,0 +1,17 @@
+
+---
+- type: layout
+  meta:
+    replace: false
+  regions:
+    content:
+    header:
+    primary_menu:
+      - menu:menu_main_1
+    footer_first:
+    footer_second:
+    footer_third:
+      - tasty_block_1
+    footer_fourth:
+      - core:local_tasks_block
+    footer_fifth:
