@@ -34,6 +34,14 @@ ish_drupal_module.admin_recreate_layout:
   requirements:
     _permission: 'administer content'
 
+ish_drupal_module.admin_replace_datadir:
+  path: '/admin/ish_drupal_module/replace_datadir'
+  defaults:
+    _controller: '\Drupal\ish_drupal_module\Controller\AdminController::replace_datadir'
+    _title: 'Replace Datadir'
+  requirements:
+    _permission: 'administer content'
+
 ## kitchensink
 ish_drupal_module.admin_sections:
   path: '/admin/ish_drupal_module/sections'
