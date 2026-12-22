@@ -1,0 +1,16 @@
+
+---
+- type: layout
+  meta:
+    replace: true
+  regions:
+    content:
+    header:
+    primary_menu:
+      - menu:menu_main_1
+    footer_first:
+    footer_second:
+    footer_third:
+    footer_fourth:
+      - tabs
+    footer_fifth:

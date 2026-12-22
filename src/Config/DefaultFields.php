@@ -180,7 +180,7 @@ class DefaultFields {
     'display' => 'viewsreference_formatter', // viewsreference_view
     'field_config_settings' => [],
     'field_storage_config_settings' => [
-      'target_type' => 'viewsreference',
+      'target_type' => 'view',
     ],
     'form_display' => 'viewsreference_select', // 'viewsreference_autocomplete',
     'form_display_settings' => [],

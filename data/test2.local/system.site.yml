@@ -17,8 +17,9 @@
   links:
     - title: Home
       uri: 'internal:/'
-      options: {}
+      options:
+        weight: 1
     - title: Features
       uri: 'internal:/features'
     - title: Contact
-      uri: 'internal:/contact-us'
+      uri: 'internal:/contact'
