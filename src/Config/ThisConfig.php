@@ -272,12 +272,30 @@ class ThisConfig {
   /*
   **/
   public static function put_site_config($config) {
-    if ($config['front_page']) {
-      \Drupal::configFactory()
-        ->getEditable('system.site')
-        ->set('page.front', $config['front_page'])
-        ->save();
+    $site_config = \Drupal::configFactory()->getEditable('system.site');
+
+    if (!empty($config['name'])) {
+      $site_config->set('name', $config['name']);
     }
+    if (!empty($config['slogan'])) {
+      $site_config->set('slogan', $config['slogan']);
+    }
+    if (!empty($config['mail'])) {
+      $site_config->set('mail', $config['mail']);
+    }
+
+    $front = $config['page']['front'] ?? $config['front_page'] ?? NULL;
+    if ($front) {
+      $site_config->set('page.front', $front);
+    }
+    if (!empty($config['page'][403])) {
+      $site_config->set('page.403', $config['page'][403]);
+    }
+    if (!empty($config['page'][404])) {
+      $site_config->set('page.404', $config['page'][404]);
+    }
+
+    $site_config->save();
 
     \Drupal::messenger()->addMessage('finished put_site_config');
   }
