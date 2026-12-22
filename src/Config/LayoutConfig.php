@@ -155,37 +155,39 @@ class LayoutConfig {
       'content' => [
         'plugin' => 'system_main_block',
         'provider' => 'system',
+        'status' => true,
       ],
       'default' => [
         'label_display' => false,
         'provider' => '',
         'settings' => [],
+        'status' => true,
       ],
       'menu' => [
-        'plugin' => 'system_menu_block:main',
         'provider' => 'system',
-        'settings' => [
-          'id' => 'system_menu_block:main',
-        ],
+        'status' => true,
       ],
       'page_title' => [
         'plugin' => 'page_title_block',
         'provider' => 'system',
         'settings' => [],
+        'status' => true,
       ],
       'site_branding' => [
         'plugin' => 'system_branding_block',
         'provider' => 'system',
         'settings' => [
-          'id' => 'system_branding_block',
-          'provider' => 'system',
+          // 'id' => 'system_branding_block',
+          // 'provider' => 'system',
           'use_site_logo' => TRUE,
           'use_site_name' => TRUE,
         ],
+        'status' => true,
       ],
       'tabs' => [
         'plugin' => 'local_tasks_block',
         'provider' => 'core',
+        'status' => true,
       ],
     ];
 
@@ -221,6 +223,10 @@ class LayoutConfig {
 
           $proto_block['plugin'] = "block_content:{$the_block->uuid()}";
           $proto_block['settings']['id'] = "block_content:{$the_block->uuid()}";
+        }
+        if ($provider == 'menu') {
+          $proto_block['plugin'] = "system_menu_block:$id";
+          $proto_block['settings']['id'] = "block_content:$id";
         }
 
         $settings = [
