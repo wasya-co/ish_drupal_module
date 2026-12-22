@@ -16,10 +16,10 @@
   langcode: en
   links:
     - title: Home
-      uri: 'internal:/'
+      uri: '<front>'
       options:
         weight: 1
     - title: Features
-      uri: 'internal:/features'
+      url: '/features'
     - title: Contact
-      uri: 'internal:/contact'
+      url: '/contact'

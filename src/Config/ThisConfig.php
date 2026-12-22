@@ -246,22 +246,28 @@ class ThisConfig {
       ])->save();
     }
 
-    foreach($links as $c) {
-      $title = $c['title'] ?? $c['link_text'];
-      $url   = $c['url'] ?? $c['link_url'];
+    foreach($links as $idx => $c) {
+      $title  = $c['title'] ?? $c['link_text'];
+      $uri    = $c['uri'] ?? $c['url'] ?? $c['link_url'];
+      $weight = $c['weight'] ?? $c['options']['weight'] ?? $idx;
 
       $storage = \Drupal::entityTypeManager()->getStorage('menu_link_content');
       $existing = $storage->loadByProperties([
         'title' => $title,
         'menu_name' => $menu_name,
       ]);
-      if (!$existing) {
+      if ($existing) {
+        $link = reset($existing);
+        $link->set('weight', $weight);
+        $link->save();
+      } else {
         $link = \Drupal\menu_link_content\Entity\MenuLinkContent::create([
           'title' => $title,
           'link' => [
-            'uri' => str_starts_with($url, 'http') ? $url : "internal:{$url}",
+            'uri' => str_starts_with($uri, 'http') ? $uri : "internal:{$uri}",
           ],
           'menu_name' => $menu_name,
+          'weight' => $weight,
         ]);
         $link->save();
       }
