@@ -68,8 +68,9 @@ class PutContentForm extends FormBase {
         case 'advanced_block':
         case 'basic':
         case 'layout_block':
-        case 'section_callout_parallax':
         case 'section_about_10':
+        case 'section_callout_parallax':
+        case 'section_cta':
         case 'section_list_10':
           BlocksConfig::create_block($item);
 

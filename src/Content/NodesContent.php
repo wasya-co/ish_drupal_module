@@ -189,6 +189,7 @@ class NodesContent {
                 case 'block_content':
                 case 'section_about_10':
                 case 'section_callout_parallax':
+                case 'section_cta':
                 case 'section_list_10':
 
 
@@ -312,7 +313,31 @@ class NodesContent {
     $contents = (string) $response->getBody();
     $directory = 'public://' . $field_name;
     \Drupal::service('file_system')->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY);
-    $destination = $directory . '/' . basename(parse_url($url, PHP_URL_PATH));
+    $filename = basename((string) parse_url($url, PHP_URL_PATH));
+    if ($filename === '' || $filename === '.' || $filename === '/') {
+      $filename = 'image';
+    }
+
+    // Image fields only accept png, gif, jpg, jpeg and webp. A URL whose path
+    // has no extension would otherwise be saved under a name with no extension.
+    if (pathinfo($filename, PATHINFO_EXTENSION) === '') {
+      $mime_extensions = [
+        'image/png' => 'png',
+        'image/gif' => 'gif',
+        'image/jpeg' => 'jpg',
+        'image/webp' => 'webp',
+      ];
+      $content_type = strtolower(trim(explode(';', $response->getHeaderLine('Content-Type'))[0]));
+      if (!isset($mime_extensions[$content_type])) {
+        $image_info = @getimagesizefromstring($contents);
+        $content_type = strtolower($image_info['mime'] ?? '');
+      }
+      if (isset($mime_extensions[$content_type])) {
+        $filename .= '.' . $mime_extensions[$content_type];
+      }
+    }
+
+    $destination = $directory . '/' . $filename;
     $file = \Drupal::service('file.repository')->writeData(
       $contents,
       $destination,
