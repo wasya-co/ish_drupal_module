@@ -203,9 +203,11 @@ class LayoutConfig {
           $id = $block;
         }
         $block_id = "{$theme}_{$id}";
-        logg($id, 'ze-id');
+        // logg($id, 'ze-id');
 
-        $proto_block = $proto_blocks[$id]; // herehere, defaults
+        if (Block::load($block_id)) { continue; }
+
+        $proto_block = $proto_blocks[$id];
         if (!$proto_block) { $proto_block = $proto_blocks[$provider]; }
         if (!$proto_block) { $proto_block = $proto_blocks['default']; }
 
