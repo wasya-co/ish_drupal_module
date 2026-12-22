@@ -13,7 +13,7 @@
 
   the solution should be a zip file with all the html, css js (if any) files.
 
--=---
+-=--- drupal development
 
   Make a page for describing "drupal development" services of a boutique software firm. The page describes: modules and themes, legacy maintenance, migrations, and anything else drupal developers do. research it and implement it.
 
@@ -23,7 +23,7 @@
 
   the solution should be a zip file with all the html, css js (if any) files.
 
--=--- logo
+-=--- logo design
 
   Make a page for describing "logo design" services of a boutique software firm. The page describes: logo creation, With examples or links to examples.
 

@@ -1,7 +1,5 @@
 ---
-
-- type: basic
-  info: tasty_block_1
+# Shared sections used across the SMT marketing site.
 
 - type: section_cta
   info: smt-cta-demo
@@ -13,14 +11,12 @@
     field_link_url: /contact
     field_link2_text: View pricing
     field_link2_url: /pricing
+    field_image_hero: https://images.unsplash.com/photo-1429497419816-9ca5cfb4571a?auto=format&fit=crop&w=1600&q=80
     body:
       format: basic_html
       value: |
         <p>Book a 30-minute walkthrough and see how SMT handles onboarding,
         compliance, communication and payments for your subcontractors.</p>
-  meta:
-    # replace: true
-    # update: true
 
 - type: basic
   info: smt-trust-note

@@ -7,6 +7,7 @@
     field_style: style_1
     field_tagline: Pricing
     field_subtitle: Plans that scale with your subcontractor network
+    field_image_hero: https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80
     body:
       format: basic_html
       value: |
@@ -21,6 +22,8 @@
     field_subtitle: Start small, grow when you're ready
     field_link_text: Request a quote
     field_link_url: /contact
+    field_view_ref: "slides:smt-plans"
+    field_image_thumb: https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=640&q=80
     body:
       format: basic_html
       value: |
@@ -41,6 +44,7 @@
     field_style: style_3
     field_tagline: FAQ
     field_subtitle: Common questions
+    field_view_ref: "slides:smt-faq"
     body:
       format: basic_html
       value: |

@@ -1,5 +1,5 @@
 
--=--- 2026-12-22
+-=--- 2026-12-22 replace_datadir()
 
 
   the method replace_datadir() in AdminController should do the following. look in the folder data/$sitename where $sitename is the name of the site: basename(\Drupal::getContainer()->getParameter("site.path"))

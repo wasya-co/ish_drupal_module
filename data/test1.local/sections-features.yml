@@ -7,6 +7,7 @@
     field_style: style_1
     field_tagline: Features
     field_subtitle: Everything subcontractor management needs, nothing it doesn't
+    field_image_hero: https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80
     body:
       format: basic_html
       value: |
@@ -20,6 +21,8 @@
     field_style: style_1
     field_tagline: Compliance &amp; risk
     field_subtitle: Stay audit-ready without chasing paperwork
+    field_view_ref: "slides:smt-compliance"
+    field_image_thumb: https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=640&q=80
     body:
       format: basic_html
       value: |
@@ -37,6 +40,8 @@
     field_is_reverse: true
     field_tagline: Documents &amp; communication
     field_subtitle: One source of truth for every trade
+    field_view_ref: "slides:smt-collaboration"
+    field_image_thumb: https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=640&q=80
     body:
       format: basic_html
       value: |
@@ -53,6 +58,8 @@
     field_style: style_3
     field_tagline: Performance &amp; payments
     field_subtitle: Know who delivers, and pay them on time
+    field_view_ref: "slides:smt-performance"
+    field_image_thumb: https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=640&q=80
     body:
       format: basic_html
       value: |

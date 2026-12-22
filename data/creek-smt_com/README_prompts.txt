@@ -9,7 +9,7 @@
 
   output a zip file with all html, css and js (if any) files.
 
--=---
+-=--- 2026-12-22 running 1st time
 
   Use the document schemas/schema-nodes.json for discovering and validating the structure of nodes, issues and slides.
 
