@@ -1,0 +1,53 @@
+- type: slide
+  fields:
+    title: Onboard
+    field_tagline: '01'
+    body:
+      format: basic_html
+      value: Add subcontractors, contacts, trades, credentials, and required documentation.
+    field_subtitle: Onboard
+    field_icon: ◎
+    field_tags: slidesets-smt-2
+  meta:
+    update: false
+    replace: false
+- type: slide
+  fields:
+    title: Set pricing
+    field_tagline: '02'
+    field_subtitle: Set pricing
+    field_icon: ≋
+    field_tags: slidesets-smt-2
+    body:
+      format: basic_html
+      value: Maintain pricelists and agreed rates so teams can reference consistent commercial terms.
+  meta:
+    update: false
+    replace: false
+- type: slide
+  fields:
+    title: Review estimates
+    field_subtitle: Review estimates
+    field_tagline: '03'
+    body:
+      format: basic_html
+      value: Collect estimates, review scope and costs, and track decisions through a clear status.
+    field_class_name: slidesets-smt-2
+    field_icon: ↗
+  meta:
+    update: false
+    replace: false
+- type: slide
+  fields:
+    title: Track invoices
+    field_tagline: '04'
+    field_subtitle: Track invoices
+    field_icon: $
+    field_class_name: ''
+    field_tags: slidesets-smt-2
+    body:
+      format: basic_html
+      value: Follow invoices from submission through review and payment coordination.
+  meta:
+    update: false
+    replace: false

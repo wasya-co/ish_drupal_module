@@ -1,0 +1,14 @@
+- type: section_list_10
+  info: smt-workflow-1
+  fields:
+    field_class_name: ''
+    field_custom_css: ''
+    field_is_reverse: false
+    field_tagline: A SIMPLE WORKFLOW
+    field_subtitle: Move work forward, step by step.
+    body:
+      format: basic_html
+      value: SMT connects operational handoffs that can otherwise get lost in email threads and spreadsheets.
+  meta:
+    update: false
+    replace: false

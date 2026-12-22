@@ -1,0 +1,18 @@
+- type: issue
+  field_is_reverse: false
+  path: /tmp3
+  sections:
+    - type: layout_onecol_any
+      regions:
+        first:
+          - type: section_about_10
+            info: smt-hero-20
+          - type: section_list_10
+            info: smt-workflow-1
+          - type: section_about_10
+            info: smt-shared-visibility
+
+  meta:
+    replace: true
+  fields:
+    title: Tmp3

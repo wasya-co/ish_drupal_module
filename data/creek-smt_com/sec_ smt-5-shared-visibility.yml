@@ -1,0 +1,20 @@
+- type: section_about_10
+  info: smt-shared-visibility
+  fields:
+    field_class_name: ''
+    field_custom_css: ''
+    field_is_reverse: true
+    field_tagline: SHARED VISIBILITY
+    field_subtitle: One workflow. Fewer blind spots.
+    body:
+      format: full_html
+      value: |-
+
+        <p class="muted mt-3">When project, operations, and finance teams work from the same records, it becomes easier to understand what is outstanding and who needs to act next.</p>
+        <div class="benefit"><b>Clear ownership</b><span>See who is responsible for the next review or update.</span></div>
+        <div class="benefit"><b>Consistent records</b><span>Keep documents, pricing, estimates, and invoices connected.</span></div>
+        <div class="benefit"><b>Better oversight</b><span>Spot missing information and pending items earlier.</span></div>
+    field_image_thumb: https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=85
+  meta:
+    update: false
+    replace: false

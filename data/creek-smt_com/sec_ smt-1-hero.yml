@@ -1,0 +1,20 @@
+- type: section_about_10
+  info: smt-hero-20
+  fields:
+    field_class_name: ''
+    field_custom_css: ''
+    field_is_reverse: false
+    field_tagline: SUBCONTRACTOR OPERATIONS, CONNECTED
+    field_subtitle: Every subcontractor. <em>One clear picture.</em>
+    body:
+      format: basic_html
+      value: SMT brings subcontractors, pricelists, estimates, and invoices into one organized workspace—so your team can spend less time chasing paperwork and more time moving projects forward.
+    field_link_text: Request a demo →
+    field_link_url: /contact-us
+    field_link2_text: Explore the platform
+    field_link2_url: /products/smt/more
+    field_illustration_html: <div class="dashboard"> <div class="dash-top"><span>● ● ●</span> SMT / Overview <strong>● Live workspace</strong></div> <div class="dash-content"> <aside> <p>S<br><br>▦<br><br>▤<br><br>♧<br><br>◷</p> </aside> <div class="dash-main"> <p><small>WORKSPACE OVERVIEW</small></p> <h5>Good morning, Alex</h5> <div class="metrics"> <div><small>ACTIVE SUBCONTRACTORS</small><strong>48</strong><em>↑ 8 this month</em></div> <div><small>ESTIMATES PENDING</small><strong>12</strong><em>Across 6 projects</em></div> <div><small>INVOICES TO REVIEW</small><strong>07</strong><em class="warn">Needs attention</em></div> </div> <div class="activity"> <p><strong>Recent activity</strong></p> <div><em>↗</em><span><strong>Estimate submitted</strong></span><small><span>Northstar Electrical · Project 204</span></small><time>12 min ago</time></div> <div><em><i class="green">✓</i></em><span><strong>Compliance document approved</strong></span><small><span>Summit Mechanical</span></small><time>1 hr ago</time></div> <div><em><i class="amber">$</i></em><span><strong>Invoice ready for review</strong></span><small><span>Coastal Site Services · INV-1082</span></small><time>3 hrs ago</time></div> </div> <div class="dash-footer"> <div> <p><small>ESTIMATED VS. APPROVED</small></p> <div class="bars">&nbsp;</div> </div> <div> <p><small>DOCUMENT COMPLETION</small><strong>86%</strong></p> <div class="progress"> <div class="progress-bar" style="width:86%;">&nbsp;</div> </div> </div> </div> </div> </div> </div>
+    field_style: style_2
+  meta:
+    update: false
+    replace: true
