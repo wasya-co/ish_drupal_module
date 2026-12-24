@@ -2,16 +2,28 @@
 .SectionAbout10 {
   // border: 1px solid red;
 
-  padding: 40px;
+  // padding: 40px; /* can't have this, in case it's full-width. */
 
 
 
 }
 
 .SectionAbout10.style_1 {
-  .container-2 {
-    padding: 0 40px 40px 40px;
 
+  .style_1 {
+    // border: 1px solid red;
+
+    padding: 40px;
+    margin-top: 100px; // pushup-80px
+    margin-bottom: 40px; // I don't really need this.
+
+    background: var(--bg-more-color);
+    .pushup-80px {
+      background: var(--bg-more-color);
+    }
+  }
+
+  .container-2 {
     img {
       max-width: 100%;
       height: auto;
@@ -19,6 +31,20 @@
       border: 1px dotted var(--text-color);
       border-radius: 10px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+  }
+}
+@media (max-width: 767px) { /* mobile */
+  .SectionAbout10.style_1 {
+    .container-2 {
+      padding: 0 40px 40px 40px;
+    }
+  }
+}
+@media (min-width: 1200px) { /* large desktop */
+  .SectionAbout10.style_1 {
+    .container-2 {
+      padding: 0 40px 40px 40px;
     }
   }
 }

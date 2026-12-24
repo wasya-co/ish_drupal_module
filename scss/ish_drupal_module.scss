@@ -7,6 +7,7 @@
 @import './section-about-10.scss';
 @import './section-about-3cards.scss';
 @import './section-callout-parallax.scss';
+@import './section-cta.scss';
 @import './section-hero-video.scss';
 @import './section-list-10.scss';
 @import './section-list-10-receptionist.scss';
@@ -77,6 +78,12 @@ article.node--type-advanced-page {
     var(--bg-color) 35%,
     var(--emphasis-color) 100%
   );
+}
+
+/* backgrounds */
+
+.red-bg {
+  background: #debdbd;
 }
 
 
@@ -215,8 +222,8 @@ div.site-footer__bottom {
 
 article.node {
   .field--name-field-image-thumb {
-    padding-top: 0.4em;
-    width: 200px;
+    // padding-top: 0.4em;
+    // width: 200px; /* cannot be the case: thumb means non-background, doesnt mean the image is small. */
 
     img {
       height: auto; /* why?! */

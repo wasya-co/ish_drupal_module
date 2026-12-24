@@ -36,6 +36,10 @@
 
       {% include '@ish_drupal_module/block/section_about_10_style_2.html.twig' %}
 
+    {% elseif 'style_3' == content.field_style[0]['#markup'] %}
+
+      {% include '@ish_drupal_module/block/section_about_10_style_3.html.twig' %}
+
     {% else %}
 
       {% include '@ish_drupal_module/block/section_about_10__default.html.twig' %}

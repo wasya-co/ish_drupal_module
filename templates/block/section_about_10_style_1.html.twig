@@ -1,8 +1,12 @@
 
-<div{{ content_attributes.addClass('content row') }}>
+<!-- render: section_about_10_style_1.html.twig -->
+
+<div{{ content_attributes.addClass('content row style_1') }} >
 
 <div class='col-sm-12 col-md-6'>
-  <div class='container-1 pushup-80px fade-up'>
+  <div class='container-1 pushup-80px fade-up '>
+
+    {{ content.field_tagline }}
 
     <h3>{{ content.field_subtitle }}</h3>
 
@@ -26,4 +30,6 @@
 {# {{ dump( content ) }} #}
 
 </div>
+
+<!-- END render: section_about_10_style_1.html.twig -->
 
