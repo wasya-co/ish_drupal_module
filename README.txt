@@ -77,8 +77,8 @@
 
   * tag, push to wasya-co remote:
 
-    git tag -a v3.3.16 -m "Release v3.3.16 - styling of pre-code"
-    git push origin v3.3.16
+    git tag -a v3.3.17 -m "Release v3.3.17 - fixed rotatingC, threejs"
+    git push origin v3.3.17
 
 
   * update version in composer.json
