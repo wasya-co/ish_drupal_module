@@ -95,6 +95,7 @@ class ContentTypesConfig {
       ]);
     }
 
+
     $display = EntityViewDisplay::load("node.$content_type.full");
     if (!$display) {
       $display = EntityViewDisplay::create([

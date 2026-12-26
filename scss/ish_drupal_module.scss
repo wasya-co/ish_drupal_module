@@ -61,11 +61,14 @@ article.node--type-advanced-page {
   border: 2px solid yellow;
 }
 
-
-.bg-fixed {
+.bg-center {
+  background-position: center;
+  background-size: cover;
+}
+.bg-fixed,.fixed-bg {
   background-attachment: fixed; background-size: cover; background-position: center;
   .w-1 { background-attachment: fixed; background-size: cover; background-position: center; }
-} @media (max-width: 767px) { .bg-fixed {
+} @media (max-width: 767px) { .bg-fixed,.fixed-bg {
     background-attachment: unset;
     .w-1 { background-attachment: unset; }
 } }

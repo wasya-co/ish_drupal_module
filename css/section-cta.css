@@ -1,12 +1,1 @@
-.SectionCta {
-  padding: 2em;
-  height: 80vh;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed; }
-  .SectionCta .content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center; }
+.SectionCta{padding:2em;height:80vh;background-position:center;background-repeat:no-repeat;background-size:cover;background-attachment:fixed}.SectionCta .content{display:flex;flex-direction:column;justify-content:center;align-items:center}

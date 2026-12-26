@@ -204,6 +204,7 @@ class DefaultFields {
 
     'field_link_text'   => DefaultFields::string,
     'field_link_url'    => DefaultFields::string,
+    'field_link2'    => DefaultFields::link,
   ];
 
   public const default_node_fields = [
@@ -222,8 +223,8 @@ class DefaultFields {
     'field_image_thumb' => 'image',
     'field_tags'        => 'tags',
 
-    'field_source_text' => 'string',
-    'field_source_url'  => 'string',
+    // 'field_source_text' => 'string',
+    // 'field_source_url'  => 'string',
   ];
 
 }

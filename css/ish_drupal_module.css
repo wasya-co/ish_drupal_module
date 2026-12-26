@@ -369,8 +369,21 @@
   .SectionHeroVideo .hero-image {
     display: block; } }
 
-.SectionList10 .node--type-slide h2.node__title {
-  display: none; }
+.SectionList10 {
+  padding: 40px 0; }
+  .SectionList10 .node--type-slide h2.node__title {
+    display: none; }
+
+.SectionList10.style_1 .first {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center; }
+
+.SectionList10.style_1 .second {
+  min-width: 40%;
+  padding-right: 50px; }
 
 .SectionList10.style_2 .field--name-body {
   margin: 1em auto;
@@ -551,19 +564,23 @@ article.node--type-advanced-page {
 .border-yellow {
   border: 2px solid yellow; }
 
-.bg-fixed {
+.bg-center {
+  background-position: center;
+  background-size: cover; }
+
+.bg-fixed, .fixed-bg {
   background-attachment: fixed;
   background-size: cover;
   background-position: center; }
-  .bg-fixed .w-1 {
+  .bg-fixed .w-1, .fixed-bg .w-1 {
     background-attachment: fixed;
     background-size: cover;
     background-position: center; }
 
 @media (max-width: 767px) {
-  .bg-fixed {
+  .bg-fixed, .fixed-bg {
     background-attachment: unset; }
-    .bg-fixed .w-1 {
+    .bg-fixed .w-1, .fixed-bg .w-1 {
       background-attachment: unset; } }
 
 .bg-gradient-right {

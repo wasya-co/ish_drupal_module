@@ -1,8 +1,9 @@
 
+<!-- render: section_list_10_style_1.html.twig -->
 <div{{ content_attributes }}>
 
-  <div class="row align-items-end mb-5">
-    <div class="col-lg-7">
+  <div class="d-flex">
+    <div class=" first">
       {% if content.field_tagline %}
         <span class="tagline">{{ content.field_tagline }}</span>
       {% endif %}
@@ -14,7 +15,9 @@
       {% endif %}
     </div>
     {% if content.body %}
-      <div class="col-lg-4 ms-auto text-secondary">{{ content.body }}</div>
+      <div class="second">
+        <div class="ms-auto text-secondary">{{ content.body }}</div>
+      </div>
     {% endif %}
   </div>
 
@@ -23,3 +26,4 @@
   {% endif %}
 
 </div>
+<!-- END render: section_list_10_style_1.html.twig -->

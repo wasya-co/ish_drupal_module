@@ -1,11 +1,30 @@
 
 .SectionList10 {
+  padding: 40px 0;
+
   .node--type-slide {
     h2.node__title {
       display: none;
     }
   }
 }
+
+.SectionList10.style_1 {
+  .first {
+    // background: red;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .second {
+    min-width: 40%;
+    padding-right: 50px;
+  }
+}
+
 
 .SectionList10.style_2 {
   .field--name-body {
