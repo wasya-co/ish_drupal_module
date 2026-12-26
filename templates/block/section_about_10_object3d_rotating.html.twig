@@ -1,14 +1,23 @@
+{#
+ # This worked, and then it didn't:
+ #   data-model-url="{{ content.field_icon|render|striptags|trim|e('html_attr') }}"
+##}
+
 
 {% include '@ish_drupal_module/threejs_importmap.html.twig' %}
 
+<!-- render: section_about_10_object3d_rotating.html.twig -->
 <div class='Object3dRotating content'>
   <div class='row'>
 
     <div class='col-sm-12 col-md-6'>
 
+      {# <h1>{{ dump( content.field_icon.0 ) }}</h1> #}
+      {# icon: {{ content.field_icon.0 }} #}
+
       <div
         class='rotatingC'
-        data-model-url="{{ content.field_icon|render|striptags|trim|e('html_attr') }}"
+        data-model-url="{{ content.field_icon.0 }}"
         style="width:100%;aspect-ratio:1;min-height:240px;"
       ></div>
 
@@ -107,3 +116,4 @@ function init_rotating_c(container) {
 
 document.querySelectorAll('.rotatingC').forEach(init_rotating_c)
 </script>
+<!-- END render: section_about_10_object3d_rotating.html.twig -->

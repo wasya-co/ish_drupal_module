@@ -1,5 +1,5 @@
 
--=---
+-=--- gpt made a landing page for creek-smt.
 
   Make a landing page for a new software, SMT. SMT is a subcontractor, pricelist, estimate and invoice tracking system.
 
@@ -9,20 +9,28 @@
 
   output a zip file with all html, css and js (if any) files.
 
--=--- 2026-12-22 running 1st time
+-=--- 2026-12-22 schema-edit, running 1st time
 
   Use the document schemas/schema-nodes.json for discovering and validating the structure of nodes, issues and slides.
 
   Use schemas/schema-sections.json for discovering and validating the structure of sections.
 
+  output the yml files, one per page and however many you need for defining sections, in data/smt.local/
+
+  Keep all files for pages alphabeticall later than files for sections.
+
+  Use placeholder images as appropriate.
+  Do not put comments in the yml.
+
+
+  Make sure to use various styles: style_1, style_2, style_3, when creating sections!
+
   Make yml definitions of some sections, and use those sections to put together pages, for a 5-page website that is the marketing site for SMT, a software product.
 
-  output the yml files, one per page and however many you need for defining sections, in data/smt.local/
+
 
   A Subcontractor Management Toolkit is a centralized digital platform designed to streamline how organizations onboard, manage, and collaborate with subcontractors across construction projects. It brings together all subcontractor-related processes—compliance, documentation, communication, performance tracking, and payments—into a single, structured system.
 
-  use placeholder images as appropriate.
 
-  keep all files for pages alphabeticall later than files for sections.
 
 
