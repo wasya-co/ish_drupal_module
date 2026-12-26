@@ -96,15 +96,20 @@ class ContentTypesConfig {
     }
 
 
-    $display = EntityViewDisplay::load("node.$content_type.full");
-    if (!$display) {
-      $display = EntityViewDisplay::create([
-        'targetEntityType' => 'node',
-        'bundle' => $content_type,
-        'mode'   => 'full',
-        'status' => TRUE,
-      ]);
+    $displays = [];
+    foreach (['card', 'teaser', 'full'] as $view_mode) {
+      $displays[$view_mode] = EntityViewDisplay::load("node.$content_type.$view_mode");
+      if (!$displays[$view_mode]) {
+        $displays[$view_mode] = EntityViewDisplay::create([
+          'targetEntityType' => 'node',
+          'bundle' => $content_type,
+          'mode'   => $view_mode,
+          'status' => TRUE,
+        ]);
+        $displays[$view_mode]->save();
+      }
     }
+    $display = $displays['full'];
 
 
     foreach($fields as $field => $field_c) {
